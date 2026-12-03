@@ -5,7 +5,7 @@ import Faq from '../Faq.astro';
 import Icon from '../Icon.astro';
 import Logo from '../Logo.astro';
 import { SITE } from '../../config/site';
-import { localizePath, t, type Lang } from '../../i18n';
+import { localizeDocsPath, localizePath, t, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -14,6 +14,15 @@ const { lang } = Astro.props;
 const copy = t(lang);
 const page = copy.dewPage;
 const p = (href: string) => localizePath(lang, href);
+const docsSubHref = localizeDocsPath(lang, '/docs/features/subscription/');
+const REF_TIERS = [
+  { id: 'spark', multiplier: 1, zh: 'Spark 微光', en: 'Spark' },
+  { id: 'resonance', multiplier: 8, zh: 'Resonance 共鸣', en: 'Resonance' },
+  { id: 'genesis', multiplier: 41, zh: 'Genesis 创生', en: 'Genesis' },
+  { id: 'symbiosis', multiplier: 420, zh: 'Symbiosis 共生', en: 'Symbiosis' },
+  { id: 'fable', multiplier: 1450, zh: 'Fable 神话', en: 'Fable' },
+] as const;
+const defaultRefTier = REF_TIERS[0];
 // Chinese eyebrows carry a small Latin kicker; English ones are already Latin.
 const kick = (label: string, latin: string) => (lang === 'zh' ? `${label} / ${latin}` : label);
 
@@ -23,6 +32,11 @@ const defaultCurrency = lang === 'zh' ? 'CNY' : 'USD';
 const config = {
   lang,
   defaultCurrency,
+  refTiers: REF_TIERS.map((tier) => ({
+    id: tier.id,
+    multiplier: tier.multiplier,
+    name: lang === 'zh' ? tier.zh : tier.en,
+  })),
   supportEmail: SITE.contactEmail,
   plansEndpoints: [
     'https://api.sholarel.instarmony.com/subscription/dew/plans-public',
@@ -38,6 +52,11 @@ const config = {
     firstBonusLine: page.firstBonusLine,
     grantedLine: page.grantedLine,
     firstBonusShort: page.firstBonusShort,
+    tierRefNote: page.tierRefNote,
+    tierEstBase: page.tierEstBase,
+    tierEstWithPromo: page.tierEstWithPromo,
+    slipTierEst: page.slipTierEst,
+    slipTierEstPromo: page.slipTierEstPromo,
     packAria: page.packAria,
     loading: page.loading,
     loadFailed: page.loadFailed,
@@ -126,6 +145,15 @@ const multiplierText = (units: number) => {
   const value = units / 4;
   return Number.isInteger(value) ? String(value) : String(value.toFixed(2)).replace(/0$/, '');
 };
+const formatCyclePct = (units: number, tierMultiplier: number) => {
+  const pct = ((units / 4) / tierMultiplier) * 100;
+  if (pct < 0.1) return '<0.1%';
+  if (pct < 10) return `${pct.toFixed(1).replace(/\.0$/, '')}%`;
+  return `${Math.round(pct).toLocaleString('en-US')}%`;
+};
+const formatCycleDew = (tierMultiplier: number) => Math.round(tierMultiplier * 4).toLocaleString('en-US');
+const defaultTierName = lang === 'zh' ? defaultRefTier.zh : defaultRefTier.en;
+const defaultCycleDew = formatCycleDew(defaultRefTier.multiplier);
 const staticDropCount = (units: number) => (
   units <= 1 ? 1 : units <= 4 ? 4 : units <= 20 ? 8 : units <= 80 ? 10 : units <= 400 ? 11 : 12
 );
@@ -283,6 +311,27 @@ const FACT_ICONS = [
           </div>
         </div>
 
+        <div class="tier-ref" id="dew-tier-ref">
+          <div class="tier-ref-row">
+            <span class="tier-ref-label">{page.tierRefLabel}</span>
+            <div class="tier-ref-group" role="radiogroup" aria-label={page.tierRefAria}>
+              {REF_TIERS.map((tier, idx) => (
+                <label class="tier-ref-opt">
+                  <input type="radio" name="dew-ref-tier" value={tier.id} checked={idx === 0} />
+                  <span>
+                    {lang === 'zh' ? tier.zh : tier.en}
+                    <small class="mono">{tier.multiplier}x</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <p class="tier-ref-note">
+            <span id="dew-tier-note">{fillText(page.tierRefNote, { tier: defaultTierName, cycleDew: defaultCycleDew })}</span>
+            <a class="tlink tier-ref-link" href={docsSubHref}>{page.tierRefDocsLink} →</a>
+          </p>
+        </div>
+
         <div class="pack-list" id="dew-packs" aria-busy="true" role="radiogroup" aria-labelledby="packs-title">
           {staticPacks.map((pack, i) => (
             <label class="pack pack--static" style={`--i:${i}`}>
@@ -294,6 +343,13 @@ const FACT_ICONS = [
                 <span class="pack-qty"><b class="pack-units">{pack.units}</b><span>{page.unit}</span></span>
                 <span class="pack-credits mono">
                   {fillText(page.baseLine, { count: pack.units, multiplier: multiplierText(pack.units) })}
+                </span>
+                <span class="pack-est" data-base-units={pack.units} data-granted-units={pack.grantedUnits}>
+                  {fillText(page.tierEstWithPromo, {
+                    tier: defaultTierName,
+                    basePct: formatCyclePct(pack.units, defaultRefTier.multiplier),
+                    grantedPct: formatCyclePct(pack.grantedUnits, defaultRefTier.multiplier),
+                  })}
                 </span>
               </span>
               <span class="pack-promo">{fillText(page.firstBonusShort, { label: pack.promoLabel, count: pack.grantedUnits })}</span>
@@ -333,6 +389,7 @@ const FACT_ICONS = [
                 <span class="mono" id="s-credits"></span>
                 <span id="s-was"></span>
               </div>
+              <p class="slip-est" id="s-est" hidden></p>
               <span class="promo-chip" id="s-promo" hidden></span>
 
               <hr class="perf" />
@@ -405,6 +462,7 @@ const FACT_ICONS = [
       <span class="pack-name">
         <span class="pack-qty"><b class="pack-units"></b><span>{page.unit}</span></span>
         <span class="pack-credits mono"></span>
+        <span class="pack-est"></span>
       </span>
       <span class="pack-promo"></span>
       <span class="pack-price"><b class="pack-now"></b><s class="pack-was"></s></span>
@@ -530,9 +588,44 @@ const FACT_ICONS = [
       el.replaceChildren(sign, document.createTextNode(String(amount)));
     };
     const cents = (n: number) => (n % 100 === 0 ? String(n / 100) : (n / 100).toFixed(2));
+    type RefTier = { id: string; multiplier: number; name: string };
+    const refTiers: RefTier[] = Array.isArray(cfg.refTiers) && cfg.refTiers.length
+      ? cfg.refTiers
+      : [{ id: 'spark', multiplier: 1, name: zh ? 'Spark 微光' : 'Spark' }];
+    let activeRefTier: RefTier = refTiers[0];
+    const tierNoteEl = byId('dew-tier-note');
+
     const multiplier = (units: number) => {
       const value = Number(units || 0) / 4;
       return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/0$/, '');
+    };
+    const formatCycleDew = (tierMultiplier: number) => Math.round(Math.max(1, tierMultiplier) * 4).toLocaleString('en-US');
+    const formatCyclePct = (units: number, tierMultiplier: number) => {
+      const pct = ((Number(units || 0) / 4) / Math.max(1, tierMultiplier)) * 100;
+      if (pct < 0.1) return '<0.1%';
+      if (pct < 10) return `${pct.toFixed(1).replace(/\.0$/, '')}%`;
+      return `${Math.round(pct).toLocaleString('en-US')}%`;
+    };
+    const tierEstText = (baseUnits: number, grantedUnits: number, promoAvailable: boolean) => {
+      const basePct = formatCyclePct(baseUnits, activeRefTier.multiplier);
+      if (promoAvailable && grantedUnits > baseUnits) {
+        return fill(t.tierEstWithPromo, {
+          tier: activeRefTier.name,
+          basePct,
+          grantedPct: formatCyclePct(grantedUnits, activeRefTier.multiplier),
+        });
+      }
+      return fill(t.tierEstBase, {
+        tier: activeRefTier.name,
+        pct: basePct,
+      });
+    };
+    const updateStaticPackEstimates = () => {
+      list.querySelectorAll<HTMLElement>('.pack--static .pack-est').forEach((el) => {
+        const baseUnits = Number(el.dataset.baseUnits || 0);
+        const grantedUnits = Number(el.dataset.grantedUnits || baseUnits);
+        el.textContent = tierEstText(baseUnits, grantedUnits, grantedUnits > baseUnits);
+      });
     };
     const hasCjk = (s: string) => /[㐀-鿿]/.test(s);
     const uuid = () =>
@@ -580,10 +673,15 @@ const FACT_ICONS = [
         for (let i = 0; i < dropsToDraw; i++) drops.appendChild(document.createElement('i'));
 
         node.querySelector('.pack-units')!.textContent = String(plan.baseUnits ?? plan.units);
+        const baseUnits = plan.baseUnits ?? plan.units;
         node.querySelector('.pack-credits')!.textContent = fill(t.baseLine, {
-          count: plan.baseUnits ?? plan.units,
-          multiplier: multiplier(plan.baseUnits ?? plan.units),
+          count: baseUnits,
+          multiplier: multiplier(baseUnits),
         });
+        const estEl = node.querySelector<HTMLElement>('.pack-est');
+        if (estEl) {
+          estEl.textContent = tierEstText(baseUnits, plan.grantedUnits, Boolean(plan.promoAvailable));
+        }
         const promo = node.querySelector<HTMLElement>('.pack-promo')!;
         promo.textContent = plan.promoAvailable
           ? fill(t.firstBonusShort, { label, count: plan.grantedUnits })
@@ -703,6 +801,22 @@ const FACT_ICONS = [
       byId('s-was').textContent = plan?.promoAvailable
         ? fill(t.slipList, { count: plan.bonusUnits ?? plan.units })
         : plan ? fill(t.grantedLine, { count: plan.grantedUnits }) : '';
+      const slipEst = byId('s-est');
+      if (plan) {
+        const baseUnits = plan.baseUnits ?? plan.units;
+        const basePct = formatCyclePct(baseUnits, activeRefTier.multiplier);
+        slipEst.textContent = plan.promoAvailable && plan.grantedUnits > baseUnits
+          ? fill(t.slipTierEstPromo, {
+              tier: activeRefTier.name,
+              basePct,
+              grantedPct: formatCyclePct(plan.grantedUnits, activeRefTier.multiplier),
+            })
+          : fill(t.slipTierEst, { tier: activeRefTier.name, pct: basePct });
+        slipEst.hidden = false;
+      } else {
+        slipEst.textContent = '';
+        slipEst.hidden = true;
+      }
       const promo = byId('s-promo');
       const label = plan ? (zh ? plan.promoLabel : plan.promoLabelEn) : '';
       promo.textContent = label;
@@ -891,6 +1005,22 @@ const FACT_ICONS = [
     document.querySelectorAll<HTMLInputElement>('input[name="dew-currency"]').forEach((input) => {
       input.addEventListener('change', () => {
         if (input.checked) void loadPlans(input.value);
+      });
+    });
+    document.querySelectorAll<HTMLInputElement>('input[name="dew-ref-tier"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        const found = refTiers.find((item) => item.id === input.value);
+        if (!found) return;
+        activeRefTier = found;
+        if (tierNoteEl) tierNoteEl.textContent = fill(t.tierRefNote, { tier: activeRefTier.name, cycleDew: formatCycleDew(activeRefTier.multiplier) });
+        const currentSet = sets[currency];
+        if (currentSet) {
+          renderPlans(currentSet);
+        } else {
+          updateStaticPackEstimates();
+        }
+        updateSlip();
       });
     });
     retry.addEventListener('click', () => void loadPlans(currency));
@@ -1345,6 +1475,90 @@ const FACT_ICONS = [
     line-height: 1.2;
     color: var(--ink-2);
   }
+  .tier-ref {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--card);
+  }
+  .tier-ref-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  .tier-ref-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .tier-ref-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tier-ref-opt {
+    position: relative;
+    cursor: pointer;
+  }
+  .tier-ref-opt input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .tier-ref-opt span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm, 8px);
+    background: var(--paper, #fff);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    transition:
+      border-color var(--t-fast),
+      background var(--t-fast),
+      color var(--t-fast);
+  }
+  .tier-ref-opt span small {
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .tier-ref-opt:hover span {
+    border-color: var(--ink-3);
+    color: var(--ink);
+  }
+  .tier-ref-opt input:checked + span {
+    border-color: #141838;
+    background: #141838;
+    color: #f6f4fa;
+  }
+  .tier-ref-opt input:checked + span small {
+    color: rgba(246, 244, 250, 0.72);
+  }
+  .tier-ref-opt input:focus-visible + span {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+  .tier-ref-note {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .tier-ref-link {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
   .pack-credits {
     grid-column: 2;
     grid-row: 2;
@@ -1352,6 +1566,14 @@ const FACT_ICONS = [
     font-size: 12.5px;
     line-height: 1.3;
     color: var(--ink-3);
+  }
+  .pack-est {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-2);
   }
   .pack-promo {
     grid-column: 2;
@@ -1571,7 +1793,17 @@ const FACT_ICONS = [
     color: var(--ink-3);
   }
   .slip-sub #s-was {
-    text-decoration: line-through;
+    color: var(--accent-ink);
+    font-weight: 550;
+  }
+  .slip-est {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .slip-est[hidden] {
+    display: none;
   }
   .promo-chip {
     display: inline-block;

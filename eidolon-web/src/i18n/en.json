@@ -493,7 +493,7 @@
         "id": "fable",
         "greek": "✦",
         "name": "Fable",
-        "tagline": "Twice the Echo of Symbiosis, plus one-on-one time with the founder.",
+        "tagline": "More than 3× the Echo of Symbiosis, plus one-on-one time with the founder.",
         "price": "2899.00",
         "currency": "$",
         "period": "/ 31 days",
@@ -536,7 +536,7 @@
       },
       {
         "q": "How do payment and renewal work?",
-        "a": "CNY: WeChat Pay or Alipay, renewed manually every 31 days — nothing is charged automatically. USD: card, Apple Pay or Google Pay; it renews automatically, you can cancel anytime in the app, and your benefits last until the paid period ends. Waffo processes payments as merchant of record, so we never see your card number."
+        "a": "CNY: WeChat Pay or Alipay, renewed manually every 31 days — nothing is charged automatically. USD: card, Apple Pay or Google Pay; it renews automatically, you can cancel anytime in the app, and your benefits last until the paid period ends. Renewing the same plan extends service by 31 days and does not reset or add to Echo already spent in the current cycle. Waffo processes payments as merchant of record, so we never see your card number."
       },
       {
         "q": "What happens when my Echo runs out?",
@@ -544,11 +544,11 @@
       },
       {
         "q": "What if I need more Echo?",
-        "a": "Buy Chrono Dew: the balance never expires, is used after an active subscription’s period allowance runs out, and is available in the app or on the website without an account. You can also pay the difference to upgrade. Dew requires an active subscription and never raises tier access by itself."
+        "a": "When your cycle Echo runs short, upgrading to a higher plan (paying only the difference) is the best value; you can also buy non-expiring Chrono Dew in the app or on the website without an account (spent only after cycle Echo runs out). Note: renewing the same plan only extends your expiry date and does not immediately add Echo to the current cycle. Dew requires an active subscription and never raises tier access by itself."
       },
       {
         "q": "How does a mid-cycle upgrade work?",
-        "a": "The unused days of your current plan are credited, so you only pay the difference. The new plan takes effect immediately; your remaining days are kept and a new 31-day period is added."
+        "a": "The unused days of your current plan are credited, so you only pay the difference. The new tier and its Echo allowance take effect immediately while your current expiry date stays unchanged."
       },
       {
         "q": "How do first-period gifts work?",
@@ -580,7 +580,9 @@
       "invalid": "Enter a valid email address, like name@example.com.",
       "creating": "Creating a checkout session for {email}…",
       "redirecting": "Opening checkout…",
-      "failed": "Couldn’t start checkout ({error}). Try again in a moment, or subscribe in the app."
+      "failed": "Couldn’t start checkout ({error}). Try again in a moment, or subscribe in the app.",
+      "rulesHint": "Renewing the same plan extends expiry by 31 days only and does not reset current-cycle Echo; upgrade or add Dew if you run low mid-cycle.",
+      "rulesLink": "Terms & refund policy"
     },
     "firstTag": "first period",
     "then": "then {price} / 31 days",
@@ -598,7 +600,36 @@
     "plansH": "Five plans",
     "gauge": "Five depths — pick one to jump to its plan",
     "startHere": "Start here",
-    "faqMore": "Still have a question? Email us"
+    "faqMore": "Still have a question? Email us",
+    "rules": {
+      "eyebrow": "Billing & Echo Guide",
+      "title": "4 things to know **before you pay**",
+      "lede": "Plain-language rules in 30 seconds — what you get, how cycles reset, spend order, and renewal & refunds.",
+      "items": [
+        {
+          "no": "01",
+          "title": "What you get",
+          "body": "A subscription covers 31 days of service, your plan’s default model and feature access, and a cycle Echo allowance (e.g. Spark = 4 Dew, Resonance = 32 Dew, Genesis = 164 Dew per cycle). Chrono Dew is a non-expiring top-up balance (4 Dew = 1× Echo) that adds allowance only — it does not raise tier access and requires an active subscription."
+        },
+        {
+          "no": "02",
+          "title": "How your cycle resets",
+          "body": "Cycle Echo starts with your subscription and refreshes to full every 31 days; unused cycle Echo does not roll over. When both cycle Echo and Dew hit zero, active paid plans light the Emergency Lantern (10 text-only turns/day, 5 in Pure Companionship; refreshes daily at 04:00). Journal, to-dos, memories, and history stay fully available."
+        },
+        {
+          "no": "03",
+          "title": "Subscription vs. Dew spend order",
+          "body": "Your subscription’s cycle Echo is always spent first. Chrono Dew is only deducted after cycle Echo runs out, and the Emergency Lantern only kicks in once both are spent. Unused Dew never expires (except on terminated accounts) and stays available across future cycles."
+        },
+        {
+          "no": "04",
+          "title": "Renewal, upgrades & refunds",
+          "body": "CNY plans renew manually every 31 days with no auto-charge; USD plans auto-renew and can be canceled anytime in the app. Renewing the same plan extends expiry by 31 days only and does not reset or add current-cycle Echo — if you run low mid-cycle, upgrading (prorated for remaining days, expiry unchanged) is the best value, or top up with Dew. Refunds: spent Echo and Dew are non-refundable by default; refunds apply only for (1) first-time subscriptions within 7 days with core allowance unused (full), (2) duplicate system charges (full), or (3) our outage exceeding 72 hours (prorated). Email support@instarmony.com with your account email and order ID (2 business days response; 5–10 business days refund)."
+        }
+      ],
+      "docsLink": "See typical consumption guide",
+      "termsLink": "Read full Terms & Refund Policy"
+    }
   },
   "dewPage": {
     "eyebrow": "Echo credit packs · No signup",
@@ -628,7 +659,7 @@
     ],
     "packsLabel": "Price list",
     "packsTitle": "Choose your Chrono Dew",
-    "packsLede": "Six permanent prices, with a lower unit price at larger sizes. The two starter packs double on first purchase; the four larger packs add a flat 50%, once per pack per account and shared across currencies.",
+    "packsLede": "Six list packs — more Dew, less per drop (4 Dew = 1× Echo). The first two packs double on your first purchase; the four larger packs add 50%, once per account and pack across CNY and USD. Select your plan below to estimate each pack’s share of that plan’s cycle Echo.",
     "regionLabel": "Billing",
     "regionCn": "Mainland China · CNY",
     "regionIntl": "Everywhere else · USD",
@@ -711,7 +742,15 @@
     "faq": [
       {
         "q": "How does Chrono Dew relate to the echo in my plan?",
-        "a": "Echo is Sholarel's usage allowance. Your plan grants a fresh allowance every cycle; Chrono Dew is extra echo you buy separately, and it never expires. The plan's allowance is always used first — Dew is only spent after it runs out."
+        "a": "Echo is Sholarel’s usage allowance. Your plan grants a fresh allowance each cycle; renewing the same plan extends service by 31 days without adding to or resetting Echo already spent in the current cycle. When you need more Echo mid-cycle, paying the difference to upgrade is the best value, or you can top up non-expiring Chrono Dew (cycle Echo is always spent first)."
+      },
+      {
+        "q": "How long does Chrono Dew last? Why isn't it priced by month or half-month?",
+        "a": "Chrono Dew is a non-expiring Echo balance deducted by actual usage, not a fixed-day pass. Because models differ across plans and consumption varies widely with chat frequency, context length, voice/video calls, and web research, the same pack lasts very different lengths of time for different people. The clearest gauge is to select your plan above to see how many Dew equal one full cycle plus the estimated share (4 Dew = 1× Echo; e.g. one Spark cycle = 4 Dew, Resonance = 32 Dew, Genesis = 164 Dew). Any unused Dew never expires."
+      },
+      {
+        "q": "When my cycle Echo runs out, should I buy Dew, upgrade, or renew?",
+        "a": "Renewing the same plan only extends your expiry date by 31 days and does not reset or add current-cycle Echo. If you run low mid-cycle: (1) if it happens often, upgrading to a higher tier (prorated for remaining days, expiry unchanged) gives the best value; (2) if you only need an occasional boost, non-expiring Chrono Dew is the most flexible option."
       },
       {
         "q": "How does the first-purchase offer work?",
@@ -739,7 +778,15 @@
     "band": {
       "h2": "Dew is claimed **in the app**.",
       "lede": "Don’t have Sholarel yet? Download it first — or, for a recurring Echo allowance every 31 days, see the plans."
-    }
+    },
+    "tierRefLabel": "Estimate by plan",
+    "tierRefAria": "Select subscription plan for cycle Echo estimate",
+    "tierRefNote": "Under the selected {tier} plan, one full cycle’s base Echo equals {cycleDew} Dew (4 Dew = 1×); percentages below are estimates under that plan (actual duration varies with chat frequency, model, and calls).",
+    "tierRefDocsLink": "See typical consumption guide",
+    "tierEstBase": "{tier} plan est.: ~{pct} of cycle Echo",
+    "tierEstWithPromo": "{tier} plan est.: ~{basePct} base · ~{grantedPct} first purchase",
+    "slipTierEst": "{tier} plan est.: ~{pct} of cycle Echo",
+    "slipTierEstPromo": "{tier} plan est.: ~{basePct} base · ~{grantedPct} first purchase"
   },
   "downloadPage": {
     "label": "Download",

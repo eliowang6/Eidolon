@@ -9,6 +9,13 @@ description: "Sholarel's five 31-day plans, Echo allowances, Emergency Lantern, 
 
 Paid Sholarel plans use a **31-day period**. A plan mainly determines the default companion model, the Echo allowance for the period, and which advanced capabilities are available.
 
+## 4 things to know before you pay
+
+1. **What you get**: A subscription covers 31 days of service, your plan’s default model and feature access, and a cycle Echo allowance (e.g. Spark = 4 Dew, Resonance = 32 Dew, Genesis = 164 Dew per cycle). Chrono Dew is a non-expiring top-up balance (4 Dew = 1× Echo) that adds allowance only — it does not raise tier access and requires an active subscription.
+2. **How your cycle resets**: Cycle Echo starts with your subscription and refreshes to full every 31 days; unused cycle Echo does not roll over. When both cycle Echo and Dew hit zero, active paid plans light the Emergency Lantern (10 text-only turns/day, 5 in Pure Companionship; resets daily at 04:00). Journal, to-dos, memories, and history stay available.
+3. **Subscription vs. Dew spend order**: Your subscription’s cycle Echo is always spent first. Chrono Dew is only deducted after cycle Echo runs out, and the Emergency Lantern activates only after both are spent. Unused Dew never expires (except on terminated accounts).
+4. **Renewal, upgrades & refunds**: CNY plans renew manually every 31 days with no auto-charge; USD plans auto-renew and can be canceled anytime in the app. **Renewing the same plan extends expiry by 31 days only and does not reset or add current-cycle Echo.** When running low mid-cycle, upgrading (prorated for remaining days, expiry unchanged) is the best value, or top up with Dew. Spent Echo and Dew are non-refundable by default; refunds apply only for (1) first-time subscriptions within 7 days with core allowance unused (full), (2) duplicate system charges (full), or (3) our outage exceeding 72 hours (prorated). Email \support@instarmony.com\ with your account email and order ID (2 business days response; 5–10 business days refund).
+
 ## Five plans
 
 | Plan | Default model | Echo per period | CNY regular | USD regular |
@@ -79,24 +86,30 @@ Existing model and feature preferences are not overwritten. Leaving Pure Compani
 
 ## Chrono Dew
 
-Chrono Dew is a permanent extra Echo balance that requires an active subscription to buy and use.
+Chrono Dew is an extra Echo balance that never expires (**4 Dew = 1× Echo**). An active subscription is required to purchase and use it.
 
-| Base amount | CNY | USD |
-|---:|---:|---:|
-| 1 Dew | ¥9.9 | $1.99 |
-| 4 Dew | ¥32 | $4.99 |
-| 20 Dew | ¥128 | $19 |
-| 80 Dew | ¥488 | $69 |
-| 400 Dew | ¥2,198 | $319 |
-| 1,000 Dew | ¥4,998 | $749 |
+| Base quantity | Echo equivalent | China price | International price |
+|---:|---:|---:|---:|
+| 1 Dew | 0.25× | ¥9.9 | $1.99 |
+| 4 Dew | 1× | ¥32 | $4.99 |
+| 20 Dew | 5× | ¥128 | $19 |
+| 80 Dew | 20× | ¥488 | $69 |
+| 400 Dew | 100× | ¥2,198 | $319 |
+| 1,000 Dew | 250× | ¥4,998 | $749 |
 
 For the first purchase of each pack, the list price stays the same: the 1 and 4 Dew packs double, while the four larger packs add a flat 50%. Eligibility is shared across CNY and USD per account and pack. An unpaid expired order does not consume it.
+
+### Why isn’t Dew priced by month or half-month?
+
+Chrono Dew is a usage-based Echo balance rather than a fixed-day pass. Because default models differ across plans and consumption depends heavily on chat frequency, context length, voice/video calls, and web research, the same pack lasts very different lengths of time for different people.
+
+The clearest way to estimate is against your **current subscription’s full-cycle Echo** (Spark = 4 Dew, Resonance = 32 Dew, Genesis = 164 Dew, Symbiosis = 1,680 Dew, Fable = 5,800 Dew per 31-day cycle). Both the in-app Dew panel and the website Dew page show estimated cycle percentages under your current or selected plan, and unused Dew never expires.
 
 Dew does not raise the subscription tier and cannot unlock models or features above the current plan by itself.
 
 ## Switching and upgrading
 
-Open **Settings → Subscription & allowance** to see the current plan, remaining days and available Echo. When upgrading, the unused portion of the current plan is credited by remaining days and only the difference is charged. The new plan takes effect immediately with a new 31-day period.
+Open **Settings → Subscription & Echo** to see the current plan, remaining days and available Echo. When upgrading, the unused portion of the current plan is credited by remaining days and only the difference is charged; the new tier and its Echo allowance take effect immediately while **your current expiry date stays unchanged**. Renewing the same plan extends expiry by 31 days without resetting or adding current-cycle Echo.
 
 ## FAQ
 
