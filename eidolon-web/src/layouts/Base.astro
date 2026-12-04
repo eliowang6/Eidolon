@@ -13,6 +13,8 @@ interface Props {
   description: string;
   keywords?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>[];
   bodyClass?: string;
@@ -26,6 +28,8 @@ const {
   description,
   keywords = '',
   ogImage,
+  ogType = 'website',
+  publishedTime,
   noindex = false,
   jsonLd = [],
   bodyClass = '',

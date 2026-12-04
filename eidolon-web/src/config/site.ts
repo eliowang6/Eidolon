@@ -18,6 +18,7 @@ export const SITE = {
   release: {
     windows: 'https://api.sholarel.instarmony.com/eidolon/api/updater/windows/x86_64/0.0.1',
     android: 'https://api.sholarel.instarmony.com/eidolon/api/updater/android/arm64-v8a/0.0.1',
+    changelog: 'https://api.sholarel.instarmony.com/eidolon/api/updater/changelog',
   },
   // The documentation ships with the site, under /docs/. It used to live on
   // the lab host at /docs/build/, which made the two hosts compete for the

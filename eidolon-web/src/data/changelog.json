@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-04T11:00:00Z",
+  "releases": [
+    {
+      "version": "3.7.2",
+      "display_version": "3.7.2",
+      "date": "2026-12-04",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "更新日志双端联动、生活动态互动与搜索提速",
+        "items": [
+          "应用内全面接入更新日志：更新弹窗、下载进度页、更新后首次进入以及「设置 → 关于」都能直接查看清晰的版本亮点，官网日志同步更新。",
+          "「生活」动态评论支持直接发送表情包、长内容可折叠展开，并修复紧接着回复伙伴评论时偶发未响应的问题。",
+          "聊天记录搜索大幅提速，同时优化了聊天输入框的多行高度限制与自动滚动体验。",
+          "安卓端精准适配底部系统导航栏与手势条安全区，并进一步打磨了首页、生活页、对话与设置页的细节排版。"
+        ]
+      },
+      "en": {
+        "title": "In-App Release Notes, Life Feed Replies & Faster Search",
+        "items": [
+          "Added user-friendly release notes across update dialogs, progress screens, post-update highlights, and Settings → About, synced live with the website.",
+          "Life feed comments now support custom stickers and collapsible long posts, and quick replies right after your companion’s comment are no longer dropped.",
+          "Significantly sped up chat history search and refined multi-line chat composer sizing and scrolling.",
+          "Improved Android bottom navigation and gesture bar safe-area spacing alongside visual refinements across Home, Life, Chat, and Settings."
+        ]
+      }
+    },
+    {
+      "version": "3.7.1",
+      "display_version": "3.7.1",
+      "date": "2026-12-04",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "全端视觉精修与通话体验升级",
+        "items": [
+          "桌面、手机与网页端统一打磨了新视觉细节，引用回复和音视频通话界面更协调顺手。",
+          "修复安卓端跳转系统浏览器支付偶发异常的问题，升级与购买流程更顺畅。"
+        ]
+      },
+      "en": {
+        "title": "Visual Polish & Call Experience",
+        "items": [
+          "Refined the new visual design across desktop, mobile, and web, with cleaner quote replies and call screens.",
+          "Fixed an Android issue where opening the system browser for checkout could fail."
+        ]
+      }
+    },
+    {
+      "version": "3.7.0",
+      "display_version": "3.7.0",
+      "date": "2026-12-03",
+      "level": "major",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "纸页美学全面焕新 · 一起听与更自然的语音",
+        "items": [
+          "全端换上 Archival Cotton 纸页新视觉，阅读、手账与对话界面更柔和耐看。",
+          "支持感知本机正在播放的音乐和媒体，可以和伙伴真正「一起听」。",
+          "升级新一代语音合成模型，语音消息和朗读听起来更自然有温度。",
+          "多端网络波动和长对话场景下的容错进一步加固，连接更稳。"
+        ]
+      },
+      "en": {
+        "title": "Archival Cotton Redesign, Listen Together & Natural Voices",
+        "items": [
+          "Introduced the Archival Cotton visual refresh across every screen for calmer, paper-inspired reading and chatting.",
+          "Added native media awareness so your companion can listen along with whatever is playing on your device.",
+          "Upgraded voice synthesis for warmer, more natural voice messages.",
+          "Hardened conversation routing and recovery during network hiccups."
+        ]
+      }
+    },
+    {
+      "version": "3.6.4",
+      "display_version": "3.6.4",
+      "date": "2026-12-01",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "按需深度思考与更克制的主动消息",
+        "items": [
+          "对话默认按话题复杂度自动调节思考深度，日常闲聊回复更快，复杂问题想得更透。",
+          "主动消息支持智能调节频率，减少打扰的同时保留恰到好处的关心。",
+          "历史对话里发送过的文档现在可以随时回看，天气显示更稳定省流。"
+        ]
+      },
+      "en": {
+        "title": "Adaptive Thinking & Smarter Check-Ins",
+        "items": [
+          "Conversations now adapt thinking depth automatically — quick for casual chats, deeper for complex topics.",
+          "Proactive check-ins adjust their cadence more thoughtfully so they feel timely without interrupting.",
+          "Previously shared documents can now be revisited in chat history, with steadier weather updates."
+        ]
+      }
+    },
+    {
+      "version": "3.6.0",
+      "display_version": "3.6.0",
+      "date": "2026-11-27",
+      "level": "major",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "决策预演室 · 桌面手账跨页改版",
+        "items": [
+          "新增「决策预演室」：拿不定主意时，陪你分三步把利弊、直觉和退路想清楚。",
+          "新增官方伙伴形象预设，并重做了桌面端「生活 / 我们」跨页手账排版。",
+          "整包更新改用全屏进度场景，更新中断后草稿也不会莫名消失或复现。",
+          "优化回复表达，减少生硬套话，聊起来更像真正在对话。"
+        ]
+      },
+      "en": {
+        "title": "Decision Rehearsal Room & Desktop Journal Spread",
+        "items": [
+          "Added the Decision Rehearsal Room to help you talk through tough choices in three clear steps.",
+          "Added official companion appearance presets and redesigned the desktop Life & Us journal spread.",
+          "Full-package updates now use a dedicated progress view, and unsent drafts stay reliably saved across restarts.",
+          "Trimmed repetitive phrasing so replies feel more genuine and natural."
+        ]
+      }
+    },
+    {
+      "version": "3.5.1",
+      "display_version": "3.5.0 – 3.5.1",
+      "date": "2026-11-26",
+      "level": "major",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "网页端轻盈上线 · 每日星签与渐进授权",
+        "items": [
+          "网页端 Sholarel Lite 正式开放，免安装也能在浏览器里继续和伙伴聊天；注册不再强制邀请码。",
+          "新增每日签笺与小剧场体验，每天打开都有一点轻巧的小惊喜。",
+          "位置与感知改为按需渐进授权，并自动过滤定位漂移，更省心也更克制。"
+        ]
+      },
+      "en": {
+        "title": "Web Sholarel Lite, Daily Folio & Progressive Permissions",
+        "items": [
+          "Opened Sholarel Lite on the web so you can chat right from any browser; invite codes are now optional.",
+          "Added the Daily Fortune Folio for a small daily ritual when you open the app.",
+          "Location and sensing permissions are now requested progressively with anti-drift filtering."
+        ]
+      }
+    },
+    {
+      "version": "3.4.0",
+      "display_version": "3.4.0",
+      "date": "2026-11-21",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "方案梯度升级与异常护航模式",
+        "items": [
+          "升级各档订阅的回响额度梯度，并统一了全端方案说明。",
+          "新增模型异常时的柔顺护航模式，即使上游波动也能保持自然陪伴不掉线。"
+        ]
+      },
+      "en": {
+        "title": "Upgraded Plan Allowances & Resilient Companion Mode",
+        "items": [
+          "Expanded Echo allowances across subscription tiers and aligned plan details everywhere.",
+          "Added a graceful fallback mode so conversations stay warm and steady even during upstream outages."
+        ]
+      }
+    },
+    {
+      "version": "3.2.18",
+      "display_version": "3.2.14 – 3.2.19",
+      "date": "2026-11-18",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "对话连续性与记忆召回细节修复",
+        "items": [
+          "修复新消息偶尔被较早的截图记录带偏的问题，现在会明确优先回应你当前说的话。",
+          "长对话断线重连和主动关怀话题跟进更连贯，减少记忆召回噪音。"
+        ]
+      },
+      "en": {
+        "title": "Conversation Continuity & Memory Recall Fixes",
+        "items": [
+          "Fixed an issue where older screenshots could overshadow your latest message.",
+          "Improved long-conversation reconnection and proactive topic follow-up with cleaner memory recall."
+        ]
+      }
+    },
+    {
+      "version": "3.2.7",
+      "display_version": "3.2.4 – 3.2.7",
+      "date": "2026-11-11",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "国内下载加速与引用气泡优化",
+        "items": [
+          "中国大陆地区自动启用优化下载线路，并保留直连兜底，安装与更新更快更稳。",
+          "引用气泡支持发完自动清空，伙伴与用户的称谓/性别设置彼此独立，安卓推送也不再重复打扰。"
+        ]
+      },
+      "en": {
+        "title": "Faster Regional Downloads & Cleaner Replies",
+        "items": [
+          "Automatic region-aware download routing with direct fallback makes installs and updates faster and steadier.",
+          "Quote replies clear cleanly after sending, companion and user gender settings are now separate, and duplicate Android pushes are fixed."
+        ]
+      }
+    },
+    {
+      "version": "3.0.18",
+      "display_version": "3.0.18",
+      "date": "2026-11-06",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "android"
+      ],
+      "zh": {
+        "title": "安卓增量进度与手机端排版整理",
+        "items": [
+          "安卓增量更新会显示实时进度；万一失败，会告诉你停在了哪一步。",
+          "手机端手账首页的留言清单和天气显示更整齐了。"
+        ]
+      },
+      "en": {
+        "title": "Android Incremental Progress & Mobile Tidy-Up",
+        "items": [
+          "Android incremental updates show live progress — and if one fails, you can see which step it stopped at.",
+          "Tidier message list and weather on the mobile journal home."
+        ]
+      }
+    },
+    {
+      "version": "3.0.17",
+      "display_version": "3.0.17",
+      "date": "2026-11-05",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "媒体气泡、记忆召回与纸片风手机首页",
+        "items": [
+          "音频和文档在对话里有了自己的气泡，图片和视频可以直接打开或下载。",
+          "记忆召回更准：你提过的事，更容易在该想起的时候被想起。",
+          "手机端首页换成了纸片质感。",
+          "更新分阶段显示进度，超时会如实提示；安卓强制更新在必要时可以改用浏览器下载。"
+        ]
+      },
+      "en": {
+        "title": "Media Bubbles, Better Recall & Paper-Card Mobile Home",
+        "items": [
+          "Audio and documents get their own bubbles in the chat; images and videos open or download right there.",
+          "Better memory recall: things you mentioned are more likely to come back at the right moment.",
+          "A paper-card look for the mobile home screen.",
+          "Updates show progress step by step and say so honestly when they time out; forced Android updates can fall back to a browser download."
+        ]
+      }
+    },
+    {
+      "version": "3.0.16",
+      "display_version": "3.0.15 – 3.0.16",
+      "date": "2026-11-04",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "溯时星露上线与安卓增量更新",
+        "items": [
+          "启动更快，从后台切回来几乎不用等。",
+          "音频、视频附件不再被误拒，大一点的文件也能发。",
+          "安卓：后台推送收到的消息会先存到本地，打开 App 就能看到。",
+          "溯时星露上线：在官网不用注册就能买，再用一次性口令领进账户。",
+          "安卓从 3.0.16 起支持增量更新，只下载变化的部分。"
+        ]
+      },
+      "en": {
+        "title": "Chrono Dew & Android Incremental Updates",
+        "items": [
+          "Faster startup, and almost no wait when you come back from the background.",
+          "Audio and video attachments are no longer wrongly rejected; larger files go through.",
+          "Android: messages fetched by background push are saved locally, so they’re there when you open the app.",
+          "Chrono Dew launches: buy it on the website without signing up, then claim it with a one-time code.",
+          "From 3.0.16, Android updates download only what changed."
+        ]
+      }
+    },
+    {
+      "version": "3.0.14",
+      "display_version": "3.0.14",
+      "date": "2026-11-03",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "账号找回与安卓连接稳定性优化",
+        "items": [
+          "附件处理和主动消息更稳定。",
+          "安卓改用内置的证书信任库，减少部分设备连不上的情况。",
+          "忘了用户名或密码，可以在 App 里用邮箱验证码找回。",
+          "安卓首次登录时会请你授权通知和离线推送；「回复建议」可以在设置里开关。"
+        ]
+      },
+      "en": {
+        "title": "Account Recovery & Android Connectivity",
+        "items": [
+          "Steadier attachments and proactive messages.",
+          "Android now ships its own certificate trust store, so fewer devices fail to connect.",
+          "Forgot your username or password? Recover it in the app with an email code.",
+          "On first sign-in, Android asks for notification and offline-push consent; suggested replies can be switched off in Settings."
+        ]
+      }
+    },
+    {
+      "version": "3.0.8",
+      "display_version": "3.0.8",
+      "date": "2026-11-02",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "支付页打开问题修复",
+        "items": [
+          "修复点击「升级」后支付页打不开的问题；支付页暂时打不开时，会如实提示要等多久。"
+        ]
+      },
+      "en": {
+        "title": "Checkout Page Fix",
+        "items": [
+          "Fixed the payment page not opening after tapping Upgrade; if it’s briefly unavailable, it now tells you how long to wait."
+        ]
+      }
+    },
+    {
+      "version": "3.0.7",
+      "display_version": "3.0.7",
+      "date": "2026-11-02",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "下载线路自动切换",
+        "items": [
+          "下载默认走 CDN 加速线路，不通时自动换到备用线路。"
+        ]
+      },
+      "en": {
+        "title": "Automatic Download Fallback",
+        "items": [
+          "Downloads use the CDN by default and switch to a backup line automatically if it can’t be reached."
+        ]
+      }
+    },
+    {
+      "version": "3.0.5",
+      "display_version": "3.0.5",
+      "date": "2026-11-01",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "订阅页滚动修复",
+        "items": [
+          "修复订阅页无法滚动的问题，五档方案排成两行。"
+        ]
+      },
+      "en": {
+        "title": "Plans Page Scroll Fix",
+        "items": [
+          "Fixed the plans page not scrolling; the five plans now sit in two rows."
+        ]
+      }
+    },
+    {
+      "version": "3.0.4",
+      "display_version": "3.0.4",
+      "date": "2026-11-01",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "订阅页视觉重做与分区定价",
+        "items": [
+          "订阅页视觉重做；人民币与美元分区定价。"
+        ]
+      },
+      "en": {
+        "title": "Redesigned Plans & Regional Pricing",
+        "items": [
+          "A redesigned plans page, with separate CNY and USD pricing."
+        ]
+      }
+    },
+    {
+      "version": "3.0.1",
+      "display_version": "3.0.1",
+      "date": "2026-11-01",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "接入 Waffo 支付",
+        "items": [
+          "接入 Waffo 支付。"
+        ]
+      },
+      "en": {
+        "title": "Waffo Payments",
+        "items": [
+          "Waffo payments."
+        ]
+      }
+    },
+    {
+      "version": "3.0.0",
+      "display_version": "3.0.0",
+      "date": "2026-11-01",
+      "level": "major",
+      "visibility": "public",
+      "notify_in_app": false,
+      "start": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "公开测试版发布",
+        "items": [
+          "公开测试版发布：订阅权益与额度重置卡、成长体系与小游戏、任务中心，登录页重做。"
+        ]
+      },
+      "en": {
+        "title": "Public Beta Release",
+        "items": [
+          "Public beta release: plan benefits and quota-reset cards, growth and mini-games, a task center, and a new sign-in page."
+        ]
+      }
+    }
+  ]
+}

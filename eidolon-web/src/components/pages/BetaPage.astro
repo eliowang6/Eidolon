@@ -1,16 +1,18 @@
 ---
 /**
- * Changelog (/beta.html): every public release since the beta opened, newest
- * first, grouped by day. The masthead card plots releases per day — counted
- * from this same list, so it can never drift from what's written below.
+ * Changelog (/changelog.html & /beta.html): every public release since the beta
+ * opened, newest first, grouped by day. Static baseline comes from
+ * `src/data/changelog.json` (synced from `eidolon/releases/changelog.json`),
+ * and the browser hydrates any newer releases live from `/updater/changelog`.
  */
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import Faq from '../Faq.astro';
 import PageHero from '../PageHero.astro';
 import Release from '../Release.astro';
-import { GITHUB_ISSUES } from '../../config/site';
+import { GITHUB_ISSUES, SITE } from '../../config/site';
 import { pr, prPlain, t, type Lang } from '../../i18n';
+import changelogSource from '../../data/changelog.json';
 
 interface Props {
   lang: Lang;
@@ -19,33 +21,86 @@ const { lang } = Astro.props;
 const copy = t(lang);
 const cl = copy.changelogPage;
 
-type Day = (typeof cl.days)[number] & { start?: boolean };
-const days = cl.days as Day[];
+interface SourceRelease {
+  version: string;
+  display_version?: string;
+  date: string;
+  start?: boolean;
+  zh: { title?: string; items: string[] };
+  en: { title?: string; items: string[] };
+}
+
+interface DayGroup {
+  iso: string;
+  date: string;
+  start?: boolean;
+  releases: Array<{ v: string; title?: string; items: string[] }>;
+}
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function formatDayLabel(iso: string, locale: Lang): string {
+  const [, mm, dd] = iso.split('-');
+  const m = Number(mm);
+  const d = Number(dd);
+  if (!Number.isFinite(m) || !Number.isFinite(d)) return iso;
+  return locale === 'en' ? `${MONTHS_EN[m - 1] ?? iso} ${d}` : `${m} 月 ${d} 日`;
+}
+
+const sourceReleases = (changelogSource.releases ?? []) as SourceRelease[];
+const grouped = new Map<string, DayGroup>();
+for (const rel of sourceReleases) {
+  const loc = lang === 'en' ? rel.en : rel.zh;
+  const items = Array.isArray(loc?.items) ? loc.items : [];
+  if (!items.length) continue;
+  let day = grouped.get(rel.date);
+  if (!day) {
+    day = { iso: rel.date, date: formatDayLabel(rel.date, lang), releases: [] };
+    grouped.set(rel.date, day);
+  }
+  if (rel.start) day.start = true;
+  day.releases.push({
+    v: rel.display_version || rel.version,
+    title: loc?.title || undefined,
+    items,
+  });
+}
+const days: DayGroup[] = [...grouped.values()];
+
 // "3.0.15 – 3.0.16" is two releases shipped together.
 const releaseCount = (v: string) => {
   const [from, to] = v.split('–').map((part) => Number(part.trim().split('.').pop()));
   return Number.isFinite(to) ? to - from + 1 : 1;
 };
-const cadence = [...days].reverse().map((day) => ({
+const allCadence = [...days].reverse().map((day) => ({
   iso: day.iso,
   n: day.releases.reduce((sum, rel) => sum + releaseCount(rel.v), 0),
 }));
-const tallest = Math.max(...cadence.map((c) => c.n));
-const total = cadence.reduce((sum, c) => sum + c.n, 0);
+const cadence = allCadence.slice(-10);
+const tallest = Math.max(1, ...cadence.map((c) => c.n));
+const total = allCadence.reduce((sum, c) => sum + c.n, 0);
+
+const latestVersion = sourceReleases[0]?.version ?? cl.spanTo;
+const earliestVersion = sourceReleases[sourceReleases.length - 1]?.version ?? cl.spanFrom;
+const spanFrom = earliestVersion;
+const spanTo = latestVersion;
+const spanDates =
+  days.length >= 2
+    ? `${days[days.length - 1].date} → ${days[0].date}`
+    : days[0]?.date ?? cl.spanDates;
 ---
 
 <PageHero class="log-head" label={cl.label} h1a={cl.h1a} h1b={cl.h1b} lede={cl.lede}>
-  <aside class="span reveal" style="--i:3" aria-label={`${cl.spanLabel}: ${cl.spanFrom} → ${cl.spanTo}, ${cl.spanDates}`}>
+  <aside class="span reveal" style="--i:3" aria-label={`${cl.spanLabel}: ${spanFrom} → ${spanTo}, ${spanDates}`}>
     <p class="span-top">
       <span>{cl.spanLabel}</span>
-      <span class="span-dates">{cl.spanDates}</span>
+      <span class="span-dates" data-cl-span-dates>{spanDates}</span>
     </p>
     <p class="span-vs" aria-hidden="true">
-      <span class="sv">{cl.spanFrom}</span>
+      <span class="sv">{spanFrom}</span>
       <span class="sv-track"></span>
-      <span class="sv sv--to">{cl.spanTo}</span>
+      <span class="sv sv--to" data-cl-span-to>{spanTo}</span>
     </p>
-    <div class="cad" style={`--rows:${tallest}`} aria-hidden="true">
+    <div class="cad" style={`--rows:${tallest};--cols:${cadence.length}`} aria-hidden="true">
       {
         cadence.map((c, i) => (
           <div class:list={['cad-col', i === cadence.length - 1 && 'is-last']}>
@@ -54,15 +109,17 @@ const total = cadence.reduce((sum, c) => sum + c.n, 0);
                 <i style={`--k:${k}`} />
               ))}
             </span>
-            <span class="cad-d mono">{c.iso.slice(8)}</span>
+            <span class="cad-d mono">{c.iso.slice(5)}</span>
           </div>
         ))
       }
     </div>
     <p class="span-live">
       <span class="live" aria-hidden="true"></span>
-      <Release label={cl.latestLabel} fallback={`${cl.latestLabel} ${cl.spanTo}`} />
-      <span class="span-total">{cl.count.replace('{n}', String(total))}</span>
+      <Release label={cl.latestLabel} fallback={`${cl.latestLabel} ${spanTo}`} />
+      <span class="span-total" data-cl-total data-cl-count-tpl={cl.count} data-cl-base-total={String(total)}>
+        {cl.count.replace('{n}', String(total))}
+      </span>
     </p>
   </aside>
 </PageHero>
@@ -70,10 +127,17 @@ const total = cadence.reduce((sum, c) => sum + c.n, 0);
 <!-- ── the record, newest first ──────────────────────── -->
 <section class="section record" aria-label={cl.label.split(' / ')[0]}>
   <div class="container">
-    <ol class="days">
+    <ol
+      class="days"
+      data-changelog-live
+      data-changelog-endpoint={SITE.release.changelog}
+      data-changelog-lang={lang}
+      data-changelog-since={latestVersion}
+      data-changelog-latest-label={cl.latestLabel}
+    >
       {
         days.map((day, d) => (
-          <li class:list={['day', d === 0 && 'day--latest', day.start && 'day--start']}>
+          <li class:list={['day', d === 0 && 'day--latest', day.start && 'day--start']} data-day-iso={day.iso}>
             <div class="day-mark">
               <span class="day-no" aria-hidden="true">
                 {day.iso.slice(8)}
@@ -93,11 +157,14 @@ const total = cadence.reduce((sum, c) => sum + c.n, 0);
                       <span>{k ? `– ${part}` : part}</span>
                     ))}
                   </h3>
-                  <ul>
-                    {rel.items.map((item) => (
-                      <li set:html={pr(item)} />
-                    ))}
-                  </ul>
+                  <div class="rel-body">
+                    {rel.title && <p class="rel-title">{rel.title}</p>}
+                    <ul>
+                      {rel.items.map((item) => (
+                        <li set:html={pr(item)} />
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               ))}
             </div>
@@ -201,7 +268,7 @@ const total = cadence.reduce((sum, c) => sum + c.n, 0);
   }
   .cad {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(var(--cols, 6), 1fr);
     align-items: end;
     gap: 6px;
     padding-bottom: 18px;
@@ -422,6 +489,16 @@ const total = cadence.reduce((sum, c) => sum + c.n, 0);
   .day--latest .rel:first-child .rel-v {
     color: var(--accent-ink);
   }
+  .rel-body {
+    min-width: 0;
+  }
+  .rel-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
   .rel ul {
     display: grid;
     gap: 8px;
@@ -503,3 +580,158 @@ const total = cadence.reduce((sum, c) => sum + c.n, 0);
     }
   }
 </style>
+
+<script>
+  /**
+   * Live hydration for newer public releases published after the last static
+   * Astro build: fetches `/updater/changelog?since=<staticLatest>` and prepends
+   * any new entries into the timeline with safe DOM construction.
+   */
+  (function hydrateLiveChangelog() {
+    const list = document.querySelector<HTMLOListElement>('[data-changelog-live]');
+    if (!list) return;
+    const endpoint = list.dataset.changelogEndpoint;
+    const lang = list.dataset.changelogLang === 'en' ? 'en' : 'zh';
+    const since = list.dataset.changelogSince || '';
+    const latestLabel = list.dataset.changelogLatestLabel || (lang === 'en' ? 'Latest' : '最新');
+    if (!endpoint || !since) return;
+
+    const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmtDate = (iso: string) => {
+      const parts = (iso || '').split('-');
+      const m = Number(parts[1]);
+      const d = Number(parts[2]);
+      if (!Number.isFinite(m) || !Number.isFinite(d)) return iso;
+      return lang === 'en' ? `${monthsEn[m - 1] ?? iso} ${d}` : `${m} 月 ${d} 日`;
+    };
+
+    const url = `${endpoint}?lang=${encodeURIComponent(lang)}&since=${encodeURIComponent(since)}&limit=30`;
+    fetch(url, { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (!payload || !Array.isArray(payload.releases) || payload.releases.length === 0) return;
+
+        // Group incoming releases by ISO date (newest first).
+        const byDay = new Map<string, Array<{ v: string; title?: string; items: string[] }>>();
+        for (const r of payload.releases) {
+          if (!r || !r.version || !Array.isArray(r.items) || r.items.length === 0) continue;
+          const iso = String(r.date || '');
+          const bucket = byDay.get(iso) ?? [];
+          bucket.push({
+            v: String(r.display_version || r.version),
+            title: typeof r.title === 'string' && r.title.trim() ? r.title.trim() : undefined,
+            items: r.items.map((x: unknown) => String(x)),
+          });
+          byDay.set(iso, bucket);
+        }
+        if (byDay.size === 0) return;
+
+        // Remove stale "latest" styling from the previous first static day if a newer day arrives.
+        const firstStatic = list.querySelector<HTMLLIElement>('.day--latest');
+        const newestIso = [...byDay.keys()][0];
+        if (firstStatic && firstStatic.dataset.dayIso !== newestIso) {
+          firstStatic.classList.remove('day--latest');
+          firstStatic.querySelector('.tag--latest')?.remove();
+        }
+
+        const buildArticle = (rel: { v: string; title?: string; items: string[] }) => {
+          const article = document.createElement('article');
+          article.className = 'rel';
+          const h3 = document.createElement('h3');
+          h3.className = 'rel-v';
+          rel.v.split(' – ').forEach((part, k) => {
+            const span = document.createElement('span');
+            span.textContent = k ? `– ${part}` : part;
+            h3.appendChild(span);
+          });
+          const body = document.createElement('div');
+          body.className = 'rel-body';
+          if (rel.title) {
+            const p = document.createElement('p');
+            p.className = 'rel-title';
+            p.textContent = rel.title;
+            body.appendChild(p);
+          }
+          const ul = document.createElement('ul');
+          for (const item of rel.items) {
+            const li = document.createElement('li');
+            li.textContent = item;
+            ul.appendChild(li);
+          }
+          body.appendChild(ul);
+          article.appendChild(h3);
+          article.appendChild(body);
+          return article;
+        };
+
+        const dayEntries = [...byDay.entries()];
+        for (let idx = dayEntries.length - 1; idx >= 0; idx -= 1) {
+          const [iso, rels] = dayEntries[idx];
+          const existing = list.querySelector<HTMLLIElement>(`li.day[data-day-iso="${CSS.escape(iso)}"]`);
+          if (existing) {
+            const card = existing.querySelector('.day-card');
+            if (card) {
+              for (let j = rels.length - 1; j >= 0; j -= 1) {
+                card.prepend(buildArticle(rels[j]));
+              }
+            }
+            continue;
+          }
+          const li = document.createElement('li');
+          li.className = idx === 0 ? 'day day--latest' : 'day';
+          li.dataset.dayIso = iso;
+
+          const mark = document.createElement('div');
+          mark.className = 'day-mark';
+          const no = document.createElement('span');
+          no.className = 'day-no';
+          no.setAttribute('aria-hidden', 'true');
+          no.textContent = iso.slice(8);
+          const h2 = document.createElement('h2');
+          h2.className = 'day-date';
+          const time = document.createElement('time');
+          time.setAttribute('datetime', iso);
+          time.textContent = fmtDate(iso);
+          h2.appendChild(time);
+          mark.appendChild(no);
+          mark.appendChild(h2);
+          if (idx === 0) {
+            const tag = document.createElement('span');
+            tag.className = 'tag tag--latest';
+            tag.textContent = latestLabel;
+            mark.appendChild(tag);
+          }
+
+          const node = document.createElement('span');
+          node.className = 'node';
+          node.setAttribute('aria-hidden', 'true');
+
+          const card = document.createElement('div');
+          card.className = 'day-card reveal in';
+          for (const rel of rels) {
+            card.appendChild(buildArticle(rel));
+          }
+
+          li.appendChild(mark);
+          li.appendChild(node);
+          li.appendChild(card);
+          list.prepend(li);
+        }
+
+        // Refresh masthead latest version & count.
+        const spanToEl = document.querySelector<HTMLElement>('[data-cl-span-to]');
+        if (spanToEl && payload.latest_version) {
+          spanToEl.textContent = String(payload.latest_version);
+        }
+        const totalEl = document.querySelector<HTMLElement>('[data-cl-total]');
+        if (totalEl) {
+          const base = Number(totalEl.dataset.clBaseTotal || '0');
+          const tpl = totalEl.dataset.clCountTpl || '{n}';
+          totalEl.textContent = tpl.replace('{n}', String(base + payload.releases.length));
+        }
+      })
+      .catch(() => {
+        /* Static snapshot remains visible if API is unreachable. */
+      });
+  })();
+</script>

@@ -7,6 +7,7 @@ import Breadcrumb from '../Breadcrumb.astro';
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import PageHero from '../PageHero.astro';
+import { SITE } from '../../config/site';
 import { localizePath, pr, t, type Lang } from '../../i18n';
 
 export interface ArticleData {
@@ -28,6 +29,11 @@ export interface ArticleData {
     };
     quote?: string;
   }[];
+  faq?: {
+    q: string;
+    a: string;
+  }[];
+  relatedSlugs?: string[];
 }
 
 interface Props {
@@ -38,6 +44,17 @@ interface Props {
 const { lang, article } = Astro.props;
 const copy = t(lang);
 const pUrl = (href: string) => localizePath(lang, href);
+
+const allArticles = copy.blogPage.articles;
+const relatedArticles = (article.relatedSlugs?.length
+  ? article.relatedSlugs
+      .map((s) => allArticles.find((a) => a.slug === s))
+      .filter((a): a is (typeof allArticles)[number] => Boolean(a))
+  : allArticles
+      .filter((a) => a.slug !== article.slug)
+      .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
+      .slice(0, 3)
+).slice(0, 3);
 
 const breadcrumbs = [
   { label: copy.nav.home, href: pUrl('/') },
