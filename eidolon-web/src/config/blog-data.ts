@@ -1,4 +1,12 @@
 import type { ArticleData } from '../components/pages/BlogArticlePage.astro';
+import { ARTICLES_BATCH2A_ZH } from './blog-articles-batch2a-zh';
+import { ARTICLES_BATCH2B_ZH } from './blog-articles-batch2b-zh';
+import { ARTICLES_BATCH2A_EN } from './blog-articles-batch2a-en';
+import { ARTICLES_BATCH2B_EN } from './blog-articles-batch2b-en';
+import { ARTICLES_BATCH2A_ZH } from './blog-articles-batch2a-zh';
+import { ARTICLES_BATCH2B_ZH } from './blog-articles-batch2b-zh';
+import { ARTICLES_BATCH2A_EN } from './blog-articles-batch2a-en';
+import { ARTICLES_BATCH2B_EN } from './blog-articles-batch2b-en';
 
 /**
  * User-facing, search-intent-driven blog articles for Sholarel.
@@ -19,6 +27,8 @@ import type { ArticleData } from '../components/pages/BlogArticlePage.astro';
  */
 
 export const ARTICLES_ZH: Record<string, ArticleData> = {
+  ...ARTICLES_BATCH2B_ZH,
+  ...ARTICLES_BATCH2A_ZH,
   'ai-companion-that-remembers-you': {
     slug: 'ai-companion-that-remembers-you',
     category: 'digital-life',
@@ -409,6 +419,8 @@ export const ARTICLES_ZH: Record<string, ArticleData> = {
 };
 
 export const ARTICLES_EN: Record<string, ArticleData> = {
+  ...ARTICLES_BATCH2B_EN,
+  ...ARTICLES_BATCH2A_EN,
   'ai-companion-that-remembers-you': {
     slug: 'ai-companion-that-remembers-you',
     category: 'digital-life',

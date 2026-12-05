@@ -169,6 +169,116 @@
       "source": "/en/docs.html",
       "destination": "/docs/en/",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/from-eidolon-to-sholarel",
+      "destination": "/blog/from-eidolon-to-sholarel.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/digital-life-constant-not-replacement",
+      "destination": "/blog/digital-life-constant-not-replacement.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/respectful-ai-companion-boundaries",
+      "destination": "/blog/respectful-ai-companion-boundaries.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/desktop-ai-agent-for-real-tasks",
+      "destination": "/blog/desktop-ai-agent-for-real-tasks.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-companion-privacy-and-no-config-guide",
+      "destination": "/blog/ai-companion-privacy-and-no-config-guide.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/web-ai-companion-ios-harmonyos-mac",
+      "destination": "/blog/web-ai-companion-ios-harmonyos-mac.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/decision-rehearsal-with-ai-companion",
+      "destination": "/blog/decision-rehearsal-with-ai-companion.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/paper-aesthetic-ai-journal-and-daily-folio",
+      "destination": "/blog/paper-aesthetic-ai-journal-and-daily-folio.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/listen-together-with-ai-companion",
+      "destination": "/blog/listen-together-with-ai-companion.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/natural-voice-and-video-call-with-ai",
+      "destination": "/blog/natural-voice-and-video-call-with-ai.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-choose-sholarel-plan-and-chrono-dew",
+      "destination": "/blog/how-to-choose-sholarel-plan-and-chrono-dew.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/from-eidolon-to-sholarel",
+      "destination": "/en/blog/from-eidolon-to-sholarel.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/digital-life-constant-not-replacement",
+      "destination": "/en/blog/digital-life-constant-not-replacement.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/respectful-ai-companion-boundaries",
+      "destination": "/en/blog/respectful-ai-companion-boundaries.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/desktop-ai-agent-for-real-tasks",
+      "destination": "/en/blog/desktop-ai-agent-for-real-tasks.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/ai-companion-privacy-and-no-config-guide",
+      "destination": "/en/blog/ai-companion-privacy-and-no-config-guide.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/web-ai-companion-ios-harmonyos-mac",
+      "destination": "/en/blog/web-ai-companion-ios-harmonyos-mac.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/decision-rehearsal-with-ai-companion",
+      "destination": "/en/blog/decision-rehearsal-with-ai-companion.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/paper-aesthetic-ai-journal-and-daily-folio",
+      "destination": "/en/blog/paper-aesthetic-ai-journal-and-daily-folio.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/listen-together-with-ai-companion",
+      "destination": "/en/blog/listen-together-with-ai-companion.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/natural-voice-and-video-call-with-ai",
+      "destination": "/en/blog/natural-voice-and-video-call-with-ai.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/how-to-choose-sholarel-plan-and-chrono-dew",
+      "destination": "/en/blog/how-to-choose-sholarel-plan-and-chrono-dew.html",
+      "statusCode": 301
     }
   ],
   "headers": [

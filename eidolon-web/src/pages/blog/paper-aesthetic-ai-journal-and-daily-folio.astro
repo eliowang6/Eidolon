@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogArticlePage from '../../components/pages/BlogArticlePage.astro';
+import { prPlain, t } from '../../i18n';
+import { ARTICLES_ZH } from '../../config/blog-data';
+import { blogArticleSchema, breadcrumbListSchema } from '../../config/schema';
+
+const copy = t('zh');
+const article = ARTICLES_ZH['paper-aesthetic-ai-journal-and-daily-folio'];
+const plainTitle = prPlain(article.title);
+const plainDesc = prPlain(article.description);
+const keywords = "高颜值 手账App, AI日记 软件, 纸质风 桌面应用, 每日签笺 记录生活, Archival Cotton, 交换手账, Sholarel";
+
+const schema = [
+  blogArticleSchema({
+    title: plainTitle,
+    description: plainDesc,
+    url: 'https://sholarel.instarmony.com/blog/paper-aesthetic-ai-journal-and-daily-folio.html',
+    datePublished: article.date,
+    lang: 'zh',
+    articleSection: article.categoryLabel,
+    keywords,
+  }),
+  breadcrumbListSchema([
+    { name: copy.nav.home, url: 'https://sholarel.instarmony.com/' },
+    { name: copy.nav.blog, url: 'https://sholarel.instarmony.com/blog.html' },
+    { name: plainTitle, url: 'https://sholarel.instarmony.com/blog/paper-aesthetic-ai-journal-and-daily-folio.html' },
+  ]),
+];
+---
+
+<Base
+  lang="zh"
+  path="/blog/paper-aesthetic-ai-journal-and-daily-folio.html"
+  title={`${plainTitle} — Sholarel 博客`}
+  description={plainDesc}
+  keywords={keywords}
+  ogType="article"
+  publishedTime={article.date}
+  jsonLd={schema}
+>
+  <BlogArticlePage lang="zh" article={article} />
+</Base>

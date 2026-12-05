@@ -1,13 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import BlogPage from '../components/pages/BlogPage.astro';
-import { breadcrumbListSchema } from '../config/schema';
-import { t } from '../i18n';
+import { blogIndexSchema, breadcrumbListSchema } from '../config/schema';
+import { prPlain, t } from '../i18n';
 
 const lang = 'zh' as const;
 const copy = t(lang);
 
 const jsonLd = [
+  blogIndexSchema({
+    title: copy.meta.blog.title,
+    description: copy.meta.blog.description,
+    url: '/blog.html',
+    lang,
+    articles: copy.blogPage.articles.map((a) => ({
+      title: prPlain(a.title),
+      url: `/blog/${a.slug}.html`,
+      datePublished: a.date,
+    })),
+  }),
   breadcrumbListSchema([
     { name: copy.nav.home, url: '/' },
     { name: copy.nav.blog, url: '/blog.html' },

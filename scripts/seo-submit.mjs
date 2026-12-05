@@ -56,7 +56,7 @@
  */
 
 import { writeFileSync, appendFileSync, existsSync, readFileSync, mkdirSync, rmSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { createHash, createSign } from 'node:crypto';
 import { resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -108,6 +108,7 @@ const SITES = [
     // host no longer ships a documentation tree.
     // directory whose contents get zipped into that site's Pages project
     outRoot: ROOT,
+    indexNowEnv: 'SEO_INDEXNOW_KEY',
     baiduEnv: 'SEO_BAIDU_TOKEN',
     baiduSiteEnv: 'SEO_BAIDU_SITE',
     baiduRewriteEnv: 'SEO_BAIDU_REWRITE_HOST',
@@ -123,6 +124,7 @@ const SITES = [
     // there is nothing to add here — an extra sitemap entry would only point
     // at a file that lives in the docs build output, not in this outRoot.
     outRoot: resolve(ROOT, 'eidolon-site'),
+    indexNowEnv: 'SEO_INDEXNOW_KEY_EIDOLON',
     baiduEnv: 'SEO_BAIDU_TOKEN_EIDOLON',
     baiduSiteEnv: 'SEO_BAIDU_SITE_EIDOLON',
     baiduRewriteEnv: 'SEO_BAIDU_REWRITE_HOST_EIDOLON',
@@ -512,18 +514,24 @@ function generateSub() {
   console.log('[OK] sholarel.instarmony.com: sitemap-index.xml repointed at sitemap.xml');
 }
 
+function indexNowKeyFor(site) {
+  return (site.indexNowEnv && process.env[site.indexNowEnv]) || process.env.SEO_INDEXNOW_KEY || '';
+}
+
 function generateKeyFiles() {
-  const key = process.env.SEO_INDEXNOW_KEY;
-  if (!key) {
-    console.log('[INFO] SEO_INDEXNOW_KEY not set — IndexNow is disabled (Bing will only crawl organically)');
-    return;
-  }
+  let written = 0;
   // IndexNow verifies ownership by fetching /<key>.txt from the host of every
-  // submitted URL, so the file has to exist on BOTH hosts, not just the main one.
+  // submitted URL, so each host gets its own key file (either per-host or shared).
   for (const site of SITES) {
+    const key = indexNowKeyFor(site);
+    if (!key) continue;
     writeFileSync(resolve(site.outRoot, `${key}.txt`), key, 'utf8');
+    written += 1;
+    console.log(`[OK] IndexNow key file written for ${site.host} (${key}.txt)`);
   }
-  console.log(`[OK] IndexNow key file written to both hosts (${key}.txt)`);
+  if (!written) {
+    console.log('[INFO] SEO_INDEXNOW_KEY not set — IndexNow is disabled (Bing will only crawl organically)');
+  }
 }
 
 function generate() {
@@ -581,9 +589,9 @@ function urlsFromSitemap(site) {
 }
 
 async function pushIndexNow(site, urls, state, dryRun) {
-  const key = process.env.SEO_INDEXNOW_KEY;
+  const key = indexNowKeyFor(site);
   if (!key) {
-    console.log(`[IndexNow] ${site.host}: skipped (SEO_INDEXNOW_KEY not set)`);
+    console.log(`[IndexNow] ${site.host}: skipped (${site.indexNowEnv || 'SEO_INDEXNOW_KEY'} not set)`);
     return;
   }
   if (!urls.length) {
@@ -814,24 +822,110 @@ async function pushBaidu(site, queue, hashes, state, dryRun) {
   );
 }
 
+let cachedGscToken = null;
+
+function base64UrlEncode(input) {
+  const buf = typeof input === 'string' ? Buffer.from(input, 'utf8') : input;
+  return buf.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+
+async function resolveGscAccessToken() {
+  if (cachedGscToken) return cachedGscToken;
+  if (process.env.SEO_GSC_ACCESS_TOKEN) {
+    cachedGscToken = process.env.SEO_GSC_ACCESS_TOKEN;
+    return cachedGscToken;
+  }
+  let rawJson = process.env.SEO_GSC_SERVICE_ACCOUNT_JSON || '';
+  if (!rawJson && process.env.SEO_GSC_SERVICE_ACCOUNT_FILE) {
+    const filePath = resolve(ROOT, process.env.SEO_GSC_SERVICE_ACCOUNT_FILE);
+    if (!existsSync(filePath)) {
+      console.log(`[Google] service account file not found: ${filePath}`);
+      return null;
+    }
+    rawJson = readFileSync(filePath, 'utf8');
+  }
+  if (!rawJson) return null;
+
+  let sa;
+  try {
+    sa = JSON.parse(rawJson);
+  } catch (e) {
+    console.log(`[Google] invalid service account JSON: ${e.message}`);
+    return null;
+  }
+  if (!sa.client_email || !sa.private_key) {
+    console.log('[Google] service account JSON missing client_email or private_key');
+    return null;
+  }
+
+  const now = Math.floor(Date.now() / 1000);
+  const tokenUri = sa.token_uri || 'https://oauth2.googleapis.com/token';
+  const header = base64UrlEncode(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const claim = base64UrlEncode(
+    JSON.stringify({
+      iss: sa.client_email,
+      scope: 'https://www.googleapis.com/auth/webmasters',
+      aud: tokenUri,
+      iat: now,
+      exp: now + 3600,
+    }),
+  );
+  const unsigned = `${header}.${claim}`;
+  const signer = createSign('RSA-SHA256');
+  signer.update(unsigned);
+  signer.end();
+  const signature = base64UrlEncode(signer.sign(sa.private_key));
+  const assertion = `${unsigned}.${signature}`;
+
+  const body = new URLSearchParams({
+    grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+    assertion,
+  }).toString();
+  const r = await request(tokenUri, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+  });
+  if (!r.ok) {
+    console.log(`[Google] failed to mint access token (status ${r.status}): ${r.text.slice(0, 240)}`);
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(r.text);
+    cachedGscToken = parsed.access_token || null;
+    return cachedGscToken;
+  } catch {
+    console.log('[Google] unexpected token response format');
+    return null;
+  }
+}
+
 async function pushGoogle(site, urls, dryRun) {
-  const token = process.env.SEO_GSC_ACCESS_TOKEN;
-  if (!token) {
-    console.log(`[Google] ${site.host}: skipped (SEO_GSC_ACCESS_TOKEN not set — see README「搜索引擎」)`);
+  const hasCreds = Boolean(
+    process.env.SEO_GSC_ACCESS_TOKEN
+      || process.env.SEO_GSC_SERVICE_ACCOUNT_FILE
+      || process.env.SEO_GSC_SERVICE_ACCOUNT_JSON,
+  );
+  if (!hasCreds) {
+    console.log(`[Google] ${site.host}: skipped (SEO_GSC_SERVICE_ACCOUNT_FILE / SEO_GSC_ACCESS_TOKEN not set)`);
     return;
   }
   if (dryRun) {
     console.log(`[DRY-RUN] [Google] ${site.host}: would re-submit sitemap ${site.origin}/${site.sitemap} (${urls.length} URLs)`);
     return;
   }
+  const token = await resolveGscAccessToken();
+  if (!token) return;
   // Google needs a Search Console property per host; sc-domain: covers subdomains.
-  const property = encodeURIComponent('sc-domain:instarmony.com');
+  const propertyRaw = process.env.SEO_GSC_PROPERTY || 'sc-domain:instarmony.com';
+  const property = encodeURIComponent(propertyRaw);
   const sitemapUrl = encodeURIComponent(`${site.origin}/${site.sitemap}`);
   const r = await request(
     `https://www.googleapis.com/webmasters/v3/sites/${property}/sitemaps/${sitemapUrl}`,
     { method: 'PUT', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } }
   );
-  console.log(`[Google] ${site.host}: ${r.ok ? 'OK' : 'FAILED'} (status ${r.status}, ${urls.length} URLs in sitemap)`);
+  const detail = !r.ok && r.text ? ` — ${r.text.replace(/\s+/g, ' ').slice(0, 240)}` : '';
+  console.log(`[Google] ${site.host}: ${r.ok ? 'OK' : 'FAILED'} (status ${r.status}, ${urls.length} URLs in sitemap)${detail}`);
 }
 
 /**

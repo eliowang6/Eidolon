@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogArticlePage from '../../../components/pages/BlogArticlePage.astro';
+import { prPlain, t } from '../../../i18n';
+import { ARTICLES_EN } from '../../../config/blog-data';
+import { blogArticleSchema, breadcrumbListSchema } from '../../../config/schema';
+
+const copy = t('en');
+const article = ARTICLES_EN['digital-life-constant-not-replacement'];
+const plainTitle = prPlain(article.title);
+const plainDesc = prPlain(article.description);
+const keywords = "AI companion vs human relationships, digital life philosophy, steady emotional constant AI, independent AI personality, Sholarel";
+
+const schema = [
+  blogArticleSchema({
+    title: plainTitle,
+    description: plainDesc,
+    url: 'https://sholarel.instarmony.com/en/blog/digital-life-constant-not-replacement.html',
+    datePublished: article.date,
+    lang: 'en',
+    articleSection: article.categoryLabel,
+    keywords,
+  }),
+  breadcrumbListSchema([
+    { name: copy.nav.home, url: 'https://sholarel.instarmony.com/en/' },
+    { name: copy.nav.blog, url: 'https://sholarel.instarmony.com/en/blog.html' },
+    { name: plainTitle, url: 'https://sholarel.instarmony.com/en/blog/digital-life-constant-not-replacement.html' },
+  ]),
+];
+---
+
+<Base
+  lang="en"
+  path="/blog/digital-life-constant-not-replacement.html"
+  title={`${plainTitle} — Sholarel Blog`}
+  description={plainDesc}
+  keywords={keywords}
+  ogType="article"
+  publishedTime={article.date}
+  jsonLd={schema}
+>
+  <BlogArticlePage lang="en" article={article} />
+</Base>

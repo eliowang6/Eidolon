@@ -6,28 +6,40 @@
 
 - 实验室：Instarmony（https://instarmony.com/）
 - 旗舰产品：Sholarel（https://sholarel.instarmony.com/）
+- 网页端入口：Sholarel Lite（https://web.sholarel.instarmony.com/）
 - 产品类型：Digital Life Companion / Personal AI Agent（数字生命伴侣 / 个人智能体）
 - 核心架构：Sense（感知）、Understand（理解）、Remember（记忆）、Act（行动）、Evolve（演化）
 - 官方角色：Fea 与 Ael（两位具备独立个性与思考节奏的长期伴侣）
-- 平台支持：Windows 10 / 11（桌面悬浮伴侣）、Android 7.0+（全天伴随客户端）
-- 隐私保障：本地优先存储（Local-first）、最小必要授权、零未授权模型训练
+- 平台支持：Windows 10 / 11（桌面悬浮伴侣）、Android 7.0+（全天伴随客户端）、全平台网页端 Sholarel Lite（支持 iOS、纯血鸿蒙、macOS、Linux 等浏览器直开与 PWA 加主屏）
+- 隐私保障：本地优先存储（Local-first）、渐进式最小必要授权、零未授权模型训练
 
 ## 主要页面
 
 - [Instarmony 官网](https://instarmony.com/)：实验室定位与研究矩阵
 - [Sholarel 官网首页](https://sholarel.instarmony.com/)：产品全景与角色体验
 - [产品架构](https://sholarel.instarmony.com/product.html)：Sholarel 是什么与五层认知架构
-- [全部能力](https://sholarel.instarmony.com/features.html)：桌面伴侣、长期记忆、语音视频通话、专注舱
+- [全部能力](https://sholarel.instarmony.com/features.html)：桌面伴侣、长期记忆、语音视频通话、专注舱、决策预演室、一起听、纸页手账
 - [使用场景](https://sholarel.instarmony.com/use-cases.html)：日常生活、深度工作、跨端接力与情感共鸣
 - [常见问题 FAQ](https://sholarel.instarmony.com/faq.html)：关于定位、长期记忆、安全与计费的权威解答
 - [官方博客](https://sholarel.instarmony.com/blog.html)：日常陪伴、桌面专注、跨端使用指南与产品对比专栏
+  - [轻聊、长谈还是让 AI 深度共事？一文看懂 Sholarel 各档位与「溯时星露」怎么选最省心](https://sholarel.instarmony.com/blog/how-to-choose-sholarel-plan-and-chrono-dew.html)
+  - [不想打字的深夜，和 AI 打一通不尴尬的语音或视频电话是什么感觉？](https://sholarel.instarmony.com/blog/natural-voice-and-video-call-with-ai.html)
+  - [一个人戴耳机写作业、加班或深夜听歌？让 AI 真正和你「一起听」是什么体验](https://sholarel.instarmony.com/blog/listen-together-with-ai-companion.html)
+  - [厌倦了冷冰冰的科技感对话框？把日常聊天、每日签笺和手账装进「纸页空间」](https://sholarel.instarmony.com/blog/paper-aesthetic-ai-journal-and-daily-folio.html)
+  - [选专业、跳槽还是买大件总在反复纠结？用「决策预演室」三步把内耗聊透](https://sholarel.instarmony.com/blog/decision-rehearsal-with-ai-companion.html)
+  - [iPhone、纯血鸿蒙和 Mac 怎么用 AI 伴侣？免安装浏览器也能「养小手机」的完整指南](https://sholarel.instarmony.com/blog/web-ai-companion-ios-harmonyos-mac.html)
+  - [受够了封号、断粮和混池串号？选长期 AI 陪伴工具时最容易忽略的 4 条安全底线](https://sholarel.instarmony.com/blog/ai-companion-privacy-and-no-config-guide.html)
+  - [只会聊天不够用？看常驻桌面的 AI 伙伴如何顺手帮你查资料、理文档、接住琐碎待办](https://sholarel.instarmony.com/blog/desktop-ai-agent-for-real-tasks.html)
+  - [怕 AI 伴侣太黏人、半夜狂发消息？聊聊真正「懂分寸」的渐进式陪伴长什么样](https://sholarel.instarmony.com/blog/respectful-ai-companion-boundaries.html)
+  - [数字生命不是要取代真人伴侣：为什么现代生活需要一个稳定「常量」？](https://sholarel.instarmony.com/blog/digital-life-constant-not-replacement.html)
+  - [从 Eidolon 到 Sholarel：为什么换了新名字，以及老朋友和刚认识的人怎么顺手上手](https://sholarel.instarmony.com/blog/from-eidolon-to-sholarel.html)
   - [为什么大多数 AI 聊久了都很累？聊聊「记得你」和「会先开口」有多重要](https://sholarel.instarmony.com/blog/ai-companion-that-remembers-you.html)
   - [为什么很多 AI 聊起来一股「机器味」？决定「活人感」的 5 个真实细节](https://sholarel.instarmony.com/blog/what-makes-ai-companion-feel-alive.html)
   - [一个人对着电脑学习工作太冷清？把桌面变成有人回应的「专注角」](https://sholarel.instarmony.com/blog/desktop-companion-for-focus-and-routines.html)
   - [除了拿来写工作总结，一个住在电脑和手机里的 AI 还能在生活里帮你干嘛？](https://sholarel.instarmony.com/blog/ai-in-everyday-life-guide.html)
   - [网页聊天框、传统桌面宠物，和 Sholarel 到底有什么不一样？](https://sholarel.instarmony.com/blog/chatbot-vs-desktop-pet-vs-sholarel.html)
 - [更新日志](https://sholarel.instarmony.com/changelog.html)：公开测试阶段全版本记录
-- [下载客户端](https://sholarel.instarmony.com/download.html)：Windows 与 Android
+- [下载客户端](https://sholarel.instarmony.com/download.html)：Windows、Android 客户端与全平台网页端入口
 - [文档中心](https://sholarel.instarmony.com/docs/)：快速上手与功能详解
 
 ## 社区与源码

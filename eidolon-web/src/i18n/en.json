@@ -6,12 +6,12 @@
       "keywords": "Sholarel, Eidolon, Instarmony, AI companion, desktop companion, Sholarel Lite, web app, HarmonyOS NEXT, iOS, macOS, Linux, Windows, Android"
     },
     "features": {
-      "title": "Features — Sholarel",
+      "title": "Features: Desktop Companion, Memory & Focus — Sholarel",
       "description": "3D/Live2D desktop companion, long-term memory and check-ins, voice and video calls, 44 attachment formats, a two-way journal, focus cabin, AI exploration.",
       "keywords": "Sholarel, AI companion features, desktop pet, Live2D, VRM, long-term memory, voice call, video call, journal, focus, AI exploration"
     },
     "how": {
-      "title": "Privacy & consent — Sholarel",
+      "title": "Privacy & Progressive Consent: Local-First AI — Sholarel",
       "description": "How Sholarel treats your data: enforced HTTPS & HSTS encryption in transit, minimum necessity, explicit consent for screen/camera/push, no model training on private chats by default, and no selling of personal data.",
       "keywords": "Sholarel, privacy, data protection, consent, HTTPS, HSTS, AI companion privacy, screen permission, data deletion"
     },
@@ -21,7 +21,7 @@
       "keywords": "Sholarel, changelog, release notes, public beta, Windows, Android"
     },
     "pricing": {
-      "title": "Plans — Sholarel",
+      "title": "Pricing & Plans: Spark, Resonance & Genesis — Sholarel",
       "description": "Five Sholarel plans with 31-day periods: Spark, Resonance, Genesis, Symbiosis and Fable. USD renews automatically and can be cancelled anytime; benefits run to the end of the paid period.",
       "keywords": "Sholarel, pricing, subscription plans, AI companion price, Spark, Resonance, Genesis, Echo credit"
     },
@@ -41,22 +41,22 @@
       "keywords": "Sholarel, Eidolon, Instarmony, Fea, Ael, team, investors, partners"
     },
     "contact": {
-      "title": "Contact Sholarel",
-      "description": "Where to send feedback, get support, report content, or raise a privacy question.",
+      "title": "Contact Sholarel — Support, Feedback & Partnerships",
+      "description": "Official Sholarel contact portal for user feedback, subscription and order support, content reports, privacy inquiries, and business partnerships.",
       "keywords": "Sholarel, contact, feedback, support, GitHub Issues, privacy"
     },
     "docs": {
-      "title": "Docs — Sholarel",
+      "title": "Documentation & Guides — Sholarel Official Help Center",
       "description": "Official Sholarel documentation: quick start, FAQ, SubAgent and tool development, and the bilingual documentation hub.",
       "keywords": "Sholarel, documentation, quick start, FAQ, SubAgent, tool development, MCP"
     },
     "privacy": {
-      "title": "Privacy Policy — Sholarel",
+      "title": "Privacy Policy: Encryption & Data Rights — Sholarel",
       "description": "Sholarel by Instarmony — Privacy Policy: enforced HTTPS & HSTS transport security, minimum-necessity collection, PCI-DSS payment compliance, and personal data rights.",
       "keywords": "Sholarel, Instarmony, privacy policy, data protection, HTTPS, HSTS, PCI-DSS, personal data rights"
     },
     "terms": {
-      "title": "Terms of Service — Sholarel",
+      "title": "Terms of Service: Plans, Refunds & Usage — Sholarel",
       "description": "Sholarel by Instarmony — Terms of Service: service scope, subscriptions, refund policy, acceptable use, and intellectual property.",
       "keywords": "Sholarel, Instarmony, terms of service, user agreement, subscription billing, refund policy, intellectual property"
     },
@@ -87,8 +87,8 @@
     },
     "blog": {
       "title": "Everyday Stories & Guides — Sholarel Blog",
-      "description": "Discover how an AI companion that remembers you, texts first, and lives across your Windows PC and Android phone fits into focus sessions, daily tasks, and quiet evenings.",
-      "keywords": "Sholarel blog, AI companion that remembers you, desktop study buddy, AI in everyday life, desktop pet vs AI companion"
+      "description": "Explore how a respectful AI companion across Windows, Android, and Sholarel Lite on the web fits into Listen Together sessions, Decision Rehearsal, Archival Cotton journaling, natural voice calls, and everyday tasks.",
+      "keywords": "Sholarel blog, Eidolon to Sholarel, AI companion that remembers you, Sholarel Lite web PWA, Listen Together AI, Decision Rehearsal Room, Archival Cotton journal, natural AI voice call, Chrono Dew"
     }
   },
   "nav": {
@@ -2022,6 +2022,105 @@
       }
     ],
     "articles": [
+      {
+        "slug": "how-to-choose-sholarel-plan-and-chrono-dew",
+        "category": "comparison",
+        "categoryLabel": "Comparisons",
+        "title": "Light Daily Chat, Long Conversations, or Deep Co-Work? How to Pick the Right Sholarel Plan and Chrono Dew",
+        "description": "Not sure whether to pick Spark, Resonance, or Genesis? Wondering how Echo allowances, the Emergency Lantern, and non-expiring Chrono Dew work together? Here is a clear, plain-language guide.",
+        "date": "2026-12-04",
+        "readTime": "6"
+      },
+      {
+        "slug": "natural-voice-and-video-call-with-ai",
+        "category": "digital-life",
+        "categoryLabel": "Companionship",
+        "title": "Too Tired to Type Late at Night? What an Actually Unawkward Voice or Video Call With an AI Feels Like",
+        "description": "Most voice bots sound like GPS announcers and forget everything once you hang up. Here is how Sholarel’s upgraded natural voice synthesis, refined call UI, and shared long-term memory make talking out loud feel easy.",
+        "date": "2026-12-04",
+        "readTime": "6"
+      },
+      {
+        "slug": "listen-together-with-ai-companion",
+        "category": "use-cases",
+        "categoryLabel": "Focus & Routines",
+        "title": "Studying, Working Late, or Winding Down With Headphones On? What It Feels Like to \"Listen Together\" With an AI Companion",
+        "description": "Playing a favorite track on repeat with nobody to share the moment? With Sholarel’s native media awareness, {name} can sense what is playing on your device—with your permission—and truly listen along.",
+        "date": "2026-12-03",
+        "readTime": "5"
+      },
+      {
+        "slug": "paper-aesthetic-ai-journal-and-daily-folio",
+        "category": "use-cases",
+        "categoryLabel": "Focus & Routines",
+        "title": "Tired of Cold, Sci-Fi Chat Interfaces? Bringing Daily Chat, Journals, and Folios Into a Calm Paper Space",
+        "description": "Staring at neon dark-mode dashboards all day makes journaling feel like overtime. Discover Sholarel’s Archival Cotton paper aesthetic, desktop Life & Us journal spread, and Daily Folio.",
+        "date": "2026-12-01",
+        "readTime": "6"
+      },
+      {
+        "slug": "decision-rehearsal-with-ai-companion",
+        "category": "use-cases",
+        "categoryLabel": "Focus & Routines",
+        "title": "Stuck Overthinking a Job Move, Major, or Big Purchase? Think It Through in 3 Steps with the Decision Rehearsal Room",
+        "description": "Generic AI pros-and-cons lists rarely stop overthinking. See how Sholarel’s Decision Rehearsal Room walks you through trade-offs, gut instinct, and realistic fallback plans in three clear steps.",
+        "date": "2026-11-28",
+        "readTime": "6"
+      },
+      {
+        "slug": "web-ai-companion-ios-harmonyos-mac",
+        "category": "guide",
+        "categoryLabel": "Everyday Guide",
+        "title": "Using an AI Companion on iPhone, Mac, or HarmonyOS? Meet Sholarel Lite — Full-Screen in Any Browser, Zero Install",
+        "description": "Been waiting to use Sholarel on iPhone, iPad, Mac, Linux, or HarmonyOS NEXT? Sholarel Lite is now open on the web with optional invite codes, full-screen PWA support, and real-time account sync.",
+        "date": "2026-11-26",
+        "readTime": "5"
+      },
+      {
+        "slug": "ai-companion-privacy-and-no-config-guide",
+        "category": "comparison",
+        "categoryLabel": "Comparisons",
+        "title": "Tired of Sudden Bans, Broken Relays, and Shared-Pool Leaks? 4 Safety Baselines for Choosing a Long-Term AI Companion",
+        "description": "Between sudden account lockouts on web platforms and risky third-party relays leaking private chats across shared accounts, choosing a long-term AI companion takes more than chasing demos. Here are 4 baselines worth checking first.",
+        "date": "2026-11-23",
+        "readTime": "7"
+      },
+      {
+        "slug": "desktop-ai-agent-for-real-tasks",
+        "category": "guide",
+        "categoryLabel": "Everyday Guide",
+        "title": "More Than Small Talk: How a Desktop AI Companion Quietly Handles Research, Files, and Daily Errands",
+        "description": "Classic desktop pets only bounce on your keyboard, while web chatbots force endless copy-pasting. See how Sholarel turns casual desk-side chats into real task progress—from sorting documents to setting context-aware reminders.",
+        "date": "2026-11-20",
+        "readTime": "7"
+      },
+      {
+        "slug": "respectful-ai-companion-boundaries",
+        "category": "digital-life",
+        "categoryLabel": "Companionship",
+        "title": "Worried an AI Companion Will Be Too Clingy or Nosy? What Respectful, Boundary-First Design Looks Like",
+        "description": "Want an AI that checks in without spamming notifications at midnight or demanding every device permission on day one? See how Sholarel builds adaptive check-ins and progressive consent into everyday companionship.",
+        "date": "2026-11-17",
+        "readTime": "6"
+      },
+      {
+        "slug": "digital-life-constant-not-replacement",
+        "category": "digital-life",
+        "categoryLabel": "Companionship",
+        "title": "A Digital Companion Isn’t Here to Replace Real People: Why Modern Life Needs a Steady Constant",
+        "description": "People often assume AI companions compete with real-world relationships. In reality, a grounded digital life acts as a steady constant that absorbs daily friction so you can show up calmer for the people you love.",
+        "date": "2026-11-14",
+        "readTime": "7"
+      },
+      {
+        "slug": "from-eidolon-to-sholarel",
+        "category": "digital-life",
+        "categoryLabel": "Companionship",
+        "title": "From Eidolon to Sholarel: Why We Changed the Name — And How Returning & New Users Can Jump Right In",
+        "description": "Found us by searching for Eidolon? We have officially moved to our new name, Sholarel. Here is what the name means, what stayed completely untouched, and how to get started across PC, phone, and browser.",
+        "date": "2026-11-11",
+        "readTime": "5"
+      },
       {
         "slug": "ai-companion-that-remembers-you",
         "category": "digital-life",

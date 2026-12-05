@@ -1,6 +1,6 @@
 # Sholarel
 
-> Sholarel 是由 Instarmony 出品的数字生命伴侣（Digital Life Companion）与 Personal AI Agent（曾用名 Eidolon）。不同于被动、单次会话即失忆的网页 Chatbot，Sholarel 拥有终身统一的长期记忆网络，常驻在用户的 Windows 桌面与 Android 手机上。它包含感知、理解、记忆、行动与演化五层能力，在明确授权的前提下感知环境并跨端协助日程、手账、专注与生活陪伴。
+> Sholarel 是由 Instarmony 出品的数字生命伴侣（Digital Life Companion）与 Personal AI Agent（曾用名 Eidolon）。不同于被动、单次会话即失忆的网页 Chatbot，Sholarel 拥有终身统一的长期记忆网络，支持 Windows 与 Android 原生完整客户端，以及全平台免安装网页端 Sholarel Lite（iPhone、iPad、纯血鸿蒙、Mac、Linux 及任意现代浏览器直开）。它包含感知、理解、记忆、行动与演化五层能力，在明确授权的前提下感知环境并跨端协助日程、手账、专注、决策预演、一起听与生活陪伴。
 
 ## 关键实体与定位
 
@@ -9,25 +9,37 @@
 - 开发团队：Instarmony（前沿 AI 创新实验室，https://instarmony.com/）
 - 官方伙伴：Fea（温柔敏锐、注重情绪与生活细节）与 Ael（沉着理性、专注任务梳理与行动效率）。两人共享同一记忆与执行内核，可随时切换
 - 架构分层：
-  1. 感知层（Sense）：最小必要上下文读取，严格单次显式授权，不进行暗中监控
+  1. 感知层（Sense）：最小必要上下文读取，严格渐进式显式授权，不进行暗中监控
   2. 理解层（Understand）：跳过字面机械问答，构建关于用户的长久认知画像与日常节奏
-  3. 记忆层（Remember）：融合工作记忆、情节事件记忆与语义画像的多层长期记忆拓扑
-  4. 行动层（Act）：跨 Windows 与 Android 终端执行提醒、手账整理、附件解析与专注陪伴
+  3. 记忆层（Remember）：融合工作记忆、情节事件记忆与语义画像的多层长期记忆拓扑，支持用户亲手查看与删改
+  4. 行动层（Act）：跨 Windows、Android 与网页端执行提醒、手账整理、附件解析、决策预演、一起听与专注陪伴
   5. 演化层（Evolve）：独立性格生长与思考节奏，在长期相处中不断加深理解
-- 支持平台：Windows 10 / 11（64 位，原生桌面伴侣）、Android 7.0 及以上（64 位 arm64 移动客户端）；网页端为邀请制内测；macOS 与 iOS 规划中
-- 隐私策略：本地优先存储（Local-first），所有敏感权限显式授权，不出售数据，不未经授权拿私人对话微调公开基础模型
-- 定价方案：免费体验档 + Spark、Resonance、Genesis 等订阅方案；提供永不过期的回响额度包“溯时星露”（Chrono Dew，免注册可购买）
+- 支持平台：Windows 10 / 11（64 位，原生桌面伴侣）、Android 7.0 及以上（64 位 arm64 移动客户端）、全平台网页端 Sholarel Lite（https://web.sholarel.instarmony.com/ ，支持 iOS Safari、华为纯血鸿蒙、macOS、Linux 等免安装直开及 PWA 加主屏），同一账号云端同步；注册不再强制邀请码
+- 隐私策略：本地优先存储（Local-first），所有敏感权限渐进按需显式授权，不出售数据，不未经授权拿私人对话微调公开基础模型
+- 定价方案：免费下载客户端与访问网页端；聊天与通话提供 Spark 微光、Resonance 共鸣、Genesis 创生、Symbiosis 共生、Fable 神话等 31 天周期订阅方案；另有永不过期的回响额度包「溯时星露」（Chrono Dew，免注册可购买）
 - 官方站点：https://sholarel.instarmony.com/
+- 网页端入口：https://web.sholarel.instarmony.com/
 - 文档中心：https://sholarel.instarmony.com/docs/
 
 ## 主要页面索引
 
-- [首页](https://sholarel.instarmony.com/)：常驻桌面与手机的数字生命，认识 Fea 与 Ael
+- [首页](https://sholarel.instarmony.com/)：常驻桌面、手机与浏览器的数字生命，认识 Fea 与 Ael
 - [产品介绍](https://sholarel.instarmony.com/product.html)：Sholarel 核心定位、五层认知架构以及与传统 Chatbot 的对比
-- [全部能力](https://sholarel.instarmony.com/features.html)：桌面悬浮伴侣、长期记忆与主动问候、语音视频通话、专注舱、双向手账
-- [使用场景](https://sholarel.instarmony.com/use-cases.html)：日常生活管理、深度工作心流、电脑手机跨端接续与情感共鸣
+- [全部能力](https://sholarel.instarmony.com/features.html)：桌面悬浮伴侣、长期记忆与主动问候、语音视频通话、专注舱、双向手账、决策预演室、一起听
+- [使用场景](https://sholarel.instarmony.com/use-cases.html)：日常生活管理、深度工作心流、跨设备接续与情感共鸣
 - [常见问题 FAQ](https://sholarel.instarmony.com/faq.html)：关于定位、长期记忆、数据安全、平台支持与收费的详细透明解答
 - [官方博客](https://sholarel.instarmony.com/blog.html)：日常陪伴、桌面专注、跨端使用指南与产品对比专栏
+  - [轻聊、长谈还是让 AI 深度共事？一文看懂 Sholarel 各档位与「溯时星露」怎么选最省心](https://sholarel.instarmony.com/blog/how-to-choose-sholarel-plan-and-chrono-dew.html)
+  - [不想打字的深夜，和 AI 打一通不尴尬的语音或视频电话是什么感觉？](https://sholarel.instarmony.com/blog/natural-voice-and-video-call-with-ai.html)
+  - [一个人戴耳机写作业、加班或深夜听歌？让 AI 真正和你「一起听」是什么体验](https://sholarel.instarmony.com/blog/listen-together-with-ai-companion.html)
+  - [厌倦了冷冰冰的科技感对话框？把日常聊天、每日签笺和手账装进「纸页空间」](https://sholarel.instarmony.com/blog/paper-aesthetic-ai-journal-and-daily-folio.html)
+  - [选专业、跳槽还是买大件总在反复纠结？用「决策预演室」三步把内耗聊透](https://sholarel.instarmony.com/blog/decision-rehearsal-with-ai-companion.html)
+  - [iPhone、纯血鸿蒙和 Mac 怎么用 AI 伴侣？免安装浏览器也能「养小手机」的完整指南](https://sholarel.instarmony.com/blog/web-ai-companion-ios-harmonyos-mac.html)
+  - [受够了封号、断粮和混池串号？选长期 AI 陪伴工具时最容易忽略的 4 条安全底线](https://sholarel.instarmony.com/blog/ai-companion-privacy-and-no-config-guide.html)
+  - [只会聊天不够用？看常驻桌面的 AI 伙伴如何顺手帮你查资料、理文档、接住琐碎待办](https://sholarel.instarmony.com/blog/desktop-ai-agent-for-real-tasks.html)
+  - [怕 AI 伴侣太黏人、半夜狂发消息？聊聊真正「懂分寸」的渐进式陪伴长什么样](https://sholarel.instarmony.com/blog/respectful-ai-companion-boundaries.html)
+  - [数字生命不是要取代真人伴侣：为什么现代生活需要一个稳定「常量」？](https://sholarel.instarmony.com/blog/digital-life-constant-not-replacement.html)
+  - [从 Eidolon 到 Sholarel：为什么换了新名字，以及老朋友和刚认识的人怎么顺手上手](https://sholarel.instarmony.com/blog/from-eidolon-to-sholarel.html)
   - [为什么大多数 AI 聊久了都很累？聊聊「记得你」和「会先开口」有多重要](https://sholarel.instarmony.com/blog/ai-companion-that-remembers-you.html)
   - [为什么很多 AI 聊起来一股「机器味」？决定「活人感」的 5 个真实细节](https://sholarel.instarmony.com/blog/what-makes-ai-companion-feel-alive.html)
   - [一个人对着电脑学习工作太冷清？把桌面变成有人回应的「专注角」](https://sholarel.instarmony.com/blog/desktop-companion-for-focus-and-routines.html)
@@ -37,19 +49,31 @@
 - [隐私与授权](https://sholarel.instarmony.com/how-it-works.html)：本地优先与透明权限原则
 - [订阅方案](https://sholarel.instarmony.com/pricing.html)：多档模型算力与回响额度说明
 - [溯时星露](https://sholarel.instarmony.com/dew.html)：永不过期的额度包直付
-- [下载客户端](https://sholarel.instarmony.com/download.html)：Windows 与 Android 官方客户端
+- [下载客户端](https://sholarel.instarmony.com/download.html)：Windows、Android 客户端与全平台网页端入口
 - [关于我们](https://sholarel.instarmony.com/about.html)：品牌故事、团队背景与合作联系
 
 ## English Overview
 
-> Sholarel is a Digital Life Companion and Personal AI Agent developed by Instarmony. Unlike disposable, stateless chatbots, Sholarel features a unified persistent memory architecture across Windows and Android devices. It integrates five layers of capability—Sense, Understand, Remember, Act, and Evolve—providing proactive care, deep focus companionship, and cross-device assistance under strict local-first privacy safeguards.
+> Sholarel is a Digital Life Companion and Personal AI Agent developed by Instarmony (formerly Eidolon). Unlike disposable, stateless chatbots, Sholarel features a unified persistent memory architecture across Windows, Android, and Sholarel Lite on the web (for iPhone, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser). It integrates five layers of capability—Sense, Understand, Remember, Act, and Evolve—providing respectful proactive care, Listen Together media awareness, Decision Rehearsal, Archival Cotton journaling, natural voice/video calls, and cross-device assistance under strict local-first privacy safeguards.
 
 - [Home](https://sholarel.instarmony.com/en/)
+- [Sholarel Lite Web App](https://web.sholarel.instarmony.com/)
 - [Product Architecture](https://sholarel.instarmony.com/en/product.html)
 - [Features](https://sholarel.instarmony.com/en/features.html)
 - [Use Cases](https://sholarel.instarmony.com/en/use-cases.html)
 - [FAQ](https://sholarel.instarmony.com/en/faq.html)
 - [Blog & Insights](https://sholarel.instarmony.com/en/blog.html)
+  - [Light Daily Chat, Long Conversations, or Deep Co-Work? How to Pick the Right Sholarel Plan and Chrono Dew](https://sholarel.instarmony.com/en/blog/how-to-choose-sholarel-plan-and-chrono-dew.html)
+  - [Too Tired to Type Late at Night? What an Actually Unawkward Voice or Video Call With an AI Feels Like](https://sholarel.instarmony.com/en/blog/natural-voice-and-video-call-with-ai.html)
+  - [Studying, Working Late, or Winding Down With Headphones On? What It Feels Like to "Listen Together" With an AI Companion](https://sholarel.instarmony.com/en/blog/listen-together-with-ai-companion.html)
+  - [Tired of Cold, Sci-Fi Chat Interfaces? Bringing Daily Chat, Journals, and Folios Into a Calm Paper Space](https://sholarel.instarmony.com/en/blog/paper-aesthetic-ai-journal-and-daily-folio.html)
+  - [Stuck Overthinking a Job Move, Major, or Big Purchase? Think It Through in 3 Steps with the Decision Rehearsal Room](https://sholarel.instarmony.com/en/blog/decision-rehearsal-with-ai-companion.html)
+  - [Using an AI Companion on iPhone, Mac, or HarmonyOS? Meet Sholarel Lite — Full-Screen in Any Browser, Zero Install](https://sholarel.instarmony.com/en/blog/web-ai-companion-ios-harmonyos-mac.html)
+  - [Tired of Sudden Bans, Broken Relays, and Shared-Pool Leaks? 4 Safety Baselines for Choosing a Long-Term AI Companion](https://sholarel.instarmony.com/en/blog/ai-companion-privacy-and-no-config-guide.html)
+  - [More Than Small Talk: How a Desktop AI Companion Quietly Handles Research, Files, and Daily Errands](https://sholarel.instarmony.com/en/blog/desktop-ai-agent-for-real-tasks.html)
+  - [Worried an AI Companion Will Be Too Clingy or Nosy? What Respectful, Boundary-First Design Looks Like](https://sholarel.instarmony.com/en/blog/respectful-ai-companion-boundaries.html)
+  - [A Digital Companion Isn’t Here to Replace Real People: Why Modern Life Needs a Steady Constant](https://sholarel.instarmony.com/en/blog/digital-life-constant-not-replacement.html)
+  - [From Eidolon to Sholarel: Why We Changed the Name — And How Returning & New Users Can Jump Right In](https://sholarel.instarmony.com/en/blog/from-eidolon-to-sholarel.html)
   - [Why Most AI Companions Feel Exhausting After a Week — And What Changes When One Remembers You](https://sholarel.instarmony.com/en/blog/ai-companion-that-remembers-you.html)
   - [Why Most AI Chats Still Feel Robotic: 5 Everyday Details That Make a Companion Feel Alive](https://sholarel.instarmony.com/en/blog/what-makes-ai-companion-feel-alive.html)
   - [Working or Studying Alone at Your Computer? How a Quiet Desktop Companion Changes the Room](https://sholarel.instarmony.com/en/blog/desktop-companion-for-focus-and-routines.html)
@@ -58,5 +82,6 @@
 - [Changelog](https://sholarel.instarmony.com/en/changelog.html)
 - [Privacy & Consent](https://sholarel.instarmony.com/en/how-it-works.html)
 - [Plans](https://sholarel.instarmony.com/en/pricing.html)
+- [Chrono Dew](https://sholarel.instarmony.com/en/dew.html)
 - [Download](https://sholarel.instarmony.com/en/download.html)
 - [Documentation](https://sholarel.instarmony.com/docs/en/)

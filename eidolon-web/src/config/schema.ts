@@ -69,8 +69,10 @@ export function blogArticleSchema(article: {
   dateModified?: string;
   lang: 'zh' | 'en';
   image?: string;
+  keywords?: string;
+  articleSection?: string;
 }) {
-  return {
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: article.title,
@@ -92,5 +94,36 @@ export function blogArticleSchema(article: {
       '@id': 'https://instarmony.com/#organization',
     },
     inLanguage: article.lang === 'zh' ? 'zh-Hans' : 'en',
+  };
+  if (article.keywords) schema.keywords = article.keywords;
+  if (article.articleSection) schema.articleSection = article.articleSection;
+  return schema;
+}
+
+export function blogIndexSchema(opts: {
+  title: string;
+  description: string;
+  url: string;
+  lang: 'zh' | 'en';
+  articles: { title: string; url: string; datePublished: string }[];
+}) {
+  const fullUrl = opts.url.startsWith('http') ? opts.url : `${SITE.url}${opts.url}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${fullUrl}#blog`,
+    name: opts.title,
+    description: opts.description,
+    url: fullUrl,
+    inLanguage: opts.lang === 'zh' ? 'zh-Hans' : 'en',
+    publisher: {
+      '@id': 'https://instarmony.com/#organization',
+    },
+    blogPost: opts.articles.map((a) => ({
+      '@type': 'BlogPosting',
+      headline: a.title,
+      url: a.url.startsWith('http') ? a.url : `${SITE.url}${a.url}`,
+      datePublished: a.datePublished,
+    })),
   };
 }

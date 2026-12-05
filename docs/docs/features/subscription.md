@@ -2,7 +2,7 @@
 sidebar_position: 1
 slug: /features/subscription
 title: 订阅、回响与应急提灯
-description: "Sholarel 的五档 31 天订阅、回响额度、应急提灯、纯粹陪伴模式和溯时星露规则。"
+description: "Sholarel 付费订阅全说明：五档 31 天周期方案（Spark、Resonance、Genesis、Symbiosis、Fable）、回响额度与消耗倍率、每日应急提灯、纯粹陪伴模式、永不过期溯时星露及续费升级规则。"
 ---
 
 # 订阅、回响与应急提灯

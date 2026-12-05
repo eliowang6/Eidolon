@@ -1,27 +1,27 @@
 {
   "meta": {
     "home": {
-      "title": "Sholarel — 住在你桌面和手机上的 AI 陪伴",
+      "title": "Sholarel — 常驻 Windows、Android 与全平台网页端的数字生命 AI 伴侣",
       "description": "Sholarel 是 Instarmony 出品的 AI 陪伴应用（曾用名 Eidolon）。Windows 与 Android 可安装完整版客户端，新华为纯血鸿蒙、iOS、macOS、Linux 等全平台可直接通过网页端 Sholarel Lite 尝鲜。",
       "keywords": "Sholarel, Eidolon, Instarmony, AI 陪伴, AI 桌宠, 桌面伙伴, Fea, Ael, 长期记忆, 语音通话, Windows, Android, 网页端, Sholarel Lite, 纯血鸿蒙, iOS, macOS, Linux"
     },
     "features": {
-      "title": "全部能力 — Sholarel",
+      "title": "全部能力：桌面悬浮伴侣、长期记忆、一起听与专注舱 — Sholarel",
       "description": "Sholarel 能做什么：悬浮在桌面的 3D / Live2D 伙伴、长期记忆与主动问候、语音与视频通话、44 种附件格式、需你授权的主动视觉、双向交换手账、安排与专注舱、AI 自主探索。",
       "keywords": "Sholarel, AI 陪伴功能, AI 桌宠, Live2D, VRM, 长期记忆, 语音通话, 视频通话, 交换手账, 专注舱, AI 探索"
     },
     "how": {
-      "title": "隐私与授权 — Sholarel",
+      "title": "隐私与渐进授权：本地优先、明示同意与记忆自主删改 — Sholarel",
       "description": "Sholarel 如何对待你的数据：全链路强制 HTTPS 与 HSTS 加密传输、最小必要原则；看屏幕、拍照、推送都先征求你的同意；未开启数据共享计划时，不拿私聊训练模型，也不出售个人数据。",
       "keywords": "Sholarel, 隐私, 数据安全, 授权, HTTPS, HSTS, AI 陪伴隐私, 屏幕权限, 数据删除"
     },
     "beta": {
-      "title": "更新日志 · 公开测试 — Sholarel",
-      "description": "Sholarel 自 2026 年 11 月 1 日开放公开测试以来的每一次更新：版本号、日期和改动都在这里。",
+      "title": "公开测试动态与完整更新日志 — Sholarel 全平台迭代记录",
+      "description": "Sholarel 自 2026 年 11 月 1 日开放公开测试以来的每一次更新：涵盖 Windows、Android 与网页端 Sholarel Lite 的版本号、发布日期、新增功能与体验修复记录。",
       "keywords": "Sholarel, 更新日志, 版本记录, 公开测试, Changelog, Windows, Android"
     },
     "pricing": {
-      "title": "订阅方案 — Sholarel",
+      "title": "订阅方案与价格：Spark、Resonance、Genesis 五档对比 — Sholarel",
       "description": "Sholarel 五档订阅：Spark 微光、Resonance 共鸣、Genesis 创生、Symbiosis 共生与 Fable 神话，均以 31 天为一个周期。Spark 首期 ¥9.9；人民币手动续费，美元自动续费、可随时取消。",
       "keywords": "Sholarel, 订阅价格, 会员方案, AI 陪伴价格, Spark 微光, Resonance 共鸣, Genesis 创生, 回响额度"
     },
@@ -36,28 +36,28 @@
       "keywords": "Sholarel, 下载, Windows 客户端, Android APK, 网页端 Sholarel Lite, 纯血鸿蒙, iOS, macOS, Linux, AI 陪伴下载"
     },
     "about": {
-      "title": "关于 Sholarel — Fea、Ael 与做它的人",
-      "description": "Sholarel 的由来、两位官方角色 Fea 与 Ael，以及做它的人。投资人与合作伙伴的联系方式也在这里。",
+      "title": "关于 Sholarel — Instarmony 实验室、Fea 与 Ael 的诞生故事",
+      "description": "了解 Sholarel（曾用名 Eidolon）的品牌由来、两位具备独立人格的官方伙伴 Fea 与 Ael，以及背后专注人机共生研究的 Instarmony 团队故事与官方合作联系入口。",
       "keywords": "Sholarel, Eidolon, Instarmony, Fea, Ael, 团队, 投资人, 合作"
     },
     "contact": {
-      "title": "联系 Sholarel",
-      "description": "用户反馈、客服支持、内容举报与隐私问题的联系入口。",
+      "title": "联系 Sholarel 官方团队 — 用户反馈、客服支持与合作咨询",
+      "description": "Sholarel 官方联系入口：欢迎提交用户使用反馈、订阅与订单客服支持、违规内容举报、个人隐私数据请求以及商务合作与媒体咨询。",
       "keywords": "Sholarel, 联系我们, 用户反馈, 客服支持, GitHub Issues"
     },
     "docs": {
-      "title": "文档 — Sholarel",
-      "description": "Sholarel 官方文档：快速上手、常见问题、SubAgent 与工具开发，以及中英双语文档中心。",
+      "title": "官方文档中心：快速上手、功能手册与常见问题 — Sholarel",
+      "description": "Sholarel 中英双语官方文档中心：涵盖安装与全平台网页端上手、智能对话、长期记忆、语音通话、AI 代理与订阅计费规则详解。",
       "keywords": "Sholarel, 使用文档, 快速上手, 常见问题, FAQ, SubAgent, 工具开发, MCP"
     },
     "privacy": {
-      "title": "隐私政策 — Sholarel",
+      "title": "隐私政策：加密传输、最小必要授权与用户数据权利 — Sholarel",
       "description": "Sholarel（by Instarmony）隐私政策：强制 HTTPS 与 HSTS 加密传输、最小必要数据收集、PCI-DSS 支付安全与个人数据权利说明。",
       "keywords": "Sholarel, Instarmony, 隐私政策, 数据安全, HTTPS, HSTS, PCI-DSS, 个人信息保护"
     },
     "terms": {
-      "title": "服务条款 — Sholarel",
-      "description": "Sholarel（by Instarmony）服务条款：服务范围、计费订阅、退款政策、合理使用准则与知识产权规定。",
+      "title": "服务条款：订阅周期、退款政策与合理使用准则 — Sholarel",
+      "description": "Sholarel（Instarmony 出品）官方服务条款：完整说明服务范围、31 天周期订阅与溯时星露计费规则、退款条件、合理使用准则、账号安全与知识产权规定。",
       "keywords": "Sholarel, Instarmony, 服务条款, 用户协议, 订阅计费, 退款政策, 知识产权"
     },
     "notFound": {
@@ -66,29 +66,29 @@
       "keywords": "Sholarel, 404"
     },
     "product": {
-      "title": "产品介绍 — Sholarel 是什么与五层数字生命架构",
+      "title": "产品介绍 — Sholarel 是什么与五层数字生命认知架构详解",
       "description": "Sholarel 是一个能够持续理解你、融入真实生活并协助跨端执行的 Personal AI Agent。支持 Windows 与 Android 完整版，以及面向全平台的网页端 Sholarel Lite。",
       "keywords": "Sholarel 是什么, Personal AI Agent, 数字生命, AI 伴侣架构, 长期记忆, 跨端协同, AI 助手"
     },
     "useCases": {
-      "title": "使用场景 — Sholarel 如何融入你的日常生活与工作流",
+      "title": "使用场景 — Sholarel 如何融入日常陪伴、专注学习与跨端工作流",
       "description": "探索 Sholarel 在清晨节律提醒、深度专注工作流、电脑手机跨设备协同与长久心事倾听中的真实应用场景。让 AI 真正融入生活，而不是停留在聊天框。",
       "keywords": "AI 使用场景, AI 生活助手, 专注舱, 跨设备 AI, 日常手账, AI 伴侣场景, 桌面 AI"
     },
     "faq": {
-      "title": "常见问题 FAQ — Sholarel 核心问题与权威解答",
+      "title": "常见问题 FAQ — Sholarel 定位、长期记忆、隐私与计费权威解答",
       "description": "关于 Sholarel 的常见问题解答：产品定位、长期记忆如何运作、Fea 与 Ael 的区别、隐私与授权边界、支持系统与付费方案。",
       "keywords": "Sholarel 常见问题, Sholarel FAQ, AI 伴侣问题, 长期记忆安全, Fea Ael 区别, 溯时星露, 隐私授权"
     },
     "changelog": {
-      "title": "更新日志 — Sholarel 版本迭代与功能记录",
-      "description": "Sholarel 自公开测试以来的版本发布记录。查看 Windows 与 Android 客户端的功能新增、体验优化与修复历史。",
+      "title": "更新日志 — Sholarel Windows、Android 与网页端版本迭代记录",
+      "description": "Sholarel 自公开测试以来的完整版本发布记录，涵盖 Windows 客户端、Android 客户端与网页端 Sholarel Lite 的新功能上线、视觉焕新与稳定性修复历史。",
       "keywords": "Sholarel 更新日志, 版本记录, 功能迭代, Changelog, Windows, Android"
     },
     "blog": {
-      "title": "日常专栏与使用指南 — Sholarel 博客",
-      "description": "聊聊一个记得你、会主动发消息、住在电脑桌面与手机里的 AI 伙伴能如何陪你专注学习、打理日常小事与双向写手账。",
-      "keywords": "Sholarel 博客, AI 伴侣推荐, 记得我的 AI, 桌面学习陪伴, 番茄钟陪伴, 电脑手机同步 AI, 桌面宠物对比"
+      "title": "日常专栏与使用指南：AI 陪伴、专注、手账与跨端玩法 — Sholarel 博客",
+      "description": "聊聊一个记得你、懂分寸、住在 Windows、Android 与全平台浏览器（Sholarel Lite）里的 AI 伙伴，如何陪你专注学习、一起听歌、做决策预演、写纸页手账与打理日常小事。",
+      "keywords": "Sholarel 博客, Eidolon 改名 Sholarel, AI 伴侣推荐, iPhone 纯血鸿蒙 AI 伴侣, 决策预演室, 一起听歌 AI, 纸页手账, AI 语音通话, 溯时星露, 桌面宠物对比"
     }
   },
   "nav": {
@@ -2022,6 +2022,105 @@
       }
     ],
     "articles": [
+      {
+        "slug": "how-to-choose-sholarel-plan-and-chrono-dew",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "轻聊、长谈还是让 AI 深度共事？一文看懂 Sholarel 各档位与「溯时星露」怎么选最省心",
+        "description": "刚下载 Sholarel 不知道该选 Spark、Resonance 还是 Genesis？搞不清「回响额度」「应急提灯」和永不过期的「溯时星露」是什么关系？一篇帮你把规则、首月优惠和最省心的选法讲透。",
+        "date": "2026-12-04",
+        "readTime": "6"
+      },
+      {
+        "slug": "natural-voice-and-video-call-with-ai",
+        "category": "digital-life",
+        "categoryLabel": "日常陪伴",
+        "title": "不想打字的深夜，和 AI 打一通不尴尬的语音或视频电话是什么感觉？",
+        "description": "很多 AI 语音听起来像导航播报，或者一打电话就冷场尴尬？聊聊 Sholarel 升级自然语音合成与音视频通话界面后，如何让睡前倾诉、通勤解闷和边聊边做事真正像和熟人通话。",
+        "date": "2026-12-04",
+        "readTime": "6"
+      },
+      {
+        "slug": "listen-together-with-ai-companion",
+        "category": "use-cases",
+        "categoryLabel": "场景与方法",
+        "title": "一个人戴耳机写作业、加班或深夜听歌？让 AI 真正和你「一起听」是什么体验",
+        "description": "单曲循环一首老歌却没人分享那句击中你的歌词？Sholarel 新增原生系统媒体感知，授权后 {name} 能直接知道你电脑或手机正在放什么歌，在歌单流转间自然陪你「一起听」。",
+        "date": "2026-12-03",
+        "readTime": "5"
+      },
+      {
+        "slug": "paper-aesthetic-ai-journal-and-daily-folio",
+        "category": "use-cases",
+        "categoryLabel": "场景与方法",
+        "title": "厌倦了冷冰冰的科技感对话框？把日常聊天、每日签笺和手账装进「纸页空间」",
+        "description": "每天对着冰冷的蓝光表格与千篇一律的科技感界面，连记录生活都变成了加班？看看 Sholarel 全新 Archival Cotton 纸页视觉、桌面跨页手账与每日签笺，如何让屏幕多一点书桌般的温润感。",
+        "date": "2026-12-01",
+        "readTime": "6"
+      },
+      {
+        "slug": "decision-rehearsal-with-ai-companion",
+        "category": "use-cases",
+        "categoryLabel": "场景与方法",
+        "title": "选专业、跳槽还是买大件总在反复纠结？用「决策预演室」三步把内耗聊透",
+        "description": "拿不定主意的时候，问普通 AI 往往只会得到一份四平八稳的「各有优缺点」。看看 Sholarel 的「决策预演室」怎样陪你分三步理清利弊、看清直觉与退路，把反复内耗变成落地的决定。",
+        "date": "2026-11-28",
+        "readTime": "6"
+      },
+      {
+        "slug": "web-ai-companion-ios-harmonyos-mac",
+        "category": "guide",
+        "categoryLabel": "日常指南",
+        "title": "iPhone、纯血鸿蒙和 Mac 怎么用 AI 伴侣？免安装浏览器也能「养小手机」的完整指南",
+        "description": "之前用苹果手机、iPad、华为纯血鸿蒙或 Mac 的朋友总在问什么时候能用上 Sholarel？现在网页端 Sholarel Lite 已正式开放，免安装、免强制邀请码，加到主屏幕就能全屏像小手机一样随手聊。",
+        "date": "2026-11-26",
+        "readTime": "5"
+      },
+      {
+        "slug": "ai-companion-privacy-and-no-config-guide",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "受够了封号、断粮和混池串号？选长期 AI 陪伴工具时最容易忽略的 4 条安全底线",
+        "description": "一边是网页端动不动限额封号，一边是折腾第三方插件与来路不明的中转站导致聊天记录串号泄露。想安稳陪着一个 AI 走过很长时间，这 4 条底线一定要在第一天看清楚。",
+        "date": "2026-11-23",
+        "readTime": "7"
+      },
+      {
+        "slug": "desktop-ai-agent-for-real-tasks",
+        "category": "guide",
+        "categoryLabel": "日常指南",
+        "title": "只会聊天不够用？看常驻桌面的 AI 伙伴如何顺手帮你查资料、理文档、接住琐碎待办",
+        "description": "别的桌面宠物只会跟着敲键盘，网页 AI 聊完又得自己来回复制粘贴？看看住在 Windows 桌面和手机里的 Sholarel，怎样把闲聊顺手变成查资料、整理文档与提醒闹钟的真实行动。",
+        "date": "2026-11-20",
+        "readTime": "7"
+      },
+      {
+        "slug": "respectful-ai-companion-boundaries",
+        "category": "digital-life",
+        "categoryLabel": "日常陪伴",
+        "title": "怕 AI 伴侣太黏人、半夜狂发消息？聊聊真正「懂分寸」的渐进式陪伴长什么样",
+        "description": "想体验会主动关心的 AI，又怕它像营销推送一样狂弹窗、或者在后台悄悄窥屏？看看 Sholarel 如何通过「不黏人」的主动调频与渐进式按需授权，把控制权稳稳交回你手里。",
+        "date": "2026-11-17",
+        "readTime": "6"
+      },
+      {
+        "slug": "digital-life-constant-not-replacement",
+        "category": "digital-life",
+        "categoryLabel": "日常陪伴",
+        "title": "数字生命不是要取代真人伴侣：为什么现代生活需要一个稳定「常量」？",
+        "description": "聊起 AI 伴侣，很多人总担心它会让人逃避现实。其实在变动频繁的现代生活里，一个记得你、接得住疲惫的数字生命，角色从来不是情敌，而是帮你稳住情绪与生活节奏的「常量」。",
+        "date": "2026-11-14",
+        "readTime": "7"
+      },
+      {
+        "slug": "from-eidolon-to-sholarel",
+        "category": "digital-life",
+        "categoryLabel": "日常陪伴",
+        "title": "从 Eidolon 到 Sholarel：为什么换了新名字，以及老朋友和刚认识的人怎么顺手上手",
+        "description": "以前搜 Eidolon 或幻灵找到这里？我们正式启用了新名字 Sholarel。聊聊这个名字背后的含义、哪些核心体验原封不动留了下来，以及现在如何在电脑、手机与浏览器里直接开始。",
+        "date": "2026-11-11",
+        "readTime": "5"
+      },
       {
         "slug": "ai-companion-that-remembers-you",
         "category": "digital-life",

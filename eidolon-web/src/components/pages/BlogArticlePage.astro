@@ -137,10 +137,25 @@ const breadcrumbs = [
           </ul>
           <div class="art-cta-row">
             <a class="btn btn-holo" href={pUrl('/download.html')}>{copy.common.ctaDownload}</a>
-            <a class="btn btn-ghost" href={pUrl('/features.html')}>{copy.common.ctaFeatures} →</a>
+            <a class="btn btn-ghost" href={SITE.webApp} target="_blank" rel="noopener">{lang === 'zh' ? '免安装网页端尝鲜' : 'Try Sholarel Lite on Web'} ↗</a>
+            <a class="btn btn-ghost" href={pUrl('/pricing.html')}>{copy.nav.pricing} →</a>
           </div>
         </section>
       </div>
+
+      {relatedArticles.length > 0 && (
+        <div class="art-related">
+          <h3>{lang === 'zh' ? '延伸阅读' : 'Related Reading'}</h3>
+          <div class="links-grid">
+            {relatedArticles.map((rel) => (
+              <a class="link-card" href={pUrl(`/blog/${rel.slug}.html`)}>
+                <span class="lc-tag">{rel.categoryLabel} · {rel.date}</span>
+                <span class="lc-title" set:html={pr(rel.title)} />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       <!-- Internal links bar -->
       <div class="art-internal-links">
@@ -356,6 +371,16 @@ const breadcrumbs = [
     align-items: center;
   }
 
+  .art-related {
+    margin-top: clamp(48px, 6vw, 68px);
+    padding-top: 32px;
+    border-top: 1px solid var(--line-2);
+  }
+  .art-related h3 {
+    font-size: 19px;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
   .art-internal-links {
     margin-top: clamp(60px, 8vw, 84px);
     padding-top: 36px;

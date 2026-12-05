@@ -2,7 +2,7 @@
 sidebar_position: 1
 slug: /features/subscription
 title: Plans, Echo and the Emergency Lantern
-description: "Sholarel's five 31-day plans, Echo allowances, Emergency Lantern, Pure Companionship mode and Chrono Dew."
+description: "Complete guide to Sholarel's five 31-day subscription plans (Spark, Resonance, Genesis, Symbiosis, Fable), Echo allowances, Emergency Lantern, Pure Companionship mode, and non-expiring Chrono Dew."
 ---
 
 # Plans, Echo and the Emergency Lantern
