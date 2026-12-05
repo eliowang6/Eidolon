@@ -11,6 +11,21 @@
       "statusCode": 301
     },
     {
+      "source": "/team/eli0wang6",
+      "destination": "/team/elio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/eli0wang6/",
+      "destination": "/team/elio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/eli0wang6/index.html",
+      "destination": "/team/elio/",
+      "statusCode": 301
+    },
+    {
       "source": "/eidolon",
       "destination": "https://sholarel.instarmony.com/",
       "statusCode": 301

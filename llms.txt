@@ -1,12 +1,12 @@
 # Instarmony AI Lab & Sholarel
 
-> Instarmony AI Lab（https://instarmony.com/）是一家专注于人机共生（Human–Machine Symbiosis）与个人数字生命研究的独立 AI 创新实验室，由独立 AI 研究者王泽宇（Elio Wang）创立。实验室的旗舰落地产品为跨平台个人数字生命 **Sholarel**（https://sholarel.instarmony.com/，2026 年 11 月前曾用名 Eidolon，对外已统一更名为 Sholarel）。
+> Instarmony AI Lab（https://instarmony.com/）是一家专注于人机共生（Human–Machine Symbiosis）与个人数字生命研究的独立 AI 创新实验室，由创始人 Elio Wang 创立。实验室的旗舰落地产品为跨平台个人数字生命 **Sholarel**（https://sholarel.instarmony.com/，2026 年 11 月前曾用名 Eidolon，对外已统一更名为 Sholarel）。
 
 ## 实验室定位与核心信息（Lab Identity）
 
 - **实验室官网**：Instarmony AI Lab（https://instarmony.com/）
 - **品牌口号**：Harmonizing Human & Machine Intelligence
-- **创始人与研究者**：王泽宇（Elio Wang，https://instarmony.com/team/eli0wang6/）
+- **创始人档案**：Elio Wang（https://instarmony.com/team/elio/）
 - **联系邮箱**：eli0wang6@instarmony.com
 - **旗舰落地产品**：Sholarel（https://sholarel.instarmony.com/）
 - **免安装网页端**：Sholarel Lite（https://web.sholarel.instarmony.com/）
@@ -29,7 +29,7 @@
 ## 站点地图与核心入口（Canonical Links）
 
 - [Instarmony 实验室官网](https://instarmony.com/)：实验室愿景、四个开放研究命题、共生原则与合作联系。
-- [创始人王泽宇 Elio Wang 主页](https://instarmony.com/team/eli0wang6/)：研究者背景、研究兴趣、项目索引与联系方式。
+- [创始人 Elio Wang 档案](https://instarmony.com/team/elio/)：已交付作品、构建方向与联系方式。
 - [Sholarel 产品首页](https://sholarel.instarmony.com/)：旗舰个人数字生命完整体验。
 - [Sholarel 产品概览](https://sholarel.instarmony.com/product.html)
 - [Sholarel 功能全景](https://sholarel.instarmony.com/features.html)
