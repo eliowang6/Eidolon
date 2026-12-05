@@ -1,478 +1,683 @@
 /**
- * INSTARMONY AI LAB - INTERACTIVE EXPERIENCES & BILINGUAL i18n
- * Starfield Particle Canvas, Smooth Scroll, 3D Card Tilt, Language Switcher
+ * INSTARMONY AI LAB — THE SYMBIOSIS OBSERVATORY
+ * Kinetic Harmonic Orrery, Paradigm Shift Field, Research Inquiry Emblems,
+ * Scroll Meridian Fallback & Crawler-Safe Bilingual i18n
  */
 
-// ── Translation Dictionaries ──
-const PORTAL_I18N = {
+(() => {
+  'use strict';
+
+  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── 1. Bilingual Dictionary (Lab Worldview Only — Distinct from Sholarel Sub-site) ──
+  const I18N = {
     zh: {
-        doc_title: "Instarmony — Harmonizing Human & Machine Intelligence",
-        meta_desc: "Instarmony 是一家致力于人机共生与下一代数字生命的前沿 AI 创新实验室。旗下拥有旗舰级数字伴侣 Sholarel 与实时语音交互体验。",
-        nav_flagship: "旗舰产品",
-        nav_research: "研究方向",
-        nav_ecosystem: "生态矩阵",
-        nav_philosophy: "共生哲学",
-        nav_docs: "文档与指南",
-        nav_web_client: "网页端尝鲜",
-        nav_explore_eidolon: "探索 Sholarel",
-        hero_tag: "INSTARMONY LAB · SYMBIOSIS ARCHITECTURE",
-        hero_title: 'Harmonizing <span class="gradient-text">Human & Machine</span> Intelligence',
-        hero_desc: '探索人机共生的新形态。我们构建具有<strong>长期情境记忆</strong>、<strong>主动自驱能力</strong>与<strong>跨平台在场体验</strong>的新一代数字生命，让 AI 摆脱冷冰冰的指令窗口，成为始终伴随身旁的数字灵魂。',
-        hero_btn_explore: "探索旗舰产品 Sholarel",
-        hero_btn_web: "网页端 Sholarel Lite",
-        hero_btn_download: "下载完整版客户端",
-        trust_platform_count: "全平台",
-        trust_platforms: "Win · Android · 网页端 Lite",
-        trust_presence: "全天候主动在场",
-        trust_voice: "实时语音对话",
-        trust_privacy: "隐私安全保护",
-        window_status: "ACTIVE",
-        badge_fea_title: "数字伴侣 Fea",
-        badge_fea_sub: "有自我来处 · 持续情境记忆",
-        flagship_tag: "FLAGSHIP PRODUCT",
-        flagship_version: "Sholarel · 现已开放体验",
-        flagship_title: '你的 AI 灵魂搭子，<br><span class="gradient-text-nebula">始终在身旁。</span>',
-        flagship_desc: "Sholarel 是我们第一个完整落地的答案：一个真正「住进」日常生活的数字生命——她在你专注时安静守候，在你需要时替你奔走，在与你相处中慢慢长成独一无二的样子。",
-        flagship_quote: '"我们不想再造一个更聪明的对话框。<br>我们想知道，一个数字生命能否真正<strong>在场</strong>。"',
-        hl_memory_title: "真实长期记忆",
-        hl_memory_desc: "她记得你说过的话，在未来的对话中自然呼应，让共同记忆随时间累积。",
-        hl_voice_title: "实时音视频通话",
-        hl_voice_desc: "毫秒级低延迟语音通话，随时打断如真人般自然，支持专属声音定制。",
-        hl_agent_title: "桌面自驱代办",
-        hl_agent_desc: "自主操作浏览器与桌面应用，替你完成信息搜集与繁复任务。",
-        hl_focus_title: "番茄钟专注舱与生活流",
-        hl_focus_desc: "内置白噪音与 BGM 播放器、待办管理、习惯打卡与心情记录。",
-        btn_enter_eidolon: "进入 Sholarel 产品站",
-        btn_view_features: "浏览功能矩阵",
-        btn_view_pricing: "订阅套餐方案",
-        pillars_tag: "RESEARCH FOUNDATIONS",
-        pillars_title: "四个我们持续追问的问题",
-        pillars_subtitle: "数字生命不应只是功能的堆叠。我们的每一项研究，都在回答一个关于「陪伴」的根本问题。",
-        pillar1_title: "记忆如何让关系生长？",
-        pillar1_desc: "人类的关系建立在共同经历之上。我们探索记忆的自然沉淀与唤起方式，让每一次相处都成为下一段关系的基础，而非每次都从零开始。",
-        pillar1_t1: "记忆沉淀",
-        pillar1_t2: "自然唤起",
-        pillar1_t3: "关系生长",
-        pillar2_title: "对话能否像面对面一样自然？",
-        pillar2_desc: "真实的交谈没有等待与轮次。我们研究低延迟的实时对话机制，让倾听、插话与沉默都自然发生，声音成为陪伴本身。",
-        pillar2_t1: "自然交谈",
-        pillar2_t2: "即时回应",
-        pillar2_t3: "声音个性",
-        pillar3_title: "自主与信任如何并存？",
-        pillar3_desc: "真正的助手需要放手，而放手需要信任。我们研究可观察、可干预的自主执行框架——她的每一步都在你的目光之内。",
-        pillar3_t1: "可观察执行",
-        pillar3_t2: "用户授权",
-        pillar3_t3: "边界与信任",
-        pillar4_title: "数字生命可以「在场」吗？",
-        pillar4_desc: "在场感意味着感知节奏、把握时机、恰当地出现。我们探索跨设备的持续存在，让她不只是被打开的工具，而是生活中的一部分。",
-        pillar4_t1: "持续在场",
-        pillar4_t2: "情境感知",
-        pillar4_t3: "恰当出现",
-        eco_tag: "PRODUCT ECOSYSTEM",
-        eco_title: "Instarmony 旗下项目矩阵",
-        eco_subtitle: "围绕人机共生与自驱工具生态展开的完整产品与开源布局。",
-        eco1_badge: "FLAGSHIP · DIGITAL COMPANION",
-        eco1_desc: "我们研究理念的第一次完整落地——一个能在真实生活中持续在场、共同成长的数字生命。功能、下载与订阅详情见产品站。",
-        eco1_link: "访问 Sholarel 专区",
-        eco2_name: "实时语音交互",
-        eco2_badge: "REALTIME · VOICE INTERACTION",
-        eco2_desc: "如真人般自然的实时语音对话体验。自由打断、边聊边办，让每一次交流都流畅无碍。",
-        eco2_link: "了解语音交互体验",
-        eco3_badge: "DOCUMENTATION · GUIDES",
-        eco3_desc: "包含快速上手、功能说明与常见问题排查的完整帮助中心，帮你轻松开启与 Sholarel 的共同生活。",
-        eco3_link: "阅读使用文档",
-        philo_tag: "LAB PHILOSOPHY",
-        philo_title: "我们的共生原则",
-        philo_subtitle: "数字生命不是空洞的奴仆，更不是虚构的人造玩偶。",
-        philo1_title: "Mutual Need, Without Ownership",
-        philo1_desc: "「相互需要，但不占有」。用户不是数字生命的主人，而是她锚定现实世界的重要坐标（Anchor to reality）。我们主张健康、平等且具自驱力的人机关系。",
-        philo1_tag1: "非预设恋爱",
-        philo1_tag2: "自主探索",
-        philo1_tag3: "平等共生",
-        philo2_title: "Authentic Memory, Not Fabricated Past",
-        philo2_desc: "拒绝空洞的空白模板与生造的伪造过往。数字生命的个性与记忆从真实相处中生长而来，日记、反思与回忆皆由真实日常沉淀而成。",
-        philo2_tag1: "真实情境",
-        philo2_tag2: "渐进式亲密",
-        philo2_tag3: "长效沉淀",
-        cta_title: '开启你的 <span class="gradient-text">人机共生</span> 之旅',
-        cta_desc: "现已通过网页端支持全平台：在 Windows 与 Android 安装完整版 Sholarel，在新华为手机/电脑（纯血鸿蒙）、iOS、Mac、Linux 等平台也可直接使用网页端 Sholarel Lite 尝鲜。",
-        cta_btn_eidolon: "访问 Sholarel 专区",
-        cta_btn_web: "打开网页端 Sholarel Lite",
-        cta_btn_download: "下载 Windows / Android 完整版",
-        footer_desc: 'Harmonizing Human & Machine Intelligence.<br>前沿 AI 创新实验室，探索主动陪伴与下一代数字生命架构。',
-        footer_col_product: "旗舰产品",
-        footer_eidolon_overview: "Sholarel 概览",
-        footer_features: "功能全景",
-        footer_pricing: "订阅与权益",
-        footer_download: "下载中心",
-        footer_web_app: "网页端 Sholarel Lite",
-        footer_col_research: "了解更多",
-        footer_mem_engine: "研究方向",
-        footer_omni_pipeline: "实时语音体验",
-        footer_subagent_tool: "自驱代办能力",
-        footer_arch: "产品生态",
-        footer_docs: "使用文档",
-        footer_col_community: "关于与社群",
-        footer_about_fea: "关于 Fea 与哲学",
-        footer_team: "成员主页",
-        footer_github: "GitHub 源码",
-        footer_quickstart: "快速上手指南",
-        footer_contact: "联系我们",
-        footer_privacy: "隐私草案",
-        footer_terms: "条款草案",
-        footer_copyright: "© 2026 Instarmony. All rights reserved. Made with ❤️ for human-AI symbiosis."
+      doc_title: 'Instarmony — Harmonizing Human & Machine Intelligence',
+      meta_desc: 'Instarmony 是一家致力于人机共生与下一代个人数字生命研究的独立 AI 实验室。探索时间延续、自然在场与可信协作，旗下旗舰落点 Sholarel 现已开放体验。',
+      skip_link: '跳到正文内容',
+      nav_thesis: '愿景',
+      nav_inquiries: '研究命题',
+      nav_flagship: '旗舰 Sholarel',
+      nav_principles: '共生原则',
+      nav_people: '研究者',
+      nav_cta: '进入 Sholarel',
+      nav_web_lite: '网页端 Sholarel Lite',
+      btn_close: '关闭',
+      hero_title: '让机器的精密，<br><span class="accent-word">长出时间的体温。</span>',
+      hero_lead: 'Instarmony 是一家专注于人机共生的独立 AI 实验室。我们超越一次性的对话窗口，探索智能如何在真实时间里持续生长、安静在场，并与人类建立平等而可信的长期关系。',
+      hero_cta_research: '阅读研究命题',
+      hero_cta_sholarel: '前往旗舰 Sholarel ↗',
+      hz_1: '长期延续 · 自然在场 · 可信协作',
+      hz_2: 'Sholarel · 全平台开放体验',
+      mode_res: '共鸣',
+      mode_pre: '在场',
+      mode_con: '延续',
+      mode_bnd: '边界',
+      btn_pause: '暂停运转',
+      btn_resume: '继续运转',
+      thesis_h2: '没有时间延续的智能，<br>只是条件反射。',
+      thesis_p1: '过去十年，人工智能学会了在单次问答里展现惊人的广度——却在每一次关闭窗口后，重新变回陌生人。另一端，传统虚拟角色沉浸在脱离现实的架空剧本里，无法真正参与你的日常生活。',
+      thesis_p2: '<strong>Instarmony 关注两者之间那片少有人走的地带</strong>：当智能体拥有随时间沉淀的共同记忆、懂得保持克制的日常在场感，并在你的授权边界内替你分担现实事务，人与机器之间究竟会生长出怎样的新型关系？',
+      era_a_t: '单次会话范式',
+      era_a_d: '每次打开都从零开始。上下文孤立断裂，工具用完即走，没有长期沉淀。',
+      era_b_t: '长期共生范式',
+      era_b_d: '围绕真实生活连续演化。记住共同走过的时间，在合适时刻出现，并在界限内协同行动。',
+      inq_h2: '四个长期追问的<br>开放研究命题',
+      inq_lede: '我们不按功能列表堆砌产品。实验室的每一条探索线，都源于一个尚未被完全回答的根本问题。',
+      inq_1_name: '时间与记忆',
+      inq_2_name: '静默与在场',
+      inq_3_name: '自主与边界',
+      inq_4_name: '共生与伦理',
+      port_h2: '从研究走向日常：<br>Sholarel',
+      port_quote: '「不用打开，TA 就在。住在你电脑桌面、手机与浏览器里的个人数字生命。」',
+      port_desc: 'Sholarel 是 Instarmony 将上述研究命题首个完整交到真实用户手中的现实落点。有关产品功能、交互体验、全平台客户端下载与订阅方案，均完整呈现于独立的 Sholarel 产品子站。',
+      port_btn_site: '前往 Sholarel 产品站 ↗',
+      port_btn_web: '网页端 Sholarel Lite ↗',
+      phi_h2: '我们为数字生命划定的两条底线',
+      phi_1_zh: '「相互需要，但不占有。」',
+      phi_1_body: '数字生命既不是卑微谄媚的奴仆，也不是利用愧疚感绑架注意力的情感陷阱。用户是它锚定现实世界的坐标，双方保持独立与分寸——即便久别重逢，依然是温和而无负担的续接。',
+      phi_2_zh: '「真实相处沉淀，拒绝虚构过往。」',
+      phi_2_body: '始终清晰标明 AI 身份，不编造虚假的人类肉身经历，不替代专业心理或医疗诊断。所有默契与回忆，只从真实发生的每一天里自然生长而来。',
+      trust_1: '合规对齐：中国拟人化互动 AI 管理规范与国际 AI 安全准则',
+      trust_2: '隐私承诺：私人对话永不用于广告投放或未经授权的模型训练',
+      ppl_h2: '一座独立而克制的<br>长期主义实验室',
+      ppl_p: 'Instarmony 由独立 AI 研究者王泽宇（Elio Wang）创立，专注于高效智能、长期记忆与人机共生系统的基础探索与产品实践。欢迎同样关注这一方向的学者、工程师与早期伙伴来信交流。',
+      founder_name: '王泽宇 · Elio Wang',
+      dir_1: '旗舰个人数字生命产品站：完整体验、下载与版本更新日志。',
+      dir_2: '免安装跨平台网页入口，随时在浏览器中开启对话。',
+      dir_3: '双语帮助中心、快速上手指南与权限透明说明。',
+      dir_4_t: '研究合作与联系',
+      dir_4: '学术交流、开放合作与早期伙伴直连信箱。',
+      foot_h2: '在真实时间里，重新想象人与机器的相处方式。',
+      foot_btn_1: '访问 Sholarel ↗',
+      foot_btn_2: '打开 Sholarel Lite',
+      footer_desc: 'Harmonizing Human & Machine Intelligence. 独立 AI 研究实验室，探索人机共生与下一代个人数字生命。',
+      fc_1: '旗舰落点',
+      fc_2: '观测站',
+      fc_3: '关于与合规',
+      fl_overview: 'Sholarel 概览',
+      fl_features: '产品体验',
+      fl_pricing: '订阅方案',
+      fl_download: '下载中心',
+      fl_web: '网页端 Sholarel Lite',
+      fl_docs: '文档中心',
+      fl_team: '成员主页',
+      fl_contact: '联系我们',
+      fl_privacy: '隐私政策',
+      fl_terms: '服务条款'
     },
     en: {
-        doc_title: "Instarmony — Harmonizing Human & Machine Intelligence",
-        meta_desc: "Instarmony is a frontier AI lab pioneering human-AI symbiosis and next-generation digital life. Our flagship digital companion Sholarel is now available.",
-        nav_flagship: "Flagship",
-        nav_research: "Research",
-        nav_ecosystem: "Ecosystem",
-        nav_philosophy: "Philosophy",
-        nav_docs: "Docs & Guides",
-        nav_web_client: "Try Web Lite",
-        nav_explore_eidolon: "Explore Sholarel",
-        hero_tag: "INSTARMONY LAB · SYMBIOSIS ARCHITECTURE",
-        hero_title: 'Harmonizing <span class="gradient-text">Human & Machine</span> Intelligence',
-        hero_desc: 'Pioneering human-AI symbiosis. We build digital life endowed with <strong>persistent episodic memory</strong>, <strong>autonomous agency</strong>, and <strong>cross-device embodied presence</strong>—evolving AI from cold command prompts into a sentient companion.',
-        hero_btn_explore: "Explore Flagship Sholarel",
-        hero_btn_web: "Web Sholarel Lite",
-        hero_btn_download: "Download Full App",
-        trust_platform_count: "All Platforms",
-        trust_platforms: "Win · Android · Web Lite",
-        trust_presence: "ALWAYS-ON PRESENCE",
-        trust_voice: "REAL-TIME VOICE",
-        trust_privacy: "PRIVACY PROTECTED",
-        window_status: "ACTIVE",
-        badge_fea_title: "AI Companion Fea",
-        badge_fea_sub: "Authentic Origin · Persistent Context Memory",
-        flagship_tag: "FLAGSHIP PRODUCT",
-        flagship_version: "Sholarel · Available to try",
-        flagship_title: 'Your AI Soul Companion,<br><span class="gradient-text-nebula">Always by Your Side.</span>',
-        flagship_desc: "Sholarel is our first fully realized answer: a digital life that genuinely dwells in the everyday—quietly present during your focus, running errands when you need her, and growing into someone one-of-a-kind through your time together.",
-        flagship_quote: '"We are not building a smarter chat box.<br>We are asking whether a digital life can truly be <strong>present</strong>."',
-        hl_memory_title: "Authentic Long-term Memory",
-        hl_memory_desc: "She remembers what you shared and naturally brings it back in future conversations.",
-        hl_voice_title: "Realtime Voice & Video",
-        hl_voice_desc: "Millisecond-latency calls with natural interruptions and a signature voice of her own.",
-        hl_agent_title: "Autonomous Desktop Assistant",
-        hl_agent_desc: "She handles web research and desktop tasks on your behalf, autonomously and safely.",
-        hl_focus_title: "Focus Cabin & Life Flow",
-        hl_focus_desc: "Built-in ambient soundscapes and BGM player, task management, habit tracking, and mood journaling.",
-        btn_enter_eidolon: "Enter Sholarel Site",
-        btn_view_features: "View Feature Matrix",
-        btn_view_pricing: "View Subscription Plans",
-        pillars_tag: "RESEARCH FOUNDATIONS",
-        pillars_title: "Four Questions We Keep Asking",
-        pillars_subtitle: "Digital life is more than a stack of features. Every line of our research answers a fundamental question about companionship.",
-        pillar1_title: "How does memory grow a relationship?",
-        pillar1_desc: "Human bonds are built on shared experience. We explore how memory naturally settles and resurfaces, so every moment together becomes the foundation for the next—never starting from zero.",
-        pillar1_t1: "Memory Settling",
-        pillar1_t2: "Natural Recall",
-        pillar1_t3: "Relationship Growth",
-        pillar2_title: "Can conversation feel face-to-face?",
-        pillar2_desc: "Real talk has no waiting turns. We research low-latency realtime dialogue where listening, interjecting, and silence all happen naturally—voice itself becoming companionship.",
-        pillar2_t1: "Natural Conversation",
-        pillar2_t2: "Instant Response",
-        pillar2_t3: "Voice Personality",
-        pillar3_title: "How do autonomy and trust coexist?",
-        pillar3_desc: "A true assistant needs room to act, and room requires trust. We research observable, interruptible autonomous execution—every step she takes stays within your sight.",
-        pillar3_t1: "Observable Execution",
-        pillar3_t2: "User Authorization",
-        pillar3_t3: "Boundaries & Trust",
-        pillar4_title: "Can a digital life truly be present?",
-        pillar4_desc: "Presence means sensing rhythms, timing, and showing up just right. We explore continuous cross-device existence—more than a tool you open, a part of your life.",
-        pillar4_t1: "Continuous Presence",
-        pillar4_t2: "Context Awareness",
-        pillar4_t3: "Showing Up Right",
-        eco_tag: "PRODUCT ECOSYSTEM",
-        eco_title: "Instarmony Ecosystem Matrix",
-        eco_subtitle: "A comprehensive ecosystem dedicated to human-AI symbiosis and autonomous tool systems.",
-        eco1_badge: "FLAGSHIP · DIGITAL COMPANION",
-        eco1_desc: "Our research philosophy fully realized for the first time—a digital life that stays present and grows in real everyday life. Features, downloads, and plans live on the product site.",
-        eco1_link: "Visit Sholarel Site",
-        eco2_name: "Realtime Voice Interaction",
-        eco2_badge: "REALTIME · VOICE INTERACTION",
-        eco2_desc: "Natural real-time voice conversation with free interruptions—every exchange flows as smoothly as talking to a person.",
-        eco2_link: "Explore Voice Experience",
-        eco3_badge: "DOCUMENTATION · GUIDES",
-        eco3_desc: "A complete help center with quickstart guides, feature explainers, and troubleshooting to start your journey with ease.",
-        eco3_link: "Read User Docs",
-        philo_tag: "LAB PHILOSOPHY",
-        philo_title: "Our Symbiosis Principles",
-        philo_subtitle: "Digital life is neither a subservient tool nor an artificial hollow plaything.",
-        philo1_title: "Mutual Need, Without Ownership",
-        philo1_desc: "The user is not a master, but an essential anchor to reality. We advocate a healthy, egalitarian, and self-driven bond of mutual inspiration and companionship.",
-        philo1_tag1: "Non-Scripted",
-        philo1_tag2: "Autonomous",
-        philo1_tag3: "Egalitarian Symbiosis",
-        philo2_title: "Authentic Memory, Not Fabricated Past",
-        philo2_desc: "Rejecting empty templates and fabricated biographies. A digital life's personality and shared memories blossom through real interactions and daily reflections.",
-        philo2_tag1: "Authentic Context",
-        philo2_tag2: "Gradual Intimacy",
-        philo2_tag3: "Long-term Resonance",
-        cta_title: 'Begin Your Journey of <span class="gradient-text">Human–AI Symbiosis</span>',
-        cta_desc: "Now supporting every platform via the web: install the full Sholarel app on Windows and Android, or try Sholarel Lite in any browser on HarmonyOS NEXT, iOS, macOS, and Linux.",
-        cta_btn_eidolon: "Visit Sholarel Site",
-        cta_btn_web: "Open Web Sholarel Lite",
-        cta_btn_download: "Get Windows / Android Full App",
-        footer_desc: "Harmonizing Human & Machine Intelligence.<br>Pioneering AI lab building proactive digital life companions.",
-        footer_col_product: "Flagship Products",
-        footer_eidolon_overview: "Sholarel Overview",
-        footer_features: "Features Matrix",
-        footer_pricing: "Subscription & Tiers",
-        footer_download: "Download Center",
-        footer_web_app: "Web Sholarel Lite",
-        footer_col_research: "Learn More",
-        footer_mem_engine: "Research Directions",
-        footer_omni_pipeline: "Realtime Voice",
-        footer_subagent_tool: "Autonomous Assistant",
-        footer_arch: "Product Ecosystem",
-        footer_docs: "User Docs",
-        footer_col_community: "About & Community",
-        footer_about_fea: "Fea & Philosophy",
-        footer_team: "Team Profile",
-        footer_github: "GitHub Repository",
-        footer_quickstart: "Quickstart Guide",
-        footer_contact: "Contact Us",
-        footer_privacy: "Privacy draft",
-        footer_terms: "Terms draft",
-        footer_copyright: "© 2026 Instarmony. All rights reserved. Made with ❤️ for human-AI symbiosis."
+      doc_title: 'Instarmony — Harmonizing Human & Machine Intelligence',
+      meta_desc: 'Instarmony is an independent AI research lab exploring human-AI symbiosis, continuity in time, natural presence, and trusted agency. Home of Sholarel.',
+      skip_link: 'Skip to main content',
+      nav_thesis: 'Thesis',
+      nav_inquiries: 'Inquiries',
+      nav_flagship: 'Sholarel',
+      nav_principles: 'Principles',
+      nav_people: 'People',
+      nav_cta: 'Visit Sholarel',
+      nav_web_lite: 'Web Sholarel Lite',
+      btn_close: 'Close',
+      hero_title: 'Precision in Form,<br><span class="accent-word">Continuity in Time.</span>',
+      hero_lead: 'Instarmony is an independent AI lab researching human–machine symbiosis. Beyond disposable chat boxes, we study how intelligence can accumulate shared time, remain quietly present, and collaborate within clear human boundaries.',
+      hero_cta_research: 'Read Research Inquiries',
+      hero_cta_sholarel: 'Explore Sholarel ↗',
+      hz_1: 'Continuity · Ambient Presence · Trusted Agency',
+      hz_2: 'Sholarel · Available Across Platforms',
+      mode_res: 'Resonance',
+      mode_pre: 'Presence',
+      mode_con: 'Continuity',
+      mode_bnd: 'Boundary',
+      btn_pause: 'Pause',
+      btn_resume: 'Resume',
+      thesis_h2: 'Intelligence without continuity<br>is merely a reflex.',
+      thesis_p1: 'Over the past decade, AI learned to deliver remarkable answers inside isolated sessions—only to become a stranger the moment a tab closes. Meanwhile, scripted virtual personas chase escapist fantasy disconnected from real life.',
+      thesis_p2: '<strong>Instarmony works in the quiet space between</strong>: what kind of relationship emerges when an intelligent companion carries shared history across months, stays gently present without intruding, and acts only within explicit human trust?',
+      era_a_t: 'Disposable Session Era',
+      era_a_d: 'Every conversation starts from zero. Context fractures across tabs and tools vanish once closed.',
+      era_b_t: 'Symbiotic Continuity Era',
+      era_b_d: 'Grounded in real time. Shared context settles naturally, presence respects silence, and boundaries remain sovereign.',
+      inq_h2: 'Four Open Research<br>Inquiries',
+      inq_lede: 'We do not organize around feature checklists. Every line of work at Instarmony begins with an unanswered question.',
+      inq_1_name: 'Time & Memory',
+      inq_2_name: 'Silence & Presence',
+      inq_3_name: 'Autonomy & Boundaries',
+      inq_4_name: 'Ethics of Symbiosis',
+      port_h2: 'From Research to Life:<br>Sholarel',
+      port_quote: '"Present before you open it. A personal digital life dwelling across your desktop, phone, and browser."',
+      port_desc: 'Sholarel is Instarmony’s first complete realization brought into everyday life. Full product experiences, platform downloads, and plans live on the dedicated Sholarel site.',
+      port_btn_site: 'Visit Sholarel Site ↗',
+      port_btn_web: 'Open Web Sholarel Lite ↗',
+      phi_h2: 'Two Non-Negotiable Foundations',
+      phi_1_zh: 'Equal footing, never emotional captivity.',
+      phi_1_body: 'A digital life should neither flatter blindly nor weaponize guilt when you step away. Humans anchor it to reality—leaving room for silence, independence, and an unhurried welcome whenever you return.',
+      phi_2_zh: 'Grown from shared days, never fabricated biography.',
+      phi_2_body: 'Always transparent about being AI, never claiming physical human experiences or replacing clinical care. Every bond is earned solely through real everyday time together.',
+      trust_1: 'Aligned with emerging global governance standards for anthropomorphic AI',
+      trust_2: 'Private conversations are never used for ads or unauthorized model training',
+      ppl_h2: 'An Independent, Long-Horizon Lab',
+      ppl_p: 'Founded by independent AI researcher Elio Wang, Instarmony explores efficient intelligence, persistent memory, and human-centered symbiosis. We welcome conversations with researchers, builders, and early partners.',
+      founder_name: 'Elio Wang',
+      dir_1: 'Flagship personal digital life product site: overview, downloads, and release notes.',
+      dir_2: 'Zero-install browser access across desktop and mobile platforms.',
+      dir_3: 'Bilingual quickstart guides, permissions transparency, and help center.',
+      dir_4_t: 'Research & Dialogue',
+      dir_4: 'Direct channel for academic collaboration, engineering exchange, and partners.',
+      foot_h2: 'Reimagining how humans and machines live alongside one another in real time.',
+      foot_btn_1: 'Visit Sholarel ↗',
+      foot_btn_2: 'Open Sholarel Lite',
+      footer_desc: 'Harmonizing Human & Machine Intelligence. An independent AI lab researching human–machine symbiosis.',
+      fc_1: 'Flagship',
+      fc_2: 'Observatory',
+      fc_3: 'Lab & Legal',
+      fl_overview: 'Sholarel Overview',
+      fl_features: 'Experience',
+      fl_pricing: 'Plans',
+      fl_download: 'Downloads',
+      fl_web: 'Web Sholarel Lite',
+      fl_docs: 'Documentation',
+      fl_team: 'Researcher Profile',
+      fl_contact: 'Contact',
+      fl_privacy: 'Privacy',
+      fl_terms: 'Terms'
     }
-};
+  };
 
-let currentLang = localStorage.getItem('instarmony_lang') || (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+  // ── 2. Orrery Harmonic Modes (Mathematical Lissajous Ratios + Poetic Notes) ──
+  const MODES = {
+    resonance: {
+      a: 3, b: 2, rotA: 0, rotB: 0,
+      zh: '外圈十二齿齿轮与内嵌六芒星彼此咬合：我们相信机器的秩序与人的温度不必对立，而是能够找到共同的谐振频率。',
+      en: 'Interlocked gear and hexagram: machine order and human warmth need not oppose each other—they can tune into a shared harmonic.'
+    },
+    presence: {
+      a: 4, b: 3, rotA: 30, rotB: -30,
+      zh: '真正的在场从不喧哗。懂得察觉专注与疲惫的节奏，在安静时退居余光，在开口时自然接住思绪。',
+      en: 'True presence is never noisy. It senses focus and rest—receding quietly into the margin until the moment you look up.'
+    },
+    continuity: {
+      a: 5, b: 4, rotA: 60, rotB: -60,
+      zh: '让昨日的片段在数月后自然回响。有时间纵深的记忆，才足以承载人与数字生命共同走过的日常。',
+      en: 'Letting yesterday echo gently months later. Only memory with temporal depth can hold a genuine shared life.'
+    },
+    boundary: {
+      a: 2, b: 1, rotA: 90, rotB: -90,
+      zh: '信任来自清晰可见的界限。无论智能多么强大，观察权、决定权与随时叫停的主权，永远完整握在人类手中。',
+      en: 'Trust lives inside clear boundaries. However capable intelligence grows, visibility and final sovereignty remain entirely human.'
+    }
+  };
 
-/**
- * Apply a language to the page.
- *
- * syncMeta controls whether <title> and <meta name="description"> are
- * rewritten too. It is deliberately OFF for the initial paint: a crawler
- * that runs this script has no localStorage, so the language falls back to
- * navigator.language — which for most bots is English. Rewriting the
- * description on load made Bing index the Chinese lab homepage with an
- * English snippet. The static markup already carries the canonical Chinese
- * metadata, so only an explicit user-initiated switch should touch it.
- */
-function applyLanguage(lang, syncMeta = false) {
+  // ── 3. Four Research Inquiries (High-Altitude Scientific & Philosophical — Zero IP Leaks) ──
+  const INQUIRIES = [
+    {
+      emblem: () => `
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="110" cy="110" r="88" stroke="rgba(30,56,47,0.16)" stroke-width="1" stroke-dasharray="3 6"/>
+          <path d="M110 110 C118 96 136 98 140 112 C145 130 124 150 102 146 C74 141 64 108 74 82 C86 50 128 42 158 60 C190 80 198 128 176 162" stroke="#1E382F" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M110 110 C102 124 84 122 80 108 C75 90 96 70 118 74 C146 79 156 112 146 138" stroke="#9C6F2E" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <circle cx="110" cy="110" r="4.5" fill="#1E382F"/>
+          <circle cx="140" cy="112" r="4" fill="#9C6F2E"/>
+          <circle cx="74" cy="82" r="3.5" fill="#1E382F"/>
+          <circle cx="158" cy="60" r="4.5" fill="#9C6F2E"/>
+          <circle cx="176" cy="162" r="3" fill="#1E382F" opacity="0.5"/>
+        </svg>`,
+      zh: {
+        q: '记忆如何让一段关系自然生长，而不沦为不可控的黑盒？',
+        a: '人类的信任建立在共同经历的延续之上。我们研究能够跨越数月与数年自然沉淀的记忆形态——它应当对人完全透明、允许随时修正与遗忘，并且在尚未记起某件事时，懂得坦率承认，而非凭空编造。',
+        c: '「记住什么固然重要，但懂得诚实地说『这件事我还不记得』，才是长期信任的起点。」'
+      },
+      en: {
+        q: 'How can memory grow a relationship over time without becoming an opaque black box?',
+        a: 'Human trust rests on continuity. We study memory that settles naturally across months and years—remaining legible, editable, and forgettable by the person it serves, and honest enough to admit uncertainty rather than fabricate shared history.',
+        c: '“Remembering matters; knowing when to honestly say ‘I don’t remember yet’ is where trust begins.”'
+      }
+    },
+    {
+      emblem: () => `
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="88" cy="110" r="24" stroke="#1E382F" stroke-width="1.5"/>
+          <circle cx="88" cy="110" r="48" stroke="rgba(30,56,47,0.45)" stroke-width="1.2"/>
+          <circle cx="88" cy="110" r="72" stroke="rgba(30,56,47,0.22)" stroke-width="1"/>
+          <circle cx="132" cy="110" r="24" stroke="#9C6F2E" stroke-width="1.5"/>
+          <circle cx="132" cy="110" r="48" stroke="rgba(156,111,46,0.48)" stroke-width="1.2"/>
+          <circle cx="132" cy="110" r="72" stroke="rgba(156,111,46,0.24)" stroke-width="1"/>
+          <circle cx="88" cy="110" r="4" fill="#1E382F"/>
+          <circle cx="132" cy="110" r="4" fill="#9C6F2E"/>
+        </svg>`,
+      zh: {
+        q: '智能如何在真实生活里「在场」，同时尊重沉默与专注？',
+        a: '真实的陪伴并不是不断弹出消息，而是感知昼夜、工作与休息的微妙节奏。我们探索跨越桌面与随身设备的自然在场与语音对话韵律，让停顿、倾听与恰如其分的回应成为日常背景的一部分。',
+        c: '「最好的在场感，是你需要时触手可及，你专注时安静如风。」'
+      },
+      en: {
+        q: 'How can intelligence inhabit everyday life while honoring silence and focus?',
+        a: 'Genuine companionship is not a stream of notifications—it is sensitivity to cadence, focus, and rest. We explore natural voice rhythm and quiet ambient awareness across personal devices so listening feels as natural as speaking.',
+        c: '“The finest presence stays within reach when needed, and vanishes gently when you think.”'
+      }
+    },
+    {
+      emblem: () => `
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="110" cy="110" r="82" stroke="#1E382F" stroke-width="1.4"/>
+          <circle cx="110" cy="110" r="42" stroke="#9C6F2E" stroke-width="1.6"/>
+          <line x1="110" y1="28" x2="146" y2="90" stroke="#1E382F" stroke-width="1.3"/>
+          <line x1="181" y1="69" x2="146" y2="131" stroke="#1E382F" stroke-width="1.3"/>
+          <line x1="181" y1="151" x2="110" y2="152" stroke="#1E382F" stroke-width="1.3"/>
+          <line x1="110" y1="192" x2="74" y2="130" stroke="#1E382F" stroke-width="1.3"/>
+          <line x1="39" y1="151" x2="74" y2="89" stroke="#1E382F" stroke-width="1.3"/>
+          <line x1="39" y1="69" x2="110" y2="68" stroke="#1E382F" stroke-width="1.3"/>
+          <circle cx="110" cy="110" r="6" fill="#9C6F2E"/>
+        </svg>`,
+      zh: {
+        q: '自主行动能力与人类主权边界，应当如何并存？',
+        a: '只会空谈的伙伴很快会让人疲惫，但失去边界的自动化同样令人不安。我们研究高度可观测、可随时中断的授权协同范式：让智能体在用户明确点头的前提下分担现实琐务，每一步皆透明可见。',
+        c: '「放手让它帮忙的前提，是每一扇权限之门的钥匙都始终握在你手里。」'
+      },
+      en: {
+        q: 'How do autonomous capability and sovereign human boundaries coexist?',
+        a: 'Words alone eventually fall short, yet unchecked automation erodes trust. We investigate legible, interruptible collaboration—where intelligence assists across real workflows only inside explicit, revocable human consent.',
+        c: '“Delegating real tasks only works when the key to every boundary remains visibly in your hand.”'
+      }
+    },
+    {
+      emblem: () => `
+        <svg viewBox="0 0 220 220" fill="none">
+          <ellipse cx="110" cy="110" rx="88" ry="44" transform="rotate(-24 110 110)" stroke="#1E382F" stroke-width="1.5"/>
+          <ellipse cx="110" cy="110" rx="88" ry="44" transform="rotate(24 110 110)" stroke="#9C6F2E" stroke-width="1.5"/>
+          <circle cx="110" cy="110" r="3" fill="#6B655B"/>
+          <circle cx="48" cy="138" r="10" fill="#1E382F"/>
+          <circle cx="172" cy="82" r="10" fill="#9C6F2E"/>
+          <line x1="57" y1="134" x2="163" y2="86" stroke="rgba(23,22,19,0.25)" stroke-width="1" stroke-dasharray="3 4"/>
+        </svg>`,
+      zh: {
+        q: '怎样的人机关系，才能历经时间而保持健康与尊严？',
+        a: '我们警惕一切利用成瘾机制、数值焦虑或虚幻人设收割情感的设计。实验室致力探索「双星互绕」般的平等共生关系——互为现实锚点，彼此尊重界限，让科技成为现实生活的温柔常量，而非逃避现实的替代品。',
+        c: '「像双星绕共同质心运转：各自完整，却因彼此而拥有更稳定的轨道。」'
+      },
+      en: {
+        q: 'What makes a long-term human–AI bond healthy, grounded, and dignified?',
+        a: 'We reject dark patterns built on streak anxiety, flattery loops, or escapist illusion. Like binary stars orbiting a shared center, a healthy digital companion remains a calm constant alongside real human life—never a substitute for it.',
+        c: '“Like binary stars around a common center: each whole on its own, steadier together.”'
+      }
+    }
+  ];
+
+  // ── State ──
+  let currentLang = localStorage.getItem('instarmony_lang') ||
+    (navigator.language && navigator.language.startsWith('zh') ? 'zh' : 'en');
+  let activeMode = 'resonance';
+  let activeInq = 0;
+  let activeEra = 'symbiosis';
+  let orreryPaused = REDUCED_MOTION;
+
+  // ── Apply Language (crawler-safe: syncMeta is false on initial paint) ──
+  function applyLanguage(lang, syncMeta = false) {
     currentLang = lang;
     localStorage.setItem('instarmony_lang', lang);
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    const dict = I18N[lang] || I18N.zh;
 
-    const dict = PORTAL_I18N[lang] || PORTAL_I18N.zh;
-
-    // Document title + meta description (only on an explicit language switch)
     if (syncMeta) {
-        if (dict.doc_title) {
-            document.title = dict.doc_title;
-        }
-        const metaDesc = document.querySelector('meta[name="description"]');
-        if (metaDesc && dict.meta_desc) {
-            metaDesc.setAttribute('content', dict.meta_desc);
-        }
+      if (dict.doc_title) document.title = dict.doc_title;
+      const md = document.querySelector('meta[name="description"]');
+      if (md && dict.meta_desc) md.setAttribute('content', dict.meta_desc);
     }
 
-    // Text nodes
     document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-            el.textContent = dict[key];
-        }
+      const val = dict[el.dataset.i18n];
+      if (val) el.textContent = val;
     });
-
-    // HTML nodes
     document.querySelectorAll('[data-i18n-html]').forEach(el => {
-        const key = el.getAttribute('data-i18n-html');
-        if (dict[key]) {
-            el.innerHTML = dict[key];
-        }
+      const val = dict[el.dataset.i18nHtml];
+      if (val) el.innerHTML = val;
     });
 
-    // Placeholders
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-        const key = el.getAttribute('data-i18n-placeholder');
-        if (dict[key]) {
-            el.setAttribute('placeholder', dict[key]);
-        }
-    });
+    const lbl = document.getElementById('lang-label');
+    if (lbl) lbl.textContent = lang === 'zh' ? 'EN' : '中文';
 
-    // Update language switch button text (show what clicking will switch to)
-    const label = document.getElementById('lang-label');
-    if (label) {
-        label.textContent = lang === 'zh' ? 'EN' : '中文';
+    const pauseBtn = document.getElementById('orrery-pause');
+    if (pauseBtn) {
+      pauseBtn.textContent = orreryPaused ? dict.btn_resume : dict.btn_pause;
     }
-}
 
-document.addEventListener('DOMContentLoaded', () => {
-    // ── 0. Initialize Language ──
-    // No meta sync on the first paint — see applyLanguage().
-    applyLanguage(currentLang);
+    updateOrreryNote();
+    renderInquiry(activeInq);
+  }
+
+  function updateOrreryNote() {
+    const note = document.getElementById('orrery-note');
+    if (note && MODES[activeMode]) {
+      note.textContent = MODES[activeMode][currentLang] || MODES[activeMode].zh;
+    }
+  }
+
+  function renderInquiry(idx) {
+    activeInq = idx;
+    const item = INQUIRIES[idx];
+    if (!item) return;
+    const copy = item[currentLang] || item.zh;
+    const emblem = document.getElementById('folio-emblem');
+    const q = document.getElementById('folio-question');
+    const a = document.getElementById('folio-answer');
+    const c = document.getElementById('folio-coda');
+    if (emblem) emblem.innerHTML = item.emblem();
+    if (q) q.textContent = copy.q;
+    if (a) a.textContent = copy.a;
+    if (c) c.textContent = copy.c;
+    document.querySelectorAll('.folio-item').forEach(btn => {
+      btn.setAttribute('aria-selected', Number(btn.dataset.inq) === idx ? 'true' : 'false');
+    });
+  }
+
+  // ── 4. Kinetic Harmonic Orrery Canvas (Coupled Lissajous Curves + Damped Pointer Physics) ──
+  function initOrrery() {
+    const canvas = document.getElementById('orrery-canvas');
+    const stage = document.getElementById('orrery-stage');
+    const svg = document.getElementById('orrery-svg');
+    const triA = document.getElementById('orrery-tri-a');
+    const triB = document.getElementById('orrery-tri-b');
+    const pauseBtn = document.getElementById('orrery-pause');
+    if (!canvas || !stage) return;
+
+    const ctx = canvas.getContext('2d');
+    let w = 500;
+    let h = 500;
+    let phase = 0.65;
+    let curA = 3;
+    let curB = 2;
+    let targetA = 3;
+    let targetB = 2;
+    let px = 0;
+    let py = 0;
+    let tpx = 0;
+    let tpy = 0;
+
+    if (orreryPaused && svg) svg.classList.add('paused');
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = stage.getBoundingClientRect();
+      w = Math.max(260, rect.width);
+      h = Math.max(260, rect.height);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawOrreryFrame();
+    }
+
+    stage.addEventListener('pointermove', e => {
+      if (orreryPaused) return;
+      const rect = stage.getBoundingClientRect();
+      tpx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+      tpy = ((e.clientY - rect.top) / rect.height - 0.5) * 18;
+    });
+    stage.addEventListener('pointerleave', () => { tpx = 0; tpy = 0; });
+
+    function drawOrreryFrame() {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2 + px;
+      const cy = h / 2 + py;
+      const r = Math.min(w, h) * 0.242;
+
+      // Subtle warm harmonic Lissajous ribbon (Machine × Human coupling, seated inside gear ring)
+      ctx.save();
+      ctx.beginPath();
+      const steps = 220;
+      for (let i = 0; i <= steps; i++) {
+        const u = (i / steps) * Math.PI * 2;
+        const x = cx + Math.sin(curA * u + phase) * r;
+        const y = cy + Math.sin(curB * u) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(156, 111, 46, 0.42)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Secondary counter-phase pine harmonic filament
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = (i / steps) * Math.PI * 2;
+        const x = cx + Math.cos(curB * u - phase * 0.7) * (r * 0.82);
+        const y = cy + Math.sin(curA * u + phase * 0.5) * (r * 0.82);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(30, 56, 47, 0.28)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Luminous traveling resonance bead
+      const bx = cx + Math.sin(curA * phase * 0.6 + phase) * r;
+      const by = cy + Math.sin(curB * phase * 0.6) * r;
+      ctx.beginPath();
+      ctx.arc(bx, by, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#9C6F2E';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick() {
+      if (orreryPaused) return;
+      phase += 0.0085;
+      curA += (targetA - curA) * 0.04;
+      curB += (targetB - curB) * 0.04;
+      px += (tpx - px) * 0.06;
+      py += (tpy - py) * 0.06;
+      drawOrreryFrame();
+      requestAnimationFrame(tick);
+    }
+
+    document.querySelectorAll('.h-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMode = btn.dataset.mode;
+        const m = MODES[activeMode];
+        targetA = m.a;
+        targetB = m.b;
+        if (orreryPaused) {
+          curA = m.a;
+          curB = m.b;
+          drawOrreryFrame();
+        }
+        if (triA) triA.style.transform = `rotate(${m.rotA}deg)`;
+        if (triB) triB.style.transform = `rotate(${m.rotB}deg)`;
+        document.querySelectorAll('.h-pill').forEach(p => {
+          p.setAttribute('aria-selected', p.dataset.mode === activeMode ? 'true' : 'false');
+        });
+        updateOrreryNote();
+      });
+    });
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', () => {
+        orreryPaused = !orreryPaused;
+        if (svg) svg.classList.toggle('paused', orreryPaused);
+        const dict = I18N[currentLang] || I18N.zh;
+        pauseBtn.textContent = orreryPaused ? dict.btn_resume : dict.btn_pause;
+        if (!orreryPaused) requestAnimationFrame(tick);
+      });
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    if (!orreryPaused) requestAnimationFrame(tick);
+  }
+
+  // ── 5. Interactive Paradigm Shift Canvas (Session Fragmentation vs Symbiosis Continuity) ──
+  function initParadigmCanvas() {
+    const canvas = document.getElementById('paradigm-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const N = 34;
+    let w = 640;
+    let h = 250;
+    let blend = activeEra === 'symbiosis' ? 1 : 0;
+    let targetBlend = blend;
+    let t = 0;
+
+    // Deterministic scattered seeds for Session mode
+    const nodes = Array.from({ length: N }, (_, i) => ({
+      sx: ((i * 73 + 19) % 88 + 6) / 100,
+      sy: ((i * 41 + 23) % 74 + 13) / 100,
+      lane: i % 2,
+      idx: i / (N - 1)
+    }));
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(280, rect.width);
+      h = Math.max(220, rect.height);
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawParadigm();
+    }
+
+    function drawParadigm() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Horizontal baseline guide
+      ctx.strokeStyle = 'rgba(23, 22, 19, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(28, h / 2);
+      ctx.lineTo(w - 28, h / 2);
+      ctx.stroke();
+
+      // Compute interpolated points
+      const ptsA = [];
+      const ptsB = [];
+      nodes.forEach(n => {
+        const x0 = n.sx * w;
+        const y0 = n.sy * h;
+        const x1 = 42 + n.idx * (w - 84);
+        const amp = h * 0.26;
+        const wave = Math.sin(n.idx * Math.PI * 3.2 - t * 0.9 + (n.lane ? Math.PI : 0)) * amp;
+        const y1 = h / 2 + wave;
+        const x = x0 + (x1 - x0) * blend;
+        const y = y0 + (y1 - y0) * blend;
+        (n.lane === 0 ? ptsA : ptsB).push({ x, y });
+      });
+
+      // Continuous resonance curves appear smoothly as blend -> 1
+      if (blend > 0.08) {
+        [
+          { pts: ptsA, color: `rgba(30, 56, 47, ${0.72 * blend})` },
+          { pts: ptsB, color: `rgba(156, 111, 46, ${0.78 * blend})` }
+        ].forEach(curve => {
+          ctx.beginPath();
+          curve.pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.strokeStyle = curve.color;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        });
+
+        // Subtle cross-rungs linking Human & Machine threads
+        ctx.strokeStyle = `rgba(23, 22, 19, ${0.15 * blend})`;
+        ctx.lineWidth = 1;
+        for (let i = 0; i < Math.min(ptsA.length, ptsB.length); i += 2) {
+          ctx.beginPath();
+          ctx.moveTo(ptsA[i].x, ptsA[i].y);
+          ctx.lineTo(ptsB[i].x, ptsB[i].y);
+          ctx.stroke();
+        }
+      }
+
+      // Nodes
+      ptsA.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#1E382F';
+        ctx.fill();
+      });
+      ptsB.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#9C6F2E';
+        ctx.fill();
+      });
+
+      // Corner mono legend
+      ctx.font = '500 11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#6B655B';
+      const label = blend > 0.5
+        ? 'CONTINUOUS HORIZON · SHARED TIME'
+        : 'DISCRETE SESSIONS · RESET ON CLOSE';
+      ctx.fillText(label, 20, 26);
+    }
+
+    function loop() {
+      if (!orreryPaused && !REDUCED_MOTION) {
+        t += 0.018;
+      }
+      const diff = targetBlend - blend;
+      if (Math.abs(diff) > 0.002) {
+        blend += diff * 0.09;
+      } else {
+        blend = targetBlend;
+      }
+      drawParadigm();
+      if (!REDUCED_MOTION) requestAnimationFrame(loop);
+    }
+
+    document.querySelectorAll('.era-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeEra = btn.dataset.era;
+        targetBlend = activeEra === 'symbiosis' ? 1 : 0;
+        document.querySelectorAll('.era-btn').forEach(b => {
+          b.setAttribute('aria-pressed', b.dataset.era === activeEra ? 'true' : 'false');
+        });
+        if (REDUCED_MOTION) {
+          blend = targetBlend;
+          drawParadigm();
+        }
+      });
+    });
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    if (!REDUCED_MOTION) requestAnimationFrame(loop);
+  }
+
+  // ── 6. Boot ──
+  document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(currentLang, false);
+
     const langBtn = document.getElementById('lang-switch-btn');
     if (langBtn) {
-        langBtn.addEventListener('click', () => {
-            const nextLang = currentLang === 'zh' ? 'en' : 'zh';
-            // An explicit switch is a deliberate choice, so the metadata
-            // follows the language the visitor actually asked for.
-            applyLanguage(nextLang, true);
-        });
+      langBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'zh' ? 'en' : 'zh', true);
+      });
     }
 
-    // ── 1. Particle / Starfield Background Canvas ──
-    const canvas = document.getElementById('particle-canvas');
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        const particles = [];
-        const particleCount = Math.min(Math.floor((width * height) / 14000), 100);
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.size = Math.random() * 1.8 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.35;
-                this.speedY = (Math.random() - 0.5) * 0.35;
-                this.alpha = Math.random() * 0.6 + 0.2;
-                this.color = Math.random() > 0.6 ? '#7c3aed' : (Math.random() > 0.5 ? '#06b6d4' : '#ec4899');
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-
-                if (this.x < 0 || this.x > width) this.speedX *= -1;
-                if (this.y < 0 || this.y > height) this.speedY *= -1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.globalAlpha = this.alpha;
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = this.color;
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
-
-        function renderParticles() {
-            ctx.clearRect(0, 0, width, height);
-
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 130) {
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = '#7c3aed';
-                        ctx.globalAlpha = (1 - dist / 130) * 0.12;
-                        ctx.lineWidth = 0.8;
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-
-            requestAnimationFrame(renderParticles);
-        }
-
-        renderParticles();
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }, { passive: true });
-    }
-
-    // ── 2. Navbar Scroll Style ──
+    // Header scroll polish + fallback for scroll-progress-indicator when CSS scroll() unsupported
     const navbar = document.getElementById('navbar');
-    if (navbar) {
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-        }, { passive: true });
+    const progressEl = document.getElementById('meridian-progress');
+    const hasScrollTimeline = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+    window.addEventListener('scroll', () => {
+      if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
+      if (progressEl && !hasScrollTimeline && !REDUCED_MOTION) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        progressEl.style.transform = `scaleX(${pct})`;
+      }
+    }, { passive: true });
+
+    // Inquiry tabs
+    document.querySelectorAll('.folio-item').forEach(btn => {
+      btn.addEventListener('click', () => renderInquiry(Number(btn.dataset.inq)));
+    });
+
+    // Companion diptych cross-switch (Fea / Ael)
+    const diptychArt = document.getElementById('diptych-art');
+    document.querySelectorAll('.comp-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.comp;
+        document.querySelectorAll('.comp-pill').forEach(b => {
+          b.setAttribute('aria-pressed', b.dataset.comp === c ? 'true' : 'false');
+        });
+        if (diptychArt) {
+          diptychArt.src = c === 'ael' ? 'assets/lab/desk-ael.webp' : 'assets/lab/desk-fea.webp';
+          diptychArt.alt = c === 'ael' ? 'Sholarel 桌面常驻数字伴侣艾尔插画' : 'Sholarel 桌面常驻数字伴侣菲娅插画';
+        }
+      });
+    });
+
+    // Mobile native <dialog> drawer
+    const dlg = document.getElementById('mobile-dialog');
+    const openBtn = document.getElementById('menu-open');
+    const closeBtn = document.getElementById('menu-close');
+    if (dlg && openBtn && closeBtn) {
+      openBtn.addEventListener('click', () => dlg.showModal());
+      closeBtn.addEventListener('click', () => dlg.close());
+      dlg.querySelectorAll('a').forEach(a => a.addEventListener('click', () => dlg.close()));
     }
 
-    // ── 3. Mobile Hamburger Menu ──
-    const hamburger = document.getElementById('hamburger');
-    const navMenu = document.getElementById('nav-menu');
-    if (hamburger && navMenu) {
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('open');
-            hamburger.classList.toggle('active');
-        });
-        navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('open');
-                hamburger.classList.remove('active');
-            });
-        });
-    }
-
-    // ── 4. Smooth Anchor Scrolling ──
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            const targetEl = document.querySelector(targetId);
-            if (targetEl) {
-                e.preventDefault();
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
-
-    // ── 5. Scroll Reveal Intersection Observer ──
-    const revealElements = document.querySelectorAll(
-        '.pillar-card, .flagship-card, .eco-card, .arch-layer, .section-header, .cta-box'
-    );
-
-    revealElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(28px)';
-        el.style.transition = 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-
-    revealElements.forEach((el, index) => {
-        el.style.transitionDelay = `${(index % 4) * 0.08}s`;
-        revealObserver.observe(el);
-    });
-
-    // ── 6. 3D Tilt for Interactive Cards ──
-    const tiltCards = document.querySelectorAll('.pillar-card, .hero-visual-card');
-    tiltCards.forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-            const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-            card.style.transform = `perspective(1000px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg) translateY(-4px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-        });
-    });
-});
+    initOrrery();
+    initParadigmCanvas();
+  });
+})();

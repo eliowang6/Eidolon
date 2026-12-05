@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /web/
 
+# AI search & GEO entry guide:
+# https://instarmony.com/llms.txt
+
 # The documentation lives on the product sub-domain now. The old
 # /docs/build/* URLs answer with a 301 (edgeone.json), so they must not be
 # advertised here as canonical pages of this host.
