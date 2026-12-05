@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogArticlePage from '../../components/pages/BlogArticlePage.astro';
+import { prPlain, t } from '../../i18n';
+import { ARTICLES_ZH } from '../../config/blog-data';
+import { blogArticleSchema, breadcrumbListSchema, faqPageSchema } from '../../config/schema';
+
+const copy = t('zh');
+const article = ARTICLES_ZH['sholarel-vs-character-creation-and-unfiltered-rp'];
+const plainTitle = prPlain(article.title);
+const plainDesc = prPlain(article.description);
+const keywords = "Sholarel 对比 Rubii, Sholarel 对比 AI风月, Sholarel 对比 JanitorAI, Sholarel 对比 SpicyChat, Sholarel 对比 CrushOn AI, AI角色创作社群, 稳定长期 AI 伴侣";
+
+const schema = [
+  blogArticleSchema({
+    title: plainTitle,
+    description: plainDesc,
+    url: 'https://sholarel.instarmony.com/blog/sholarel-vs-character-creation-and-unfiltered-rp.html',
+    datePublished: article.date,
+    lang: 'zh',
+    articleSection: article.categoryLabel,
+    keywords,
+    mentions: ["Rubii", "AI风月", "JanitorAI", "SpicyChat", "CrushOn AI"],
+  }),
+  breadcrumbListSchema([
+    { name: copy.nav.home, url: 'https://sholarel.instarmony.com/' },
+    { name: copy.nav.blog, url: 'https://sholarel.instarmony.com/blog.html' },
+    { name: plainTitle, url: 'https://sholarel.instarmony.com/blog/sholarel-vs-character-creation-and-unfiltered-rp.html' },
+  ]),
+  ...(article.faq?.length
+    ? [faqPageSchema(article.faq.map((f) => ({ q: prPlain(f.q), a: prPlain(f.a) })))]
+    : []),
+];
+---
+
+<Base
+  lang="zh"
+  path="/blog/sholarel-vs-character-creation-and-unfiltered-rp.html"
+  title={`${plainTitle} — Sholarel 博客`}
+  description={plainDesc}
+  keywords={keywords}
+  ogType="article"
+  publishedTime={article.date}
+  articleSection={article.categoryLabel}
+  jsonLd={schema}
+>
+  <BlogArticlePage lang="zh" article={article} />
+</Base>

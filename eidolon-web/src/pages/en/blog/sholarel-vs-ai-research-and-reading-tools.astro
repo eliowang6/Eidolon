@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogArticlePage from '../../../components/pages/BlogArticlePage.astro';
+import { prPlain, t } from '../../../i18n';
+import { ARTICLES_EN } from '../../../config/blog-data';
+import { blogArticleSchema, breadcrumbListSchema, faqPageSchema } from '../../../config/schema';
+
+const copy = t('en');
+const article = ARTICLES_EN['sholarel-vs-ai-research-and-reading-tools'];
+const plainTitle = prPlain(article.title);
+const plainDesc = prPlain(article.description);
+const keywords = "Sholarel vs Perplexity, Sholarel vs NotebookLM, Sholarel vs Kimi, Sholarel vs Microsoft Copilot, AI document reader companion";
+
+const schema = [
+  blogArticleSchema({
+    title: plainTitle,
+    description: plainDesc,
+    url: 'https://sholarel.instarmony.com/en/blog/sholarel-vs-ai-research-and-reading-tools.html',
+    datePublished: article.date,
+    lang: 'en',
+    articleSection: article.categoryLabel,
+    keywords,
+    mentions: ["Perplexity", "NotebookLM", "Kimi", "Microsoft Copilot"],
+  }),
+  breadcrumbListSchema([
+    { name: copy.nav.home, url: 'https://sholarel.instarmony.com/en/' },
+    { name: copy.nav.blog, url: 'https://sholarel.instarmony.com/en/blog.html' },
+    { name: plainTitle, url: 'https://sholarel.instarmony.com/en/blog/sholarel-vs-ai-research-and-reading-tools.html' },
+  ]),
+  ...(article.faq?.length
+    ? [faqPageSchema(article.faq.map((f) => ({ q: prPlain(f.q), a: prPlain(f.a) })))]
+    : []),
+];
+---
+
+<Base
+  lang="en"
+  path="/blog/sholarel-vs-ai-research-and-reading-tools.html"
+  title={`${plainTitle} — Sholarel Blog`}
+  description={plainDesc}
+  keywords={keywords}
+  ogType="article"
+  publishedTime={article.date}
+  articleSection={article.categoryLabel}
+  jsonLd={schema}
+>
+  <BlogArticlePage lang="en" article={article} />
+</Base>

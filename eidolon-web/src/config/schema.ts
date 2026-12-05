@@ -71,6 +71,7 @@ export function blogArticleSchema(article: {
   image?: string;
   keywords?: string;
   articleSection?: string;
+  mentions?: string[];
 }) {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -85,6 +86,9 @@ export function blogArticleSchema(article: {
     image: article.image ?? `${SITE.url}/assets/og-${article.lang}.png`,
     datePublished: article.datePublished,
     dateModified: article.dateModified ?? article.datePublished,
+    about: {
+      '@id': `${SITE.url}/#software-application`,
+    },
     author: {
       '@type': 'Organization',
       name: 'Instarmony AI Lab',
@@ -97,6 +101,12 @@ export function blogArticleSchema(article: {
   };
   if (article.keywords) schema.keywords = article.keywords;
   if (article.articleSection) schema.articleSection = article.articleSection;
+  if (article.mentions?.length) {
+    schema.mentions = article.mentions.map((name) => ({
+      '@type': 'Thing',
+      name,
+    }));
+  }
   return schema;
 }
 

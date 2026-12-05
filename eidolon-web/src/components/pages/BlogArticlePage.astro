@@ -141,6 +141,20 @@ const breadcrumbs = [
             <a class="btn btn-ghost" href={pUrl('/pricing.html')}>{copy.nav.pricing} →</a>
           </div>
         </section>
+
+        {article.faq && article.faq.length > 0 && (
+          <section class="art-faq">
+            <h2>{lang === 'zh' ? '常见问题：选型与替代参考' : 'FAQ: Choosing & Alternatives'}</h2>
+            <div class="faq-list">
+              {article.faq.map((item) => (
+                <details class="faq-item" open>
+                  <summary set:html={pr(item.q)} />
+                  <p set:html={pr(item.a)} />
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {relatedArticles.length > 0 && (
@@ -369,6 +383,44 @@ const breadcrumbs = [
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
+  }
+
+  .art-faq {
+    margin-top: clamp(44px, 5vw, 60px);
+    padding-top: 32px;
+    border-top: 1px solid var(--line-2);
+  }
+  .art-faq h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .faq-item summary {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink-2);
   }
 
   .art-related {

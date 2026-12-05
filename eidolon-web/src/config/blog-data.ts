@@ -3,10 +3,10 @@ import { ARTICLES_BATCH2A_ZH } from './blog-articles-batch2a-zh';
 import { ARTICLES_BATCH2B_ZH } from './blog-articles-batch2b-zh';
 import { ARTICLES_BATCH2A_EN } from './blog-articles-batch2a-en';
 import { ARTICLES_BATCH2B_EN } from './blog-articles-batch2b-en';
-import { ARTICLES_BATCH2A_ZH } from './blog-articles-batch2a-zh';
-import { ARTICLES_BATCH2B_ZH } from './blog-articles-batch2b-zh';
-import { ARTICLES_BATCH2A_EN } from './blog-articles-batch2a-en';
-import { ARTICLES_BATCH2B_EN } from './blog-articles-batch2b-en';
+import { ARTICLES_BATCH3_ZH } from './blog-articles-batch3-zh';
+import { ARTICLES_BATCH3_EN } from './blog-articles-batch3-en';
+import { ARTICLES_BATCH4_ZH } from './blog-articles-batch4-zh';
+import { ARTICLES_BATCH4_EN } from './blog-articles-batch4-en';
 
 /**
  * User-facing, search-intent-driven blog articles for Sholarel.
@@ -27,6 +27,8 @@ import { ARTICLES_BATCH2B_EN } from './blog-articles-batch2b-en';
  */
 
 export const ARTICLES_ZH: Record<string, ArticleData> = {
+  ...ARTICLES_BATCH4_ZH,
+  ...ARTICLES_BATCH3_ZH,
   ...ARTICLES_BATCH2B_ZH,
   ...ARTICLES_BATCH2A_ZH,
   'ai-companion-that-remembers-you': {
@@ -419,6 +421,8 @@ export const ARTICLES_ZH: Record<string, ArticleData> = {
 };
 
 export const ARTICLES_EN: Record<string, ArticleData> = {
+  ...ARTICLES_BATCH4_EN,
+  ...ARTICLES_BATCH3_EN,
   ...ARTICLES_BATCH2B_EN,
   ...ARTICLES_BATCH2A_EN,
   'ai-companion-that-remembers-you': {

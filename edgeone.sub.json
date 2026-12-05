@@ -279,6 +279,126 @@
       "source": "/en/blog/how-to-choose-sholarel-plan-and-chrono-dew",
       "destination": "/en/blog/how-to-choose-sholarel-plan-and-chrono-dew.html",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-general-ai-chatbots",
+      "destination": "/blog/sholarel-vs-general-ai-chatbots.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-ai-roleplay-apps",
+      "destination": "/blog/sholarel-vs-ai-roleplay-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-open-source-ai-clients-and-desktop-pets",
+      "destination": "/blog/sholarel-vs-open-source-ai-clients-and-desktop-pets.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-ai-work-agents",
+      "destination": "/blog/sholarel-vs-ai-work-agents.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-note-and-journal-apps",
+      "destination": "/blog/sholarel-vs-note-and-journal-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-todo-and-pomodoro-apps",
+      "destination": "/blog/sholarel-vs-todo-and-pomodoro-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-general-ai-chatbots",
+      "destination": "/en/blog/sholarel-vs-general-ai-chatbots.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-ai-roleplay-apps",
+      "destination": "/en/blog/sholarel-vs-ai-roleplay-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-open-source-ai-clients-and-desktop-pets",
+      "destination": "/en/blog/sholarel-vs-open-source-ai-clients-and-desktop-pets.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-ai-work-agents",
+      "destination": "/en/blog/sholarel-vs-ai-work-agents.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-note-and-journal-apps",
+      "destination": "/en/blog/sholarel-vs-note-and-journal-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-todo-and-pomodoro-apps",
+      "destination": "/en/blog/sholarel-vs-todo-and-pomodoro-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-emerging-ai-companions",
+      "destination": "/blog/sholarel-vs-emerging-ai-companions.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-character-creation-and-unfiltered-rp",
+      "destination": "/blog/sholarel-vs-character-creation-and-unfiltered-rp.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-open-source-ai-vtubers-and-3d-companions",
+      "destination": "/blog/sholarel-vs-open-source-ai-vtubers-and-3d-companions.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-ai-emotional-support-and-voice-apps",
+      "destination": "/blog/sholarel-vs-ai-emotional-support-and-voice-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-ai-research-and-reading-tools",
+      "destination": "/blog/sholarel-vs-ai-research-and-reading-tools.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/sholarel-vs-ai-memory-capture-and-meeting-tools",
+      "destination": "/blog/sholarel-vs-ai-memory-capture-and-meeting-tools.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-emerging-ai-companions",
+      "destination": "/en/blog/sholarel-vs-emerging-ai-companions.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-character-creation-and-unfiltered-rp",
+      "destination": "/en/blog/sholarel-vs-character-creation-and-unfiltered-rp.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-open-source-ai-vtubers-and-3d-companions",
+      "destination": "/en/blog/sholarel-vs-open-source-ai-vtubers-and-3d-companions.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-ai-emotional-support-and-voice-apps",
+      "destination": "/en/blog/sholarel-vs-ai-emotional-support-and-voice-apps.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-ai-research-and-reading-tools",
+      "destination": "/en/blog/sholarel-vs-ai-research-and-reading-tools.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/sholarel-vs-ai-memory-capture-and-meeting-tools",
+      "destination": "/en/blog/sholarel-vs-ai-memory-capture-and-meeting-tools.html",
+      "statusCode": 301
     }
   ],
   "headers": [

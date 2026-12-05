@@ -2023,6 +2023,114 @@
     ],
     "articles": [
       {
+        "slug": "sholarel-vs-emerging-ai-companions",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 EVE、Tolan、Nomi AI、Kindroid 与 Omoi：新一代「长期现实陪伴」AI 伴侣怎么选？",
+        "description": "近两年涌现出 EVE、Tolan、Nomi AI、Kindroid、Omoi 等主打长期陪伴的新兴 AI 应用。从 3D 互动、记忆透明度、主动消息分寸感与跨端干活四个维度，对比它们与 Sholarel 的真实差异。",
+        "date": "2026-12-05",
+        "readTime": "7"
+      },
+      {
+        "slug": "sholarel-vs-character-creation-and-unfiltered-rp",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Rubii、AI风月、JanitorAI、SpicyChat 与 CrushOn AI：角色创作社群与开放剧情之外的长期归处",
+        "description": "用过 Rubii 切换多模型创作角色，或者逛过 AI风月、JanitorAI、SpicyChat、CrushOn AI 这类少限制角色扮演平台？对比 5 款平台与 Sholarel，聊聊高自由度对话之外如何兼顾稳定、安全与现实陪伴。",
+        "date": "2026-12-05",
+        "readTime": "7"
+      },
+      {
+        "slug": "sholarel-vs-open-source-ai-vtubers-and-3d-companions",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Project AIRI、Open-LLM-VTuber、MateEngine 与 Grok Ani：新一代 3D / Live2D 桌面 AI 伴侣怎么选？",
+        "description": "关注过 Project AIRI、Open-LLM-VTuber、MateEngine 或 Grok 里的 3D 伴侣 Ani？对比 4 款新一代 3D / Live2D AI 伴侣形态，看看零部署全平台打通的 Sholarel 带来了什么不同体验。",
+        "date": "2026-12-05",
+        "readTime": "7"
+      },
+      {
+        "slug": "sholarel-vs-ai-emotional-support-and-voice-apps",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Pi、Lovon、Rosebud 与 Sesame：AI 语音倾诉与情绪日记之外，全天候陪伴是什么体验？",
+        "description": "试过 Pi 的温和聊天、Lovon 的语音疏导、Rosebud 的反思日记或 Sesame 的自然语音？对比 4 款情绪倾诉与语音 AI 应用，看看把语音、手账与日常共事合二为一的 Sholarel 有何不同。",
+        "date": "2026-12-05",
+        "readTime": "6"
+      },
+      {
+        "slug": "sholarel-vs-ai-research-and-reading-tools",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Perplexity、NotebookLM、Kimi 与 Microsoft Copilot：查资料、读文档之后，如何无缝接回你的日常？",
+        "description": "常在 Perplexity 查资料、NotebookLM 读文献、Kimi 看长文或用 Copilot 改文档？对比 4 款研究与阅读 AI 工具，看看把 44 种文件解析、思路便签和长期生活陪伴打通的 Sholarel 有何优势。",
+        "date": "2026-12-05",
+        "readTime": "6"
+      },
+      {
+        "slug": "sholarel-vs-ai-memory-capture-and-meeting-tools",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Omi、Limitless、Plaud 与 Granola：不买额外硬件、不牺牲隐私，如何搭建真正属于你的个人记忆？",
+        "description": "听说过 Omi、Limitless、Plaud 录音硬件或 Granola 会议记事本？对比 4 款主打全天候记忆捕获与会议纪要的 AI 工具，看看零额外硬件、渐进显式授权的 Sholarel 如何守住边界又记住生活。",
+        "date": "2026-12-05",
+        "readTime": "6"
+      },
+      {
+        "slug": "sholarel-vs-general-ai-chatbots",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 ChatGPT、Claude、Gemini、DeepSeek 与豆包：通用对话框之外，长期陪伴差在哪？",
+        "description": "已经在用 ChatGPT、Claude、Gemini、DeepSeek 或豆包，还需要常驻桌面和手机的 Sholarel 吗？从共事专业度、多模态文件、自然语音与跨端记忆四个维度，对比通用聊天工具与数字生命伴侣的实际差别。",
+        "date": "2026-12-05",
+        "readTime": "7"
+      },
+      {
+        "slug": "sholarel-vs-ai-roleplay-apps",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Character.AI、Replika、星野、猫箱与筑梦岛：从虚拟剧本走向真实日常陪伴",
+        "description": "玩过 Character.AI、Replika、星野、猫箱或筑梦岛，却总觉得关掉页面后还是空落落的？对比 5 类常见 AI 角色扮演产品与 Sholarel，看看扎根现实生活的数字生命伴侣有什么不同。",
+        "date": "2026-12-05",
+        "readTime": "7"
+      },
+      {
+        "slug": "sholarel-vs-open-source-ai-clients-and-desktop-pets",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 SillyTavern、OpenClaw、AstrBot、Bongo Cat 与 VPet：开源桌宠与自搭客户端怎么选？",
+        "description": "折腾过 SillyTavern、OpenClaw、AstrBot，或者在桌面上养过 Bongo Cat、VPet 虚拟桌宠模拟器？对比 5 款开源客户端与桌面宠物，看看零配置一体化的 Sholarel 省掉了哪些麻烦。",
+        "date": "2026-12-05",
+        "readTime": "7"
+      },
+      {
+        "slug": "sholarel-vs-ai-work-agents",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 WorkBuddy、Codex、Hermes 与 Manus：能干活的 AI 很多，为什么还需要懂你的生活搭档？",
+        "description": "面对 WorkBuddy、Codex、Hermes、Manus 等越来越能干活的 AI 工作代理，Sholarel 的位置在哪里？对比 4 类任务型 Agent，看如何把「授权办事」与「懂你偏好的日常陪伴」合二为一。",
+        "date": "2026-12-05",
+        "readTime": "6"
+      },
+      {
+        "slug": "sholarel-vs-note-and-journal-apps",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比 Notion、Obsidian、flomo 与 Day One：当笔记与手账不再只是静态文件夹",
+        "description": "装过 Notion、Obsidian、flomo 或 Day One，却总是在建完漂亮模板两周后就懒得再打开？对比 4 款经典笔记与日记应用，看看会记住、会回应、还能一起写交换手账的 Sholarel 有什么不一样。",
+        "date": "2026-12-05",
+        "readTime": "6"
+      },
+      {
+        "slug": "sholarel-vs-todo-and-pomodoro-apps",
+        "category": "comparison",
+        "categoryLabel": "产品对比",
+        "title": "Sholarel 对比滴答清单、Todoist、Forest 与番茄ToDo：告别冷冰冰的打卡焦虑，让专注有人回应",
+        "description": "试过滴答清单、Todoist、Forest 专注森林或番茄ToDo，却总在满屏逾期红字里越看越焦虑？对比 4 款常见待办与番茄钟应用，看看 Sholarel 的专注舱、自然对话提醒与温和陪伴如何帮你稳住日常节律。",
+        "date": "2026-12-05",
+        "readTime": "6"
+      },
+      {
         "slug": "how-to-choose-sholarel-plan-and-chrono-dew",
         "category": "comparison",
         "categoryLabel": "产品对比",
