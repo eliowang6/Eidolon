@@ -228,62 +228,59 @@
           <div class="orrery-stage" id="orrery-stage">
             <canvas id="orrery-canvas" aria-hidden="true"></canvas>
             <svg class="orrery-svg" id="orrery-svg" viewBox="0 0 500 500" role="img"
-              aria-label="Instarmony 人机共生天球仪：以十二齿齿轮与交织六芒星呈现人类节奏与机器智能的动态谐振">
+              aria-label="Instarmony 人机共生天球仪：以十二齿精密刻度环、双星轨道与交织六芒星呈现人类节奏与机器智能的动态谐振">
               <defs>
                 <radialGradient id="sunWash" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#9C6F2E" stop-opacity="0.16" />
-                  <stop offset="68%" stop-color="#1E382F" stop-opacity="0.04" />
+                  <stop offset="0%" stop-color="#9C6F2E" stop-opacity="0.11" />
+                  <stop offset="62%" stop-color="#1E382F" stop-opacity="0.025" />
                   <stop offset="100%" stop-color="#1E382F" stop-opacity="0" />
                 </radialGradient>
               </defs>
-              <circle cx="250" cy="250" r="228" fill="url(#sunWash)" />
+              <circle cx="250" cy="250" r="214" fill="url(#sunWash)" />
 
-              <!-- Etched meridian crosshairs -->
-              <line x1="20" y1="250" x2="480" y2="250" stroke="rgba(23,22,19,0.11)" stroke-width="1" />
-              <line x1="250" y1="20" x2="250" y2="480" stroke="rgba(23,22,19,0.11)" stroke-width="1" />
+              <!-- Subtle top/bottom meridian index hairlines (never cross the interior) -->
+              <g stroke="rgba(23,22,19,0.16)" stroke-width="1">
+                <line x1="250" y1="31" x2="250" y2="39" />
+                <line x1="250" y1="461" x2="250" y2="469" />
+              </g>
 
-              <!-- Outer 12-tooth precision gear meridian ring -->
+              <!-- Zone A: Outer 12-tick precision bezel (r = 198) -->
               <g class="orrery-ring-outer">
-                <circle cx="250" cy="250" r="212" fill="none" stroke="rgba(30,56,47,0.34)" stroke-width="1" stroke-dasharray="3 7" />
-                <circle cx="250" cy="250" r="192" fill="none" stroke="#1E382F" stroke-width="1.2" />
-                <g stroke="#1E382F" stroke-width="2" stroke-linecap="round">
-                  <line x1="250" y1="44" x2="250" y2="58" /><line x1="250" y1="442" x2="250" y2="456" />
-                  <line x1="44" y1="250" x2="58" y2="250" /><line x1="442" y1="250" x2="456" y2="250" />
-                  <line x1="147" y1="71.6" x2="154" y2="83.7" /><line x1="346" y1="416.3" x2="353" y2="428.4" />
-                  <line x1="71.6" y1="147" x2="83.7" y2="154" /><line x1="416.3" y1="346" x2="428.4" y2="353" />
-                  <line x1="353" y1="71.6" x2="346" y2="83.7" /><line x1="154" y1="416.3" x2="147" y2="428.4" />
-                  <line x1="428.4" y1="147" x2="416.3" y2="154" /><line x1="83.7" y1="346" x2="71.6" y2="353" />
+                <circle cx="250" cy="250" r="198" fill="none" stroke="rgba(30,56,47,0.52)" stroke-width="1.05" />
+                <g stroke="#1E382F" stroke-width="1.45" stroke-linecap="round" opacity="0.82">
+                  <line x1="250" y1="43" x2="250" y2="52" /><line x1="250" y1="448" x2="250" y2="457" />
+                  <line x1="43" y1="250" x2="52" y2="250" /><line x1="448" y1="250" x2="457" y2="250" />
+                  <line x1="146.5" y1="70.7" x2="151" y2="78.5" /><line x1="349" y1="421.5" x2="353.5" y2="429.3" />
+                  <line x1="70.7" y1="146.5" x2="78.5" y2="151" /><line x1="421.5" y1="349" x2="429.3" y2="353.5" />
+                  <line x1="353.5" y1="70.7" x2="349" y2="78.5" /><line x1="151" y1="421.5" x2="146.5" y2="429.3" />
+                  <line x1="429.3" y1="146.5" x2="421.5" y2="151" /><line x1="78.5" y1="349" x2="70.7" y2="353.5" />
                 </g>
               </g>
 
-              <!-- Counter-rotating brass orbital vernier ring -->
+              <!-- Zone B: Binary-star orbital track cleanly outside the hexagram (r = 166) -->
               <g class="orrery-ring-inner">
-                <circle cx="250" cy="250" r="146" fill="none" stroke="#9C6F2E" stroke-width="1.35" />
-                <circle cx="250" cy="250" r="126" fill="none" stroke="rgba(156,111,46,0.28)" stroke-width="1" stroke-dasharray="2 5" />
-                <circle cx="396" cy="250" r="5" fill="#9C6F2E" />
-                <circle cx="104" cy="250" r="4" fill="#1E382F" />
-                <circle cx="250" cy="104" r="3" fill="#9C6F2E" opacity="0.7" />
+                <circle cx="250" cy="250" r="166" fill="none" stroke="rgba(156,111,46,0.48)" stroke-width="1.05" />
+                <circle cx="416" cy="250" r="4.2" fill="#9C6F2E" />
+                <circle cx="84" cy="250" r="3.6" fill="#1E382F" />
               </g>
 
-              <!-- Interlaced Hexagram (Human Rhythm × Machine Precision) -->
+              <!-- Zone C: Crisp single-line interlaced hexagram (r = 134, 32px halo to orbit) -->
               <g class="orrery-tri-a" id="orrery-tri-a">
-                <polygon points="250,92 387,329 113,329" fill="none" stroke="#1E382F" stroke-width="1.8" />
-                <polygon points="250,112 370,319 130,319" fill="none" stroke="rgba(30,56,47,0.34)" stroke-width="1" />
+                <polygon points="250,116 366.05,317 133.95,317" fill="rgba(30,56,47,0.022)" stroke="#1E382F" stroke-width="1.45" stroke-linejoin="round" />
               </g>
               <g class="orrery-tri-b" id="orrery-tri-b">
-                <polygon points="250,408 113,171 387,171" fill="none" stroke="#9C6F2E" stroke-width="1.8" />
-                <polygon points="250,388 130,181 370,181" fill="none" stroke="rgba(156,111,46,0.34)" stroke-width="1" />
+                <polygon points="250,384 133.95,183 366.05,183" fill="rgba(156,111,46,0.028)" stroke="#9C6F2E" stroke-width="1.35" stroke-linejoin="round" />
               </g>
 
-              <!-- Center Anchor Point -->
-              <circle cx="250" cy="250" r="24" fill="#FCFBF6" stroke="#1E382F" stroke-width="1.4" />
-              <circle cx="250" cy="250" r="6.5" fill="#1E382F" />
+              <!-- Refined astronomical pivot -->
+              <circle cx="250" cy="250" r="10.5" fill="#FCFBF6" stroke="rgba(30,56,47,0.72)" stroke-width="1.15" />
+              <circle cx="250" cy="250" r="3.2" fill="#9C6F2E" />
 
               <!-- Subtle Degree Coordinates -->
-              <text x="250" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B655B">000° · RESONANCE</text>
-              <text x="484" y="254" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B655B">090°</text>
-              <text x="250" y="486" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B655B">180° · CONTINUITY</text>
-              <text x="16" y="254" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B655B">270°</text>
+              <text x="250" y="21" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#6B655B">000° · RESONANCE</text>
+              <text x="488" y="253" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655B">090°</text>
+              <text x="250" y="489" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.08em" fill="#6B655B">180° · CONTINUITY</text>
+              <text x="12" y="253" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655B">270°</text>
             </svg>
           </div>
 

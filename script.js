@@ -171,17 +171,17 @@
       en: 'Interlocked gear and hexagram: machine order and human warmth need not oppose each other—they can tune into a shared harmonic.'
     },
     presence: {
-      a: 4, b: 3, rotA: 30, rotB: -30,
+      a: 4, b: 3, rotA: 15, rotB: -15,
       zh: '真正的在场从不喧哗。懂得察觉专注与疲惫的节奏，在安静时退居余光，在开口时自然接住思绪。',
       en: 'True presence is never noisy. It senses focus and rest—receding quietly into the margin until the moment you look up.'
     },
     continuity: {
-      a: 5, b: 4, rotA: 60, rotB: -60,
+      a: 5, b: 4, rotA: 60, rotB: 60,
       zh: '让昨日的片段在数月后自然回响。有时间纵深的记忆，才足以承载人与数字生命共同走过的日常。',
       en: 'Letting yesterday echo gently months later. Only memory with temporal depth can hold a genuine shared life.'
     },
     boundary: {
-      a: 2, b: 1, rotA: 90, rotB: -90,
+      a: 2, b: 1, rotA: -20, rotB: 20,
       zh: '信任来自清晰可见的界限。无论智能多么强大，观察权、决定权与随时叫停的主权，永远完整握在人类手中。',
       en: 'Trust lives inside clear boundaries. However capable intelligence grows, visibility and final sovereignty remain entirely human.'
     }
@@ -388,8 +388,8 @@
     stage.addEventListener('pointermove', e => {
       if (orreryPaused) return;
       const rect = stage.getBoundingClientRect();
-      tpx = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-      tpy = ((e.clientY - rect.top) / rect.height - 0.5) * 18;
+      tpx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      tpy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
     });
     stage.addEventListener('pointerleave', () => { tpx = 0; tpy = 0; });
 
@@ -397,43 +397,61 @@
       ctx.clearRect(0, 0, w, h);
       const cx = w / 2 + px;
       const cy = h / 2 + py;
-      const r = Math.min(w, h) * 0.242;
+      // Seated cleanly inside the hexagram's inner sanctuary with generous breathing margin
+      const baseR = Math.min(w, h) * 0.092;
+      const amp = 0.13;
+      const steps = 200;
 
-      // Subtle warm harmonic Lissajous ribbon (Machine × Human coupling, seated inside gear ring)
       ctx.save();
+
+      // Soft breathing harmonic aura (zero self-intersections, C∞ smooth polar wave)
       ctx.beginPath();
-      const steps = 220;
       for (let i = 0; i <= steps; i++) {
-        const u = (i / steps) * Math.PI * 2;
-        const x = cx + Math.sin(curA * u + phase) * r;
-        const y = cy + Math.sin(curB * u) * r;
+        const theta = (i / steps) * Math.PI * 2;
+        const mod = 1 + amp * Math.cos(curA * theta - phase) * Math.cos(phase * 0.35 + (curB - 2) * 0.4);
+        const rad = baseR * mod;
+        const x = cx + Math.cos(theta) * rad;
+        const y = cy + Math.sin(theta) * rad;
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(156, 111, 46, 0.42)';
-      ctx.lineWidth = 1.5;
+      ctx.closePath();
+
+      const wash = ctx.createRadialGradient(cx, cy, baseR * 0.15, cx, cy, baseR * 1.18);
+      wash.addColorStop(0, 'rgba(156, 111, 46, 0.14)');
+      wash.addColorStop(1, 'rgba(156, 111, 46, 0.02)');
+      ctx.fillStyle = wash;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(156, 111, 46, 0.55)';
+      ctx.lineWidth = 1.25;
       ctx.stroke();
 
-      // Secondary counter-phase pine harmonic filament
+      // Delicate counter-phase pine echo filament
       ctx.beginPath();
       for (let i = 0; i <= steps; i++) {
-        const u = (i / steps) * Math.PI * 2;
-        const x = cx + Math.cos(curB * u - phase * 0.7) * (r * 0.82);
-        const y = cy + Math.sin(curA * u + phase * 0.5) * (r * 0.82);
+        const theta = (i / steps) * Math.PI * 2;
+        const mod = 1 + (amp * 0.72) * Math.cos(curB * theta + phase * 0.75);
+        const rad = baseR * 0.78 * mod;
+        const x = cx + Math.cos(theta) * rad;
+        const y = cy + Math.sin(theta) * rad;
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(30, 56, 47, 0.28)';
-      ctx.lineWidth = 1.2;
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(30, 56, 47, 0.24)';
+      ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Luminous traveling resonance bead
-      const bx = cx + Math.sin(curA * phase * 0.6 + phase) * r;
-      const by = cy + Math.sin(curB * phase * 0.6) * r;
+      // Single serene gliding resonance bead along the primary contour
+      const bt = phase * 0.85;
+      const bMod = 1 + amp * Math.cos(curA * bt - phase) * Math.cos(phase * 0.35 + (curB - 2) * 0.4);
+      const bx = cx + Math.cos(bt) * (baseR * bMod);
+      const by = cy + Math.sin(bt) * (baseR * bMod);
       ctx.beginPath();
-      ctx.arc(bx, by, 4, 0, Math.PI * 2);
+      ctx.arc(bx, by, 3, 0, Math.PI * 2);
       ctx.fillStyle = '#9C6F2E';
       ctx.fill();
+
       ctx.restore();
     }
 

@@ -460,10 +460,10 @@ p { text-wrap: pretty; }
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
+  right: 49%;
   top: 52%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line) 20%, rgba(156, 111, 46, 0.2) 68%, transparent);
+  background: linear-gradient(90deg, transparent, var(--line) 24%, var(--line) 76%, transparent);
 }
 
 .hero-layout {
