@@ -121,6 +121,6 @@ An active paid plan retains the daily Emergency Lantern. Buying Chrono Dew or up
 
 Features outside the current access level become unavailable, but not all historical data is deleted automatically. Different data types have different retention rules, so export or back up anything important before changing devices, uninstalling or leaving the service for a long period.
 
-### Is there a free trial?
+### Is there a welcome preview?
 
-There is no free trial that unlocks the complete paid experience. The client download is free, and the pricing page clearly shows both first-period and regular renewal prices.
+Yes — Sholarel offers a daily-limited **72-hour Welcome Preview** worldwide for new accounts (downloading the client is free). Verify a major email provider (Gmail, Outlook, iCloud, Yahoo, Proton, QQ, 163, Naver, etc.) or an accredited university email inside the app to activate it; the 72-hour countdown starts on your first message. It includes up to 36 turns total (18 turns per day, resetting at 04:00 UTC+8), a 6-turn Insight Mind opening gift, overnight exchange journal, persistent memory, and 3 system voice replies. Real-time voice/video calls, voice cloning, SubAgents, and manual model switching require a paid subscription. After the preview wraps up, your memories and journal are preserved for 14 days; the pricing page clearly shows both first-period and regular renewal prices.

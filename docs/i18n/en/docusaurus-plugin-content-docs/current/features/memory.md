@@ -66,6 +66,7 @@ Memory capabilities differ by subscription tier:
 
 - **Memory Persistence**: Whether memories are retained after conversations end
 - **Memory Search**: Whether you can search through historical memories
+- **72-Hour Welcome Preview**: New accounts with an active Welcome Preview get full persistent memory, memory search, and overnight exchange journaling during the preview; memories and journal entries are kept for 14 days afterward so subscribing carries everything over seamlessly.
 
 ---
 

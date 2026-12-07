@@ -1,7 +1,115 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:00:00Z",
+  "updated_at": "2026-12-08T04:17:00Z",
   "releases": [
+    {
+      "version": "3.8.0",
+      "display_version": "3.8.0",
+      "date": "2026-12-08",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "每日星光、设置页焕新与更自然的语音通话",
+        "items": [
+          "上线「当日星光」每日点亮福利与同行纪念章，并面向新朋友开放每日限量 72 小时初次见面体验。",
+          "全新重构桌面与手机端设置页，减少多层卡片干扰；桌面端同步优化顶部窗控栏融合与文字点击体验。",
+          "实时语音通话回复更简洁贴近口语、减少重复，主动伴随拍照改为纯文字轻提醒，不再保存或展示原图，并支持一键静音。",
+          "同一条回复包含多段未读语音时，首次播放后可自动连续播完；同时修复手机端偶发误判离线一直显示重连的问题。"
+        ]
+      },
+      "en": {
+        "title": "Daily Starlight, Refreshed Settings & More Natural Voice Calls",
+        "items": [
+          "Introduced Daily Starlight perks and companion keepsake badges, along with a daily limited 72-hour welcome experience for new users.",
+          "Redesigned Settings on both desktop and mobile for a cleaner flat layout, alongside borderless desktop window controls and crisper text interaction.",
+          "Real-time voice calls now sound shorter and more natural with less repetition, while proactive camera check-ins switch to text-only notices without saving or showing photos and add one-tap mute.",
+          "Unread multi-part voice replies now auto-play sequentially after you start the first clip, and fixed an issue where mobile could stay stuck on reconnecting after a brief network blip."
+        ]
+      }
+    },
+    {
+      "version": "3.7.5",
+      "display_version": "3.7.5",
+      "date": "2026-12-06",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "历史连续翻页，语音按住更安心",
+        "items": [
+          "修复向上翻聊天记录时跳过近期日期的问题，换页时会保持正在阅读的位置。",
+          "每天重复的闹钟仍保留同一条设置，到点正常提醒，不再每天多出一条；稍后提醒只生效一次。",
+          "按住说话时轻微移出按钮不会误发；向上滑过足够距离会显示松手取消，滑回后仍可正常发送。"
+        ]
+      },
+      "en": {
+        "title": "Continuous History and Safer Hold-to-Talk",
+        "items": [
+          "Fixed older chat pages skipping recent dates, and kept your current reading position while the window moves.",
+          "Daily alarms now keep one recurring setting instead of adding another after every ring; snooze stays one-shot.",
+          "Small slips off the mic no longer send a recording. Slide far enough up to see release-to-cancel, or slide back to send normally."
+        ]
+      }
+    },
+    {
+      "version": "3.7.4",
+      "display_version": "3.7.4",
+      "date": "2026-12-05",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "日常聊天不再擅自创建整组事项",
+        "items": [
+          "修复普通生活分享被同时转成待办、习惯、闹钟或游戏等一连串无关操作的问题。",
+          "已经完成的事情不会被重新建成待办；没有明确提醒意图和时间时，不再擅自设置闹钟。"
+        ]
+      },
+      "en": {
+        "title": "No More Unwanted Bundles of Life Items",
+        "items": [
+          "Fixed ordinary life updates triggering unrelated todos, habits, alarms, games, and other actions.",
+          "Completed work is no longer recreated as a todo, and alarms require a clear reminder request with a reliable time."
+        ]
+      }
+    },
+    {
+      "version": "3.7.3",
+      "display_version": "3.7.3",
+      "date": "2026-12-05",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "撤销 AI 待办更可靠，生活页加载更轻",
+        "items": [
+          "修复 AI 创建的待办卡片撤销后重新登录又出现的问题，现在撤销后会真正删除，不再反复出现。",
+          "生活动态评论表情包改为按需加载，相同内容自动复用，减少等待与流量消耗。",
+          "修复打开生活页时交换日记和探索可能显示空白的问题，加载失败时可以直接重试。"
+        ]
+      },
+      "en": {
+        "title": "More Reliable AI Todo Undo, Lighter Life Feed",
+        "items": [
+          "Fixed AI-created todo cards reappearing after signing in again; undo now removes them for good.",
+          "Comment stickers now load only when needed and reuse matching results, reducing waits and network usage.",
+          "Fixed Exchange Journal and Explore occasionally appearing empty when opening Life, with a direct retry option on loading failures."
+        ]
+      }
+    },
     {
       "version": "3.7.2",
       "display_version": "3.7.2",

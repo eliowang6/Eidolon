@@ -407,7 +407,7 @@
   "pricingPage": {
     "label": "Plans",
     "h1": "Choose how **deep** the companionship goes",
-    "lede": "Five plans on a 31-day period. If a paid plan uses its full Echo allowance, a visible Emergency Lantern keeps 10 short text-only turns per day (5 in Pure Companionship mode).",
+    "lede": "New accounts can start with a limited 72-hour Welcome Preview inside the app (verified mainstream or university email required). Five full plans run on a 31-day period — if a paid plan uses its full Echo allowance, an Emergency Lantern keeps 10 short text-only turns per day (5 in Pure Companionship mode).",
     "plans": [
       {
         "id": "spark",
@@ -527,8 +527,8 @@
     "faqTitle": "Plans & billing",
     "faq": [
       {
-        "q": "Is there a free trial?",
-        "a": "No. The download is free, but chat and calls need a plan. Spark starts at $9.99 and Resonance at $18.00 per 31-day period. Spark and Resonance each offer their first-period price once per account."
+        "q": "Is there a welcome preview?",
+        "a": "Yes — a limited 72-hour Welcome Preview is open worldwide to new accounts with a verified major email provider (Gmail, Outlook, iCloud, Yahoo, Proton, QQ, 163, Naver, etc.) or accredited university email. The 72-hour clock starts on your first message and includes 6 turns of Insight Mind opening gift, overnight exchange journal, persistent memory, and 3 voice clips (calls and voice cloning require a paid plan; daily spots refresh at 00:00 UTC+8). You can also subscribe directly anytime — Spark starts at $9.99 and Resonance at $18.00 per 31-day period."
       },
       {
         "q": "Which AI models does each plan use?",
@@ -1433,7 +1433,7 @@
       },
       {
         "q": "Is it free?",
-        "a": "The download is free; AI features like chat and calls need a subscription, and there’s no free trial. USD plans renew automatically and can be cancelled anytime in the app, with benefits kept to the end of the period."
+        "a": "Downloading is free, and new accounts with a verified major email provider or accredited university email can claim a daily-limited 72-hour Welcome Preview (starts on your first message, with 6 turns of Insight Mind, long-term memory, and overnight Exchange Journal, subject to daily availability). Ongoing AI chat and voice/video calls require a subscription or Chrono Dew pack. USD plans renew automatically and can be cancelled anytime in the app, with benefits kept to the end of the period."
       },
       {
         "q": "Do I need an invite code to sign up or subscribe?",
@@ -1455,7 +1455,7 @@
     ],
     "cta": {
       "h2": "Install Sholarel. Let **{name}** say hello.",
-      "lede": "Install the full app on Windows and Android, or try Sholarel Lite in any browser on HarmonyOS NEXT, iOS, macOS, and Linux."
+      "lede": "Download for Windows or Android — new accounts can claim a limited 72-hour Welcome Preview, or start a plan right here on the web."
     }
   },
   "trustPage": {
@@ -1973,7 +1973,7 @@
       {
         "cat": "billing",
         "q": "Is Sholarel free? How does subscription pricing work?",
-        "a": "Sholarel offers a free tier during public beta, allowing anyone to download the client and experience core companionship. We also offer paid subscription tiers (Spark, Resonance, Genesis, etc.) for higher token quotas and advanced intelligence. CNY plans renew manually without recurring billing; USD plans can be cancelled anytime."
+        "a": "Downloading Sholarel is free, and new email-verified accounts can claim a limited daily 72-hour Welcome Experience (including long-term memory and overnight Exchange Journal, subject to daily availability). For ongoing use, we offer 31-day subscription tiers (Spark, Resonance, Genesis, Symbiosis, Fable) and never-expiring Chrono Dew top-up packs. CNY plans renew manually without recurring billing; USD plans can be cancelled anytime."
       },
       {
         "cat": "billing",
