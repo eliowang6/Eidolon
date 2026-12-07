@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T04:17:00Z",
+  "updated_at": "2026-12-08T05:22:00Z",
   "releases": [
     {
       "version": "3.8.0",
@@ -13,21 +13,23 @@
         "all"
       ],
       "zh": {
-        "title": "每日星光、设置页焕新与更自然的语音通话",
+        "title": "长期记忆升级、每日星光与设置页焕新",
         "items": [
+          "长期记忆与回忆能力升级：重要约定与偏好更不容易被遗忘、减少重复回忆，之前发过的图片与语音内容也更容易在后续聊天中被自然记起。",
           "上线「当日星光」每日点亮福利与同行纪念章，并面向新朋友开放每日限量 72 小时初次见面体验。",
-          "全新重构桌面与手机端设置页，减少多层卡片干扰；桌面端同步优化顶部窗控栏融合与文字点击体验。",
-          "实时语音通话回复更简洁贴近口语、减少重复，主动伴随拍照改为纯文字轻提醒，不再保存或展示原图，并支持一键静音。",
-          "同一条回复包含多段未读语音时，首次播放后可自动连续播完；同时修复手机端偶发误判离线一直显示重连的问题。"
+          "全新重构桌面与手机端设置页，告别多层嵌套卡片；桌面端同步优化无边界顶栏融合与文字点击体验，并开放外接桌宠与个性化扩展联动。",
+          "实时语音通话回复更简洁贴近口语、减少重复；主动伴随拍照改为纯文字轻提醒，不再保存或展示原图，并支持一键静音。",
+          "同一条回复包含多段未读语音时，首次播放后自动连续播完；修复手机端短暂网络波动后一直显示重连的问题。"
         ]
       },
       "en": {
-        "title": "Daily Starlight, Refreshed Settings & More Natural Voice Calls",
+        "title": "Long-Term Memory Upgrade, Daily Starlight & Refreshed Settings",
         "items": [
-          "Introduced Daily Starlight perks and companion keepsake badges, along with a daily limited 72-hour welcome experience for new users.",
-          "Redesigned Settings on both desktop and mobile for a cleaner flat layout, alongside borderless desktop window controls and crisper text interaction.",
-          "Real-time voice calls now sound shorter and more natural with less repetition, while proactive camera check-ins switch to text-only notices without saving or showing photos and add one-tap mute.",
-          "Unread multi-part voice replies now auto-play sequentially after you start the first clip, and fixed an issue where mobile could stay stuck on reconnecting after a brief network blip."
+          "Smarter long-term memory: important details and preferences stay clearer over time with less repetition, and photos or voice notes you shared earlier are easier to recall naturally.",
+          "Introduced Daily Starlight perks and companion keepsake badges, plus a daily limited 72-hour welcome experience for new users.",
+          "Redesigned Settings on both desktop and mobile into a cleaner flat layout, polished borderless desktop window controls, and added support for external companion and extension integrations.",
+          "Real-time voice calls now sound shorter and more natural with less repetition; proactive camera check-ins switch to text-only notices without saving or showing photos, with one-tap mute.",
+          "Unread multi-part voice replies now play sequentially after you start the first clip, and fixed an issue where mobile could stay stuck on reconnecting after a brief network blip."
         ]
       }
     },
