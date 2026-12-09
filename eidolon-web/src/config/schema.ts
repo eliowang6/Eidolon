@@ -14,11 +14,11 @@ export function softwareAppSchema(lang: 'zh' | 'en') {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: isZh ? '免费体验版与多种订阅方案' : 'Free tier with optional subscriptions',
+      description: isZh ? '每日限量 72 小时初次见面体验与多档 31 天订阅方案' : 'Daily limited 72-hour welcome experience with optional 31-day subscriptions',
     },
     description: isZh
-      ? 'Sholarel 是由 Instarmony 出品的数字生命伴侣与 Personal AI Agent，具备跨端长期记忆、主动问候与全平台访问能力：Windows 与 Android 提供完整版客户端，新华为纯血鸿蒙、iOS、macOS、Linux 等全平台可直接通过网页端 Sholarel Lite 尝鲜。'
-      : 'Sholarel is a digital life companion and personal AI agent with persistent long-term memory and proactive engagement across all platforms: full native apps on Windows and Android, plus Sholarel Lite on the web for HarmonyOS NEXT, iOS, macOS, Linux, and any browser.',
+      ? 'Sholarel 是由 Instarmony 出品的个人数字生命伴侣与 Personal AI Agent，具备透明可编辑长期记忆、原脉棉纸纸页视觉、主动在场陪伴与跨端行动能力：Windows 与 Android 提供完整版客户端，纯血鸿蒙、iOS、macOS、Linux 等全平台可直接通过网页端 Sholarel Lite 开启体验。'
+      : 'Sholarel is a personal digital life companion and personal AI agent with transparent editable long-term memory, Archival Cotton paper UI, proactive presence, and cross-device action: full native apps on Windows and Android, plus Sholarel Lite on the web for HarmonyOS NEXT, iOS, macOS, Linux, and any browser.',
     screenshot: `${SITE.url}/assets/shots/d-home.webp`,
     publisher: {
       '@id': 'https://instarmony.com/#organization',

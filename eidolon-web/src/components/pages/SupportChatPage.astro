@@ -1,0 +1,124 @@
+---
+import SupportChatWidget from '../SupportChatWidget.astro';
+import { SITE } from '../../config/site';
+import { localizePath, t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const copy = t(lang);
+const meta = copy.meta.support;
+const isZh = lang === 'zh';
+const contactHref = localizePath(lang, '/contact.html');
+const homeHref = localizePath(lang, '/');
+const canonical = SITE.url + localizePath(lang, '/support.html');
+---
+<!doctype html>
+<html lang={isZh ? 'zh-Hans' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/jpeg" href="/assets/logo-icon.jpg" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #faf8f5;
+        color: #1c2420;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      }
+      .support-fallback {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 20px;
+        text-align: center;
+      }
+      .support-card {
+        max-width: 440px;
+        width: 100%;
+        padding: 28px 24px;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid rgba(28, 36, 32, 0.1);
+        box-shadow: 0 12px 32px -18px rgba(28, 36, 32, 0.16);
+      }
+      .support-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #e4efea;
+        color: #2d4a3e;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+      .support-card h1 {
+        margin: 14px 0 8px;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+      .support-card p {
+        margin: 0 0 18px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #4b5851;
+      }
+      .support-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      .support-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 16px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: opacity 0.18s ease;
+      }
+      .support-links a.primary {
+        background: #2d4a3e;
+        color: #ffffff;
+      }
+      .support-links a.secondary {
+        background: #f2f5f3;
+        color: #1c2420;
+      }
+      .support-links a:hover { opacity: 0.88; }
+    </style>
+  </head>
+  <body>
+    <main class="support-fallback" aria-live="polite">
+      <div class="support-card">
+        <span class="support-badge">{isZh ? 'Sholarel 官方支持' : 'Sholarel Official Support'}</span>
+        <h1>{isZh ? '正在连接在线智能客服…' : 'Connecting to Sholarel Support…'}</h1>
+        <p>
+          {isZh
+            ? '24 小时解答产品功能、72 小时初次见面体验、订阅与溯时星露、安装排查与退款说明。如页面长时间未加载，可直接致信官方支持邮箱（人工时段每日 10:00–21:00 UTC+8）。'
+            : '24/7 answers on features, 72h first-meet experience, plans & Chrono Dew, installation, and refunds. If the chat does not load, email our support team (live hours 10:00–21:00 UTC+8 daily).'}
+        </p>
+        <div class="support-links">
+          <a class="primary" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+          <a class="secondary" href={contactHref}>{isZh ? '其他联系方式' : 'Contact options'}</a>
+          <a class="secondary" href={homeHref}>{isZh ? '返回官网' : 'Home'}</a>
+        </div>
+      </div>
+    </main>
+    <SupportChatWidget lang={lang} mode="fullscreen" />
+  </body>
+</html>

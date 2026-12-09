@@ -57,6 +57,7 @@ const sidebars: SidebarsConfig = {
         'features/theme',
         'features/tts',
         'features/memory',
+        'features/extensions',
         'features/mcp',
       ],
     },

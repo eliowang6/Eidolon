@@ -136,7 +136,6 @@ const SITES = [
 // noindex + canonical-ised 0-second redirect stub, so none of them belong here.
 const MAIN_PAGES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
-  { path: '/team/elio/', priority: '0.6', changefreq: 'monthly' },
 ];
 
 const MAIN_ROBOTS = `User-agent: *

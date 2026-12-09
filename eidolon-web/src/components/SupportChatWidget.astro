@@ -1,0 +1,117 @@
+---
+import { SITE } from '../config/site';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  mode?: 'bubble' | 'fullscreen';
+}
+const { lang, mode = 'bubble' } = Astro.props;
+const robotName = lang === 'zh' ? SITE.supportChat.robotNameZh : SITE.supportChat.robotNameEn;
+const trustedHosts = [
+  new URL(SITE.url).hostname,
+  new URL(SITE.webApp).hostname,
+  new URL(SITE.studio).hostname,
+];
+---
+
+<script
+  is:inline
+  define:vars={{
+    appId: SITE.supportChat.appId,
+    sdkUrl: SITE.supportChat.sdkUrl,
+    robotName,
+    mode,
+    trustedHosts,
+  }}
+>
+  (function () {
+    var w = window;
+    if (w.__sholarelWxChatBooted) return;
+
+    var host = (location.hostname || '').toLowerCase();
+    var params = new URLSearchParams(location.search || '');
+    var force = params.get('forceSupport') === '1';
+    var isTrusted = trustedHosts.indexOf(host) !== -1;
+
+    // In bubble mode, skip mounting on untrusted preview hosts to avoid a 403 iframe.
+    if (mode === 'bubble' && !isTrusted && !force) return;
+
+    w.__sholarelWxChatBooted = true;
+
+    function getVisitorOpenId() {
+      var fromQuery = (params.get('uid') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 48);
+      if (fromQuery) return 'shl_' + fromQuery;
+      var key = 'sholarel_support_uid';
+      try {
+        var existing = localStorage.getItem(key);
+        if (existing && /^shl_[a-zA-Z0-9_-]{6,48}$/.test(existing)) return existing;
+      } catch (e) {}
+      var rand = '';
+      try {
+        var bytes = new Uint8Array(9);
+        crypto.getRandomValues(bytes);
+        for (var i = 0; i < bytes.length; i++) {
+          rand += bytes[i].toString(16).padStart(2, '0');
+        }
+      } catch (e) {
+        rand = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+      }
+      var id = 'shl_web_' + rand;
+      try {
+        localStorage.setItem(key, id);
+      } catch (e) {}
+      return id;
+    }
+
+    function boot() {
+      if (w.WxChat && typeof w.WxChat.init === 'function') {
+        w.WxChat.init({
+          appId: appId,
+          openId: getVisitorOpenId(),
+          robotName: robotName,
+          mode: mode,
+          position: 'bottom-right',
+          offset: 24,
+          defaultOpen: mode === 'fullscreen',
+        });
+        return;
+      }
+      var script = document.createElement('script');
+      script.src = sdkUrl;
+      script.async = true;
+      script.onload = function () {
+        if (w.WxChat && typeof w.WxChat.init === 'function') {
+          w.WxChat.init({
+            appId: appId,
+            openId: getVisitorOpenId(),
+            robotName: robotName,
+            mode: mode,
+            position: 'bottom-right',
+            offset: 24,
+            defaultOpen: mode === 'fullscreen',
+          });
+        }
+      };
+      document.body.appendChild(script);
+    }
+
+    if (mode === 'fullscreen') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot, { once: true });
+      } else {
+        boot();
+      }
+    } else {
+      var schedule = function () {
+        if (typeof w.requestIdleCallback === 'function') {
+          w.requestIdleCallback(boot, { timeout: 2500 });
+        } else {
+          setTimeout(boot, 800);
+        }
+      };
+      if (document.readyState === 'complete') schedule();
+      else w.addEventListener('load', schedule, { once: true });
+    }
+  })();
+</script>

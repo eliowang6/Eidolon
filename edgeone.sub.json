@@ -71,6 +71,26 @@
       "statusCode": 301
     },
     {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/en/terms.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/en/privacy.html",
+      "statusCode": 301
+    },
+    {
       "source": "/about",
       "destination": "/about.html",
       "statusCode": 301
@@ -398,6 +418,26 @@
     {
       "source": "/en/blog/sholarel-vs-ai-memory-capture-and-meeting-tools",
       "destination": "/en/blog/sholarel-vs-ai-memory-capture-and-meeting-tools.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/support",
+      "destination": "/support.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/support",
+      "destination": "/en/support.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/contact.html",
       "statusCode": 301
     }
   ],

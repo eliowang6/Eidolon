@@ -28,7 +28,7 @@ Sholarel 的付费订阅以 **31 天**为一个周期。档位主要决定默认
 
 Spark 国区首期为 ¥9.9，Resonance 国区首期为 ¥78。首期优惠每个账号只享受一次；Genesis、Symbiosis 与 Fable 按常规价购买。
 
-中国区 Symbiosis 与 Fable 暂不开放线上收银，统一联系创始人开通；国际区仍按对应币种在线订阅。
+中国区 Symbiosis 与 Fable 暂不开放线上收银，统一联系官方团队（`support@instarmony.com`）开通；国际区仍按对应币种在线订阅。
 
 人民币方案按周期手动续费，不自动扣款；美元方案自动续费，可在 App 内随时取消，权益保留到已付周期结束。
 

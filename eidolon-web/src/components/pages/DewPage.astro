@@ -750,7 +750,7 @@ const FACT_ICONS = [
           sets[next] = {
             plans,
             maxUnits: Number(data.maxUnits) || plans[plans.length - 1].units,
-            founderEmail: data.founderContact?.email || cfg.supportEmail || '',
+            founderEmail: cfg.supportEmail || 'support@instarmony.com',
           };
         } catch {
           if (seq !== loadSeq) return;

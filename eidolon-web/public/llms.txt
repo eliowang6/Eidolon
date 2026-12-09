@@ -14,9 +14,10 @@
   3. 记忆层（Remember）：融合工作记忆、情节事件记忆与语义画像的多层长期记忆拓扑，支持用户亲手查看与删改
   4. 行动层（Act）：跨 Windows、Android 与网页端执行提醒、手账整理、附件解析、决策预演、一起听与专注陪伴
   5. 演化层（Evolve）：独立性格生长与思考节奏，在长期相处中不断加深理解
-- 支持平台：Windows 10 / 11（64 位，原生桌面伴侣）、Android 7.0 及以上（64 位 arm64 移动客户端）、全平台网页端 Sholarel Lite（https://web.sholarel.instarmony.com/ ，支持 iOS Safari、华为纯血鸿蒙、macOS、Linux 等免安装直开及 PWA 加主屏），同一账号云端同步；注册不再强制邀请码
-- 隐私策略：本地优先存储（Local-first），所有敏感权限渐进按需显式授权，不出售数据，不未经授权拿私人对话微调公开基础模型
-- 定价方案：免费下载客户端与访问网页端；聊天与通话提供 Spark 微光、Resonance 共鸣、Genesis 创生、Symbiosis 共生、Fable 神话等 31 天周期订阅方案；另有永不过期的回响额度包「溯时星露」（Chrono Dew，免注册可购买）
+- 支持平台：Windows 10 / 11（64 位，原生桌面伴侣，支持 VRM 3D / Live2D / Bongo Cat 与外接桌宠扩展）、Android 7.0 及以上（64 位 arm64 移动客户端）、全平台网页端 Sholarel Lite（https://web.sholarel.instarmony.com/ ，支持 iOS Safari、华为纯血鸿蒙、macOS、Linux 等免安装直开及 PWA 加主屏），同一账号云端同步；注册不再强制邀请码
+- 视觉与体验：全端采用「原脉棉纸（Archival Cotton）」纸页美学与 5 套主题（含深色月华紫），重构单层极简设置页；提供透明可编辑记忆档案（支持图片与语音内容自然回忆）、双向交换手账、专注舱、一起听、决策预演室、自然语音与实时音视频通话（多段未读语音自动连续播放）及应用内「帮助与支持」工单系统
+- 隐私策略：全链路强制 HTTPS 与 HSTS 加密传输，所有敏感权限渐进按需显式授权——「屏幕协助」仅限屏幕且绝不打开摄像头，主动摄像头拍照独立为默认关闭的高敏开关且仅作文字轻提醒、不保存也不展示照片；不出售数据，不未经授权拿私人对话微调公开基础模型
+- 定价与福利：免费下载客户端与访问网页端；面向海内外新用户每日限量开放「72 小时初次见面体验」（验证主流常用邮箱或高校邮箱后开启）；正式订阅提供 Spark 微光、Resonance 共鸣、Genesis 创生、Symbiosis 共生、Fable 神话等 31 天周期方案，付费有效期内享「当日星光」每日福利与同行纪念章；另有永不过期的回响额度包「溯时星露」（Chrono Dew，免注册可购买）
 - 官方站点：https://sholarel.instarmony.com/
 - 网页端入口：https://web.sholarel.instarmony.com/
 - 文档中心：https://sholarel.instarmony.com/docs/
@@ -66,7 +67,7 @@
 
 ## English Overview
 
-> Sholarel is a Digital Life Companion and Personal AI Agent developed by Instarmony (formerly Eidolon). Unlike disposable, stateless chatbots, Sholarel features a unified persistent memory architecture across Windows, Android, and Sholarel Lite on the web (for iPhone, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser). It integrates five layers of capability—Sense, Understand, Remember, Act, and Evolve—providing respectful proactive care, Listen Together media awareness, Decision Rehearsal, Archival Cotton journaling, natural voice/video calls, and cross-device assistance under strict local-first privacy safeguards.
+> Sholarel is a Digital Life Companion and Personal AI Agent developed by Instarmony (formerly Eidolon). Unlike disposable, stateless chatbots, Sholarel features transparent, editable persistent memory across Windows (with VRM 3D / Live2D / Bongo Cat & external companion extensions), Android, and Sholarel Lite on the web (for iPhone, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser). Built with the Archival Cotton paper design system (5 themes including Moonmist dark mode) and flat Settings, it provides a daily limited 72-hour welcome experience for new users, Daily Starlight perks for subscribers, respectful proactive care, Listen Together media awareness, Decision Rehearsal, Exchange Journal, natural voice/video calls, in-app Help & Support, and strict opt-in privacy safeguards (screen-only assistance that never opens the camera, and separate opt-in camera check-ins that never save or display photos).
 
 - [Home](https://sholarel.instarmony.com/en/)
 - [Sholarel Lite Web App](https://web.sholarel.instarmony.com/)

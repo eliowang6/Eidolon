@@ -8,6 +8,7 @@ import Release from '../Release.astro';
 import Screen from '../Screen.astro';
 import { SITE } from '../../config/site';
 import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
+import changelogSource from '../../data/changelog.json';
 
 interface Props {
   lang: Lang;
@@ -18,6 +19,29 @@ const h = copy.home;
 const p = (href: string) => localizePath(lang, href);
 const plans = copy.pricingPage.plans;
 const it = h.powers.items;
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatShortDate = (iso: string) => {
+  const [, mm, dd] = (iso || '').split('-');
+  const m = Number(mm);
+  const d = Number(dd);
+  if (!Number.isFinite(m) || !Number.isFinite(d)) return iso;
+  return lang === 'en' ? `${MONTHS_EN[m - 1] ?? iso} ${d}` : `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+};
+const recentReleases = (changelogSource.releases ?? [])
+  .slice(0, 5)
+  .map((rel) => {
+    const loc = lang === 'en' ? rel.en : rel.zh;
+    const summary = loc?.title
+      ? `${loc.title}${loc.items?.[0] ? (lang === 'en' ? ' — ' : '：') + loc.items[0] : ''}`
+      : (loc?.items?.[0] ?? '');
+    return {
+      v: rel.display_version || rel.version,
+      d: formatShortDate(rel.date),
+      t: summary,
+    };
+  });
+const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
 ---
 
 <!-- ── 1 · the splash: ∞ with the two of them ─────────────────── -->
@@ -279,11 +303,11 @@ const it = h.powers.items;
         <span class="live" aria-hidden="true"></span>
         <Release label={h.log.releaseLabel} fallback={copy.common.releaseFallback} />
       </p>
-      <a class="tlink" href={p('/beta.html')}>{h.log.link}</a>
+      <a class="tlink" href={p('/changelog.html')}>{h.log.link}</a>
     </div>
     <ol class="log-list">
       {
-        h.log.items.map((item, i) => (
+        logItems.map((item, i) => (
           <li class="reveal" style={`--i:${i}`}>
             <span class="log-v">{item.v}</span>
             <span class="log-d mono">{item.d}</span>

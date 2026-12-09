@@ -10,8 +10,8 @@ import Eyebrow from '../Eyebrow.astro';
 import Faq from '../Faq.astro';
 import PageHero from '../PageHero.astro';
 import Release from '../Release.astro';
-import { GITHUB_ISSUES, SITE } from '../../config/site';
-import { pr, prPlain, t, type Lang } from '../../i18n';
+import { SITE } from '../../config/site';
+import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
 import changelogSource from '../../data/changelog.json';
 
 interface Props {
@@ -182,7 +182,7 @@ const spanDates =
     <div class="ask-head reveal">
       <Eyebrow text={lang === 'zh' ? `${copy.footer.faq} / FAQ` : copy.footer.faq} />
       <h2 id="faq-h" set:html={prPlain(cl.faqTitle)} />
-      <a class="btn btn-ghost btn-sm" href={GITHUB_ISSUES} target="_blank" rel="noopener">{cl.issues}</a>
+      <a class="btn btn-ghost btn-sm" href={localizePath(lang, '/contact.html')}>{cl.issues}</a>
     </div>
     <Faq items={cl.faq} lang={lang} />
   </div>

@@ -47,7 +47,7 @@ const plans = page.plans.map((plan, i) => {
     regular,
     summary,
     depthLabel: page.depth.replace('{n}', String(i + 1)),
-    // The top two CNY tiers are opened with the founder, not at the cashier.
+    // The top two CNY tiers are opened with the official team, not at the cashier.
     contactOnly: lang === 'zh' && (plan.id === 'symbiosis' || plan.id === 'fable'),
   };
 });
@@ -55,7 +55,7 @@ const grid = plans.filter((plan) => plan.variant !== 'night');
 const fable = plans.find((plan) => plan.variant === 'night')!;
 const contactMailFor = (plan: (typeof plans)[number]) => {
   const subject = plan.id === 'symbiosis' ? page.symbiosisMail : page.fableMail;
-  return `mailto:${SITE.founder.email}?subject=${encodeURIComponent(subject)}`;
+  return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
 };
 const fableMail = contactMailFor(fable);
 
@@ -304,7 +304,7 @@ const facts = [
                 <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true" set:html={ICON.mail} />
                 {fable.cta}
               </a>
-              <span class="fable-addr">{SITE.founder.email}</span>
+              <span class="fable-addr">{SITE.contactEmail}</span>
             </div>
           ) : (
             <div class="fable-act">

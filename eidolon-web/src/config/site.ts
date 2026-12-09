@@ -30,18 +30,18 @@ export const SITE = {
     faq: '/docs/faq/',
   },
   social: {
-    github: 'https://github.com/eliowang6/Eidolon',
     xiaohongshu: '',
     bilibili: '',
     qqGroup: 'https://qm.qq.com/q/oUgx5EwyVa',
     discord: 'https://discord.gg/nKMe6vrkZD',
   },
+  supportChat: {
+    appId: 'mDi5xfAZQaukQpz2mFxfOALF26y3St',
+    sdkUrl: 'https://chatbot.weixin.qq.com/mmspraiweb_node/dist/static/script/H5_SDK_ACCESS.js',
+    robotNameZh: 'Sholarel 官方支持',
+    robotNameEn: 'Sholarel Support',
+    path: '/support.html',
+  },
   contactEmail: 'support@instarmony.com',
   studio: 'https://instarmony.com/',
-  founder: {
-    page: 'https://instarmony.com/team/eli0wang6/',
-    email: 'eli0wang6@instarmony.com',
-  },
 } as const;
-
-export const GITHUB_ISSUES = `${SITE.social.github}/issues`;

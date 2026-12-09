@@ -43,7 +43,7 @@
     "contact": {
       "title": "Contact Sholarel — Support, Feedback & Partnerships",
       "description": "Official Sholarel contact portal for user feedback, subscription and order support, content reports, privacy inquiries, and business partnerships.",
-      "keywords": "Sholarel, contact, feedback, support, GitHub Issues, privacy"
+      "keywords": "Sholarel, contact, feedback, support, privacy"
     },
     "docs": {
       "title": "Documentation & Guides — Sholarel Official Help Center",
@@ -89,6 +89,11 @@
       "title": "Everyday Stories & Guides — Sholarel Blog",
       "description": "Explore how a respectful AI companion across Windows, Android, and Sholarel Lite on the web fits into Listen Together sessions, Decision Rehearsal, Archival Cotton journaling, natural voice calls, and everyday tasks.",
       "keywords": "Sholarel blog, Eidolon to Sholarel, AI companion that remembers you, Sholarel Lite web PWA, Listen Together AI, Decision Rehearsal Room, Archival Cotton journal, natural AI voice call, Chrono Dew"
+    },
+    "support": {
+      "title": "Sholarel Live AI Support — 24/7 Help & Official Q&A",
+      "description": "Official Sholarel 24/7 AI support chat for features, 72h first-meet experience, subscription plans, Chrono Dew, installation troubleshooting, and refund policy.",
+      "keywords": "Sholarel, live support, AI support, customer service, help"
     }
   },
   "nav": {
@@ -165,7 +170,8 @@
     "productOverview": "Architecture",
     "useCases": "Use Cases",
     "blog": "Blog & Insights",
-    "webLite": "Web Sholarel Lite"
+    "webLite": "Web Sholarel Lite",
+    "liveSupport": "Live AI Support"
   },
   "featuresPage": {
     "label": "Features",
@@ -215,19 +221,19 @@
       "label": "On the desktop",
       "h2a": "No window to switch to.",
       "h2b": "Just look up.",
-      "body": "On Windows, {name} is a 3D (VRM) or Live2D character floating on your desktop, always on top of other windows. When you want to talk, there’s no app to find first.",
+      "body": "On Windows, {name} lives on your desktop as a 3D (VRM), Live2D, or Bongo Cat companion — and also supports external companion and extension integrations. With the Archival Cotton paper UI and borderless window controls, you never have to hunt for a tab to talk.",
       "points": [
         {
-          "t": "Your size",
-          "d": "Set the floating window’s scale in Settings, so ⟨she|he⟩ takes exactly the space you want."
+          "t": "Your look & extensions",
+          "d": "Supports VRM, Live2D, Bongo Cat, and external companion extensions, with adjustable floating scale and 5 themes."
         },
         {
           "t": "Hover to type",
-          "d": "Turn on the pinned input box and just rest your cursor on ⟨her|him⟩ to start typing."
+          "d": "Turn on the pinned input box and rest your cursor on ⟨her|him⟩ to type without breaking focus."
         },
         {
-          "t": "Habitat",
-          "d": "A small 3D space under Life where you can play with the desktop companion."
+          "t": "Habitat & Focus Cabin",
+          "d": "A 3D Habitat and Focus Cabin under Life keep you calm company while studying, working, or unwinding."
         }
       ],
       "artAlt": "Illustration: {name} sitting on the monitor while you work",
@@ -259,19 +265,19 @@
       "label": "Calls",
       "h2a": "When you want to hear a voice,",
       "h2b": "call ⟨her|him⟩.",
-      "body": "Voice and video calls are built in. There’s a Subtitles button, so you can follow along even when you can’t turn the sound up.",
+      "body": "Voice notes, natural TTS playback, and real-time voice or video calls are all built in. Call replies stay concise and conversational with live subtitles, and unread multi-part voice replies play sequentially after you tap the first clip.",
       "points": [
         {
-          "t": "Voice and video",
-          "d": "One tap to connect; in a video call you see ⟨her|his⟩ avatar."
+          "t": "Natural voice & real-time calls",
+          "d": "One tap to start a voice or video call with crisp, conversational pacing, backed by Doubao Seed TTS 3.0 and Qwen voices."
         },
         {
-          "t": "Subtitles",
-          "d": "What’s said during the call can show up as text."
+          "t": "Live subtitles & sequential playback",
+          "d": "Follow spoken replies as live text when sound is off; multi-part unread voice clips play smoothly one after another."
         },
         {
           "t": "A voice of your own",
-          "d": "Some plans include a custom voice; recorded voice samples can be deleted in Settings anytime."
+          "d": "Higher plans support custom reference voice cloning; uploaded samples can be deleted anytime in Settings."
         }
       ],
       "alt": "A video call with {name} (app screenshot)"
@@ -280,23 +286,23 @@
       "label": "Vision",
       "h2a": "It can look at your screen —",
       "h2b": "**after you say yes**.",
-      "body": "The first time ⟨she|he⟩ wants to look at your screen or take a photo on ⟨her|his⟩ own, a dialog asks you first. Until you allow it, no image is captured.",
+      "body": "Screen Assistance always asks before the first look — and explicitly never opens your camera. Proactive camera check-ins are isolated into a separate high-sensitivity switch (off by default, never auto-prompted) that uses text-only notices without saving or showing photos.",
       "points": [
         {
+          "t": "Screen and camera strictly separated",
+          "d": "Allowing Screen Assistance never opens the camera; proactive camera stays off by default with one-tap mute when enabled."
+        },
+        {
           "t": "No means no",
-          "d": "Choose Off and it may ask once more after 7 days; decline again and it won’t ask again."
+          "d": "Choose Not now to keep it off. It may ask once more after 7 days only if needed; decline again and it stops asking."
         },
         {
-          "t": "Change your mind",
-          "d": "Turn it on or off anytime in Settings → Calls & Vision."
-        },
-        {
-          "t": "Proactive vision off",
-          "d": "⟨She|He⟩ won’t take screenshots or photos on ⟨her|his⟩ own."
+          "t": "Clean flat controls",
+          "d": "Every vision and snapshot toggle lives clearly in the redesigned flat Settings → Calls & Vision."
         }
       ],
-      "altA": "The consent dialog in the app, asking before any screen or photo is captured (real screen, Chinese UI)",
-      "altB": "The vision switches under Settings → Calls & Vision (real screen, Chinese UI)"
+      "altA": "The in-app Screen Assistance consent dialog explicitly noting it never opens the camera (real v7 screen)",
+      "altB": "Redesigned flat Settings → Calls & Vision privacy switches (real v7 screen)"
     },
     "life": {
       "label": "Life",
@@ -363,28 +369,28 @@
       "h2": "And more",
       "items": [
         {
-          "t": "Growth & mini-games",
-          "d": "A task center, a growth system and small games to play together."
+          "t": "5 Archival Cotton themes & flat Settings",
+          "d": "Warm paper visual design across every device with 5 themes (including Moonmist dark mode), 6 font presets, and a clean flat Settings layout."
         },
         {
-          "t": "Offline push",
-          "d": "Reminders and proactive messages reach your notification bar even when the app is closed — only after you agree. Turn it off in Settings → Offline push."
+          "t": "Listen Together & Decision Studio",
+          "d": "Native media awareness lets ⟨her|him⟩ share what’s playing with you; Decision Studio turns tough choices into a calm 3-step rehearsal and 24h micro-test."
         },
         {
-          "t": "QQ / WeChat (experimental)",
-          "d": "Bring ⟨her|him⟩ into the chat apps you already use. Still experimental."
+          "t": "Transparent, editable memory",
+          "d": "View, edit, or delete memories anytime under Us — including natural recall of preferences, photos, and voice notes you shared earlier."
         },
         {
-          "t": "Smaller Android updates",
-          "d": "Since 3.0.16, Android updates download only what changed."
+          "t": "Daily Starlight & keepsake badges",
+          "d": "Active subscribers unlock daily Starlight perks and companion keepsake badges with zero streak anxiety or missed-day penalties."
         },
         {
-          "t": "Password recovery",
-          "d": "Forgot your password? Reset it inside the app."
+          "t": "External companion & extension bridge",
+          "d": "Connect external desktop companions and extensions on Windows, plus QQ Bot integration, sharing the same long-term memory."
         },
         {
-          "t": "Chinese & English",
-          "d": "The app interface comes in both."
+          "t": "In-app Help & offline push",
+          "d": "Built-in FAQ, optional sanitized diagnostic snapshot, and ticket tracking under Settings → Help & Support; offline push is strictly opt-in."
         }
       ]
     },
@@ -493,7 +499,7 @@
         "id": "fable",
         "greek": "✦",
         "name": "Fable",
-        "tagline": "More than 3× the Echo of Symbiosis, plus one-on-one time with the founder.",
+        "tagline": "More than 3× the Echo of Symbiosis, plus dedicated one-on-one support from our core team.",
         "price": "2899.00",
         "currency": "$",
         "period": "/ 31 days",
@@ -504,7 +510,7 @@
           "Singularity mind: a configuration reserved for this plan",
           "1,450× Echo",
           "Everything in Symbiosis",
-          "One-on-one with the founder, early access to new features"
+          "Dedicated core-team support, early access to new features"
         ],
         "cta": "Subscribe online",
         "variant": "night"
@@ -532,7 +538,7 @@
       },
       {
         "q": "Which AI models does each plan use?",
-        "a": "Default chat models: Spark uses DeepSeek, Resonance Gemini 3.8 Flash, Genesis Gemini 4 Argon, Symbiosis Claude Opus 5.5 and Fable Claude Fable 5.2. Speech and real-time calls mostly run on Qwen; Genesis and above can also pick other voice models, including Doubao. You can see the current models in the app under Settings → Models & memory."
+        "a": "Default chat models: Spark uses DeepSeek, Resonance uses Gemini 3.8 Flash, Genesis uses Gemini 4 Argon, Symbiosis uses Claude Opus 5.5, and Fable uses Claude Fable 5.2. Natural speech synthesis runs on Doubao Seed TTS 3.0 and Qwen voices, and real-time voice/video calls run on Qwen3.8 Omni. You can check active models anytime under Settings → Models & memory."
       },
       {
         "q": "How do payment and renewal work?",
@@ -619,7 +625,7 @@
         {
           "no": "03",
           "title": "Subscription vs. Dew spend order",
-          "body": "Your subscription’s cycle Echo is always spent first. Chrono Dew is only deducted after cycle Echo runs out, and the Emergency Lantern only kicks in once both are spent. Unused Dew never expires (except on terminated accounts) and stays available across future cycles."
+          "body": "Active subscribers can claim Daily Starlight perks each day. Usage draws in order: Daily Starlight → cycle Echo → Chrono Dew, and the Emergency Lantern activates once all three are spent. Unused Chrono Dew never expires (except on terminated accounts) and carries forward across future cycles."
         },
         {
           "no": "04",
@@ -676,7 +682,7 @@
     "retry": "Try again",
     "noscript": "Buying needs JavaScript enabled in your browser.",
     "promoNote": "The first-purchase bonus never changes the list price: the 1 and 4 Dew packs add 100%, while the four larger packs add a flat 50% once per account, shared across USD and CNY. Balances never expire, require an active subscription, and do not raise tier access.",
-    "founderNote": "Need more than {max} Dew? Write to the founder for a one-to-one top-up:",
+    "founderNote": "Need more than {max} Dew? Write to our team for a custom top-up:",
     "slipTitle": "Your Chrono Dew",
     "slipRegion": "Billing",
     "slipMethods": "Pay with",
@@ -794,11 +800,11 @@
     "h1b": "to **your devices**.",
     "lede": "Now available across every platform via the web: install the full Sholarel app on Windows and Android, or try Sholarel Lite directly in your browser on HarmonyOS NEXT (Huawei), iOS, macOS, Linux, and more — all synced to one account.",
     "backupLink": "Download failing or slow? Try the backup line",
-    "nameNote": "The installer still carries the former name Eidolon; the name inside the app switches to Sholarel with updates.",
+    "nameNote": "Both the installers and apps now ship under the official name Sholarel (formerly Eidolon — returning users keep all memories and subscriptions seamlessly under the same account).",
     "windows": {
       "title": "Windows",
       "req": "Windows 10 / 11 · 64-bit",
-      "desc": "Full desktop edition: floating 3D/Live2D companion, chat, realtime calls, journal, local tools, and deep explore.",
+      "desc": "Full desktop edition: Archival Cotton v7 UI, floating VRM / Live2D / Bongo Cat companion, external companion extensions, chat, real-time calls, journal, local tools, and deep explore.",
       "cta": "Download for Windows",
       "file": "EXE · about 230 MB",
       "note": "Needs WebView2 — the installer adds it if it’s missing."
@@ -827,8 +833,8 @@
         "d": "Notifications, microphone, screen: skip any of them now and turn them on later in Settings."
       },
       {
-        "t": "Choose a plan",
-        "d": "Chat and calls need a subscription, from $9.99 a month. Start it in the app or pay here on the website."
+        "t": "Try or choose a plan",
+        "d": "Verify an eligible email in the app to claim the daily limited 72-hour welcome experience, or subscribe directly from $9.99 / 31 days in-app or on this site."
       }
     ],
     "plansLink": "See plans →",
@@ -866,15 +872,15 @@
       ],
       [
         "Updates",
-        "In-app prompt, installs once confirmed",
-        "In-app, incremental since 3.0.16",
+        "In-app delta updates & seamless hot updates",
+        "In-app incremental updates & non-intrusive hot updates",
         "Always up to date on load"
       ],
       [
         "Highlights",
-        "Floating desktop pet, deep explore, local tools",
-        "Native push notifications & sensors",
-        "Core chat, memory, calls, journal, focus cabin"
+        "Floating desktop pet, extensions, deep explore, local tools",
+        "Native push notifications, sensors, mobile calls",
+        "Core chat, memory, calls, journal, focus cabin, Listen Together"
       ]
     ],
     "unsupported": "All platforms are now covered: install full Sholarel on Windows and Android, or try Sholarel Lite on the web (web.sholarel.instarmony.com) on HarmonyOS NEXT (Huawei phones/PCs), iOS, macOS, Linux, and more.",
@@ -884,7 +890,7 @@
     "helpFaq": "FAQ",
     "helpFaqDesc": "WebView2, audio and subscription questions.",
     "helpMail": "Write to us",
-    "helpMailDesc": "support@instarmony.com — we reply within one working day.",
+    "helpMailDesc": "Use Settings → Help & Support in-app (recommended), or email support@instarmony.com (daily 10:00–21:00 UTC+8).",
     "webLite": {
       "badge": "All Platforms · Instant Web Access",
       "title": "Sholarel Lite (Web)",
@@ -930,9 +936,9 @@
       ]
     },
     "maker": {
-      "label": "The maker",
-      "h2": "One person, from zero to one",
-      "body": "Sholarel is built end to end by independent developer Elio Wang: product design, front end, backend, cloud sync, the memory system, context engineering and agent coordination. Ten years of writing code, and a full system-level rebuild done solo before the public beta.",
+      "label": "Engineering",
+      "h2": "Built end to end, from zero to one",
+      "body": "Sholarel is engineered end to end by the Instarmony team—spanning product design, cross-platform clients, backend systems, cloud sync, long-term memory, context engineering, and agent coordination. Before public beta, the team completed a full system-level rebuild so everyday companionship stays calm, reliable, and built for the long haul.",
       "chips": [
         "Product design",
         "Front end",
@@ -941,8 +947,7 @@
         "Memory system",
         "Context engineering",
         "Agent coordination"
-      ],
-      "link": "Founder’s page →"
+      ]
     },
     "studio": {
       "label": "Studio",
@@ -959,7 +964,7 @@
         "Business model and pricing logic",
         "The team and what comes next"
       ],
-      "mailLabel": "Write to the founder",
+      "mailLabel": "Write to the team",
       "note": "Tell us a little about you and your firm, and we’ll reply soon."
     },
     "contact": {
@@ -967,30 +972,36 @@
       "h2": "Get in touch",
       "cards": [
         {
-          "k": "issues",
-          "t": "Feedback",
-          "d": "Found a bug or have an idea? Tell us on GitHub Issues.",
-          "link": "GitHub Issues"
+          "k": "inapp",
+          "t": "In-App Help & Support (Recommended)",
+          "d": "Open Settings → Help & Support inside Sholarel to attach an optional sanitized diagnostic snapshot and receive an instant SHL- ticket ID with email updates.",
+          "link": "Open Sholarel Web"
         },
         {
           "k": "support",
-          "t": "Support",
-          "d": "Accounts, plans and everyday questions — we reply within one working day.",
+          "t": "Support Email",
+          "d": "For login trouble, billing, or refund requests. Live support runs daily 10:00–21:00 (UTC+8); typical replies within 1–2 working days.",
           "link": "support@instarmony.com"
         },
         {
           "k": "report",
-          "t": "Report",
-          "d": "Seen something that shouldn’t be there? Write to us with a screenshot.",
+          "t": "Safety & Content Report",
+          "d": "Seen something that shouldn’t be there or spotted a security concern? Write to us with screenshots and timing.",
           "link": "report@instarmony.com"
         },
         {
           "k": "privacy",
-          "t": "Privacy & data",
-          "d": "Access, correct, or delete your data, or ask about privacy — handled within 15 working days after verification.",
+          "t": "Privacy & Data Rights",
+          "d": "Access, correct, or delete personal data, voice samples, or your account — handled within 15 working days after verification.",
           "link": "privacy@instarmony.com"
         }
-      ]
+      ],
+      "liveChat": {
+        "badge": "24/7 INSTANT HELP · NO LOGIN",
+        "t": "Live AI Support Chat",
+        "d": "Instant answers on features, 72h first-meet experience, subscription tiers, Chrono Dew, installation, and troubleshooting — with live team handoff during 10:00–21:00 UTC+8 daily.",
+        "link": "Open Live Support"
+      }
     },
     "cta": {
       "h2": "The first page is yours to write.",
@@ -1148,7 +1159,7 @@
   },
   "termsPage": {
     "label": "Terms",
-    "tag": "Effective November 19, 2026 · Active",
+    "tag": "Effective December 8, 2026 · Active",
     "title": "Terms of Service",
     "intro": "These Terms of Service (\"Terms\") govern your access to and use of Sholarel software and related digital AI companion and agent services provided by Instarmony (an independent software research and operating organization, hereinafter \"we\", \"us\", or \"our\"). By accessing or using the Service, you agree to be bound by these Terms.",
     "tocTitle": "Table of Contents",
@@ -1163,7 +1174,7 @@
       },
       {
         "title": "3. Subscriptions, Billing & Refund Policy",
-        "body": "The Service provides periodic subscription tiers and add-on capacity. All online payments and billing are securely handled by our Merchant of Record (MoR) and payment processing partner, Waffo Pancake, supporting major credit cards and local payment methods. Subscriptions recur on designated billing intervals and can be cancelled at any time through the client or support channels. Upon cancellation, your access remains active until the end of the current billing cycle. [Refund Policy]: Due to the immediate delivery nature of digital software and cloud AI compute, consumed capacity is generally non-refundable. Full or partial refunds are granted in the following cases: (1) First-time subscribers may request a full refund within 7 days of their initial purchase provided the plan's core quota has not been substantially consumed; (2) Duplicate charges resulting from billing errors will be refunded in full; (3) Verified prolonged service disruptions exceeding 72 hours caused by our infrastructure will receive pro-rata refunds or plan extensions. To request a refund, please contact support@instarmony.com with your account email and transaction ID. We acknowledge requests within 2 business days and process eligible refunds to the original payment method within 5–10 business days. [Risk Control Exception]: Accounts terminated due to payment fraud, chargeback abuse, promotion exploitation, reverse engineering, or risk control violations are strictly ineligible for refunds (see Section 5)."
+        "body": "The Service provides periodic subscription tiers and add-on capacity. All online payments and billing are securely handled by our Merchant of Record (MoR) and payment processing partner, Waffo Pancake, supporting major credit cards and local payment methods. Subscriptions recur on designated billing intervals and can be cancelled at any time through the client or support channels. Upon cancellation, your access remains active until the end of the current billing cycle. [Refund Policy]: Due to the immediate delivery nature of digital software and cloud AI compute, consumed capacity is generally non-refundable. Full or partial refunds are granted in the following cases: (1) First-time subscribers may request a full refund within 7 days of their initial purchase provided the plan's core quota has not been substantially consumed; (2) Duplicate charges resulting from billing errors will be refunded in full; (3) Verified prolonged service disruptions exceeding 72 hours caused by our infrastructure will receive pro-rata refunds or plan extensions. To request a refund, please contact support@instarmony.com with your account email and transaction ID. We acknowledge requests within 2 business days and process eligible refunds to the original payment method within 5–10 business days. [Risk Control Exception]: Accounts suspended, terminated, or deleted due to payment fraud, chargeback abuse, promotion exploitation, reverse engineering, core-logic bypass or tampering, or risk control violations are strictly ineligible for refunds (see Sections 5 and 6)."
       },
       {
         "title": "4. Acceptable Use Policy (AUP), Moderation & Reporting",
@@ -1174,19 +1185,31 @@
         "body": "To safeguard service availability, data security, and platform stability for all legitimate users, Instarmony maintains rigorous automated security risk control and audit mechanisms. Users are strictly prohibited from engaging in any fraudulent, abusive, or malicious activities, including but not limited to: (1) Fraudulent Payment & Chargeback Abuse: Utilizing stolen or unauthorized payment credentials, forged transactions, fraudulent chargebacks, or unauthorized payment methods; (2) Promotion & Discount Abuse: Exploiting introductory discounts, coupons, promo codes, or promotional perks through multi-accounting, automated script registration, or false identities; (3) Reverse Engineering & Cyberattacks: Decompiling, reverse engineering, disassembling, unauthorized endpoint probing, vulnerability fuzzing, data scraping, SQL/command injection, credential stuffing, or denial-of-service (DDoS) attacks targeting our clients, communication protocols, or backend APIs; (4) Malformed Requests & Rate Flooding: Utilizing unauthorized third-party bot clients, automated scripts to flood APIs, or intentionally submitting malformed, unreasonable, or corrupted payloads to disrupt server operations. [Enforcement & Non-Refund Policy]: Upon detection and confirmation of such abuse through automated risk control or manual auditing, we reserve the right to immediately suspend or permanently terminate the account, revoke all device sessions, and forfeit all unused quota. Due to security compliance and damage mitigation, any account terminated for fraud, promotion abuse, reverse engineering, or cyberattacks is strictly ineligible for any refund. [Appeal Procedure]: We respect legitimate user rights. If you believe your account was flagged or terminated in error, you may submit a formal appeal to support@instarmony.com within fifteen (15) calendar days from the enforcement date, including your account details, transaction receipts, and explanatory statement. Our compliance team will conduct an independent review and respond within 3 business days."
       },
       {
-        "title": "6. Voice Sample Authorization",
+        "title": "6. Extensions, Core Integrity & Prohibited Bypass Practices",
+        "body": "To protect user data security, safeguard Instarmony's and Sholarel's trade secrets, and uphold the integrity and reputation of the Service, Sholarel permits users and community developers to build visual CSS customizations and bounded auxiliary features strictly through our official isolated extension mechanism, callbacks/timers, and public Extension SDK without interfering with normal operation of the host application. Using extensions, plugins, local bridges, proxies, scripts, or modified clients to hollow out, hijack, or undermine Sholarel's core architecture is strictly prohibited:",
+        "items": [
+          "No Hollowing Out or Replacing the Cognitive Core: You may not connect external LLM or third-party APIs back into Sholarel, hijack core requests, or replace or bypass Sholarel's built-in inference routing, core chat workflow, or safety moderation logic.",
+          "No Disabling, Replacing, or Unauthorized Export of the Internal Memory System: Sholarel's built-in memory system must remain continuously enabled and governed by platform logic. You may not disable, bypass, or substitute an external memory store for the built-in memory system, nor conduct unauthorized extraction, scraping, or bulk export of internal memory records, system prompts, or routing policies while export APIs are not publicly offered.",
+          "No Bypassing Authentication, Billing Gates, or Security Warnings: You may not bypass, tamper with, or forge account login authentication, device authorization, subscription tier checks, or compute quota enforcement, nor use custom CSS, injected scripts, or modified clients to hide, obscure, or disable security risk warnings, permission prompts, or protected system interfaces.",
+          "No Breaking Sandbox Isolation or Calling Host Core Modules Directly: Extensions must operate strictly within sandbox isolation via official SDK callbacks and timers. You may not escape the extension sandbox, directly invoke or interfere with internal host application modules, access unauthorized host/network/storage APIs, or create or distribute malicious extensions or extensions impersonating official Sholarel modules.",
+          "No Abusing Local Bridges to Exfiltrate Credentials or User Data: You may not misuse local bridge channels (including the Sholarel Body Protocol v1 or local MCP servers) to transmit local pairing tokens, authentication credentials, chat histories, or user private data to non-loopback third-party servers or unauthorized recipients.",
+          "Enforcement Penalties & Judicial Escalation: Depending on the severity, scope, intent, and impact of a violation, Instarmony reserves the right to impose escalating enforcement measures, including formal warnings, restricting or revoking extension and feature access, service suspension, permanent account ban, and complete account and data deletion (with no refund of paid fees or unused quota). For severe violations involving trade secret misappropriation, interference with computer information systems, unauthorized access to or leakage of user data, or serious reputational or financial harm, we reserve the right to preserve evidence, report the matter to judicial or law enforcement authorities, and pursue full civil and criminal remedies."
+        ]
+      },
+      {
+        "title": "7. Voice Sample Authorization",
         "body": "When using personalized voice cloning or voice synthesis features, you affirm that any uploaded audio samples are of your own voice or that you possess explicit, documented permission from the rightful owner. Unauthorized voice mimicry is strictly prohibited. Voice data is used exclusively to generate synthesized speech for your account, and you may revoke authorization and request deletion of your voice data."
       },
       {
-        "title": "7. Desktop Automation & System Permissions",
+        "title": "8. Desktop Automation & System Permissions",
         "body": "Sholarel desktop editions include SubAgent capabilities (such as web browsing and local workflow execution). All deep operating system interactions adhere to explicit user consent and visibility, featuring clear runtime permission toggles and revocation options. Automations operate strictly within boundaries defined by the user, who remains responsible for actions initiated through external workflows."
       },
       {
-        "title": "8. Intellectual Property & Output Ownership",
+        "title": "9. Intellectual Property & Output Ownership",
         "body": "All software, user interfaces, 3D character assets (including the Fea canonical character), trademarks, and branding are the intellectual property of Instarmony and its licensors. Subject to your compliance with these Terms, content generated through your lawful use of the Service is owned by you to the fullest extent permitted by applicable law, and you may use it for lawful personal or commercial purposes."
       },
       {
-        "title": "9. Revisions, Governing Law & Contact",
+        "title": "10. Revisions, Governing Law & Contact",
         "body": "We reserve the right to modify these Terms. Material changes will be communicated via in-app notices or email at least 14 days before taking effect. For support, billing inquiries, or refund requests, please contact us at support@instarmony.com. To report prohibited content or violations, email report@instarmony.com. Operating organization: Instarmony. Any dispute arising from or relating to these Terms shall first be resolved through good-faith consultation; if unresolved, either party may bring the matter before a court of competent jurisdiction in accordance with applicable law, without limiting any mandatory consumer rights available under the laws of your residence."
       }
     ],
@@ -1275,19 +1298,19 @@
       "label": "On the desktop",
       "h2a": "While you work,",
       "h2b": "**{name}** sits at the edge of your screen.",
-      "lede": "On Windows, {name} is a floating 3D (VRM) or Live2D character on your desktop. Coding, essays, a show — ⟨she|he⟩’s in the corner of your eye, and you never have to switch windows to talk.",
+      "lede": "On Windows, {name} floats beside your work as a 3D (VRM), Live2D, or Bongo Cat companion — and can also link with external desktop companions via extensions. Coding, writing, or watching a show, ⟨she|he⟩ stays quietly at the edge of view without forcing you to switch windows.",
       "points": [
         {
-          "t": "Always on top",
-          "d": "The desktop companion floats above other windows instead of getting buried."
+          "t": "Always on top, never in the way",
+          "d": "Float above other windows with hover-dodge and click-through; the desktop app uses borderless window controls and the Archival Cotton paper UI."
         },
         {
-          "t": "Your size",
-          "d": "Scale the floating window in Settings so it takes exactly the space you want."
+          "t": "Your look and extensions",
+          "d": "Supports VRM, Live2D, Bongo Cat, and external companion extensions, plus custom window scaling and 5 themes."
         },
         {
           "t": "Hover to type",
-          "d": "Turn on the pinned input box and just rest your cursor on {name} to start typing."
+          "d": "Turn on the pinned input box and rest your cursor on {name} to type right away, or jump back to the main window anytime."
         }
       ],
       "artAlt": "Illustration: {name} sitting on a monitor at night",
@@ -1332,12 +1355,13 @@
         "more": {
           "title": "And more",
           "chips": [
+            "5 Archival Cotton themes",
             "Voice & video calls",
-            "Call subtitles",
-            "Focus cabin",
-            "Mood notes",
-            "Growth & mini-games",
-            "QQ / WeChat bridge (experimental)"
+            "Listen Together",
+            "Decision Studio",
+            "Daily Starlight perks",
+            "Focus Cabin & mood log",
+            "External companion bridge"
           ]
         }
       }
@@ -1346,61 +1370,61 @@
       "label": "Consent",
       "h2a": "Until you say yes,",
       "h2b": "**{name}** sees nothing.",
-      "lede": "Looking at your screen, taking a photo, sending notifications — each of these asks you first.",
-      "cardAlt": "Consent dialog asking whether to allow proactive screen viewing and photos",
+      "lede": "Screen assistance, camera, offline push — sensitive permissions are isolated and opt-in by default.",
+      "cardAlt": "Consent dialog: Allow Screen Assistance? Explicitly screen-only and never opens the camera.",
       "cardNote": "The consent dialog in the app (real screen, Chinese UI)",
       "points": [
         {
-          "t": "Asks before looking",
-          "d": "The first time {name} wants to look at your screen or take a photo, a dialog asks you. Until you allow it, no image is captured."
+          "t": "Ask first, screen & camera separated",
+          "d": "Screen Assistance asks before the first glance and never opens your camera. Proactive camera is a separate opt-in switch (off by default) using text-only notices without saving or showing photos."
         },
         {
           "t": "No means no",
-          "d": "Choose Off and it may ask once more after 7 days; decline again and it won’t ask again. Turn it back on anytime in Settings → Calls & Vision."
+          "d": "Choose Not now to keep it off; it may ask once more after 7 days only when needed, and stops if declined again. Toggle anytime in Settings → Calls & Vision."
         },
         {
           "t": "Notifications, too",
           "d": "Offline push turns on only after you agree, and can be switched off in Settings → Offline push."
         },
         {
-          "t": "We don’t sell data",
-          "d": "Enforced HTTPS & HSTS encryption and minimum necessity. Unless you opt in to a data sharing program, Instarmony won’t use private chats to train models or sell your personal data."
+          "t": "Transparent memory, no data sales",
+          "d": "View, edit, or delete your long-term memories anytime. Enforced HTTPS & HSTS encryption; private chats are never sold or used to train models by default."
         }
       ],
       "link": "How we treat your data →"
     },
     "log": {
       "label": "Shipping",
-      "h2a": "First week of public beta:",
-      "h2b": "a release **every day**.",
-      "lede": "Sholarel opened its public beta on 1 November. These are the latest updates — not a roadmap, things already in the app.",
+      "h2a": "Since public beta opened,",
+      "h2b": "shipping **every week**.",
+      "lede": "Sholarel opened public beta on 1 November 2026 and has iterated continuously through v3.8. Below syncs directly from our latest release notes — not a roadmap, things already live in the app.",
       "releaseLabel": "Current",
       "link": "Full changelog →",
       "items": [
         {
-          "v": "3.0.18",
-          "d": "Nov 6",
-          "t": "Android incremental updates now show progress, and tell you which step failed if one does. Journal home tidy-ups."
+          "v": "3.8.0",
+          "d": "Dec 8",
+          "t": "Long-Term Memory Upgrade, Daily Starlight & Refreshed Settings: sharper recall of details, photos, and voice notes; Daily Starlight & 72h welcome experience; flat Settings and external companion integrations."
         },
         {
-          "v": "3.0.17",
-          "d": "Nov 5",
-          "t": "Image and video attachments open or download right from the chat; better memory recall; a paper texture on the home screen."
+          "v": "3.7.5",
+          "d": "Dec 6",
+          "t": "Continuous History & Safer Hold-to-Talk: smoother scrollback without skipping dates, cleaner recurring alarms, and safer slide-up cancel for voice recording."
         },
         {
-          "v": "3.0.15–16",
-          "d": "Nov 4",
-          "t": "Starts in about 4 seconds and resumes faster; audio, video and push improvements; Android incremental updates from 3.0.16."
+          "v": "3.7.4",
+          "d": "Dec 5",
+          "t": "No More Unwanted Bundles of Life Items: ordinary chats no longer trigger unintended todos, habits, or alarms."
         },
         {
-          "v": "3.0.14",
-          "d": "Nov 3",
-          "t": "Steadier attachments and proactive messages; reset your password inside the app."
+          "v": "3.7.3",
+          "d": "Dec 5",
+          "t": "More Reliable AI Todo Undo & Lighter Life Feed: on-demand sticker loading and retry states for Journal & Explore."
         },
         {
-          "v": "3.0.8",
-          "d": "Nov 2",
-          "t": "Fixed: the payment page sometimes didn’t open after tapping Upgrade."
+          "v": "3.7.2",
+          "d": "Dec 4",
+          "t": "In-App Release Notes, Life Feed Replies & Faster Search: much faster chat search, sticker comments, and Android gesture-bar polish."
         }
       ]
     },
@@ -1490,9 +1514,15 @@
       "offLabel": "Where to turn it off",
       "items": [
         {
-          "t": "Proactive screen look / photo",
-          "use": "Lets ⟨her|him⟩ glance at what you’re doing at the right moment and pick up the thread.",
-          "def": "Asks before the first time. Choose Off and it may ask once more after 7 days; decline again and it stops asking.",
+          "t": "Screen Assistance",
+          "use": "Lets ⟨her|him⟩ glance at your screen when context helps answer or follow up (strictly screen-only; never opens the camera).",
+          "def": "Off by default; asks once before the first look. Choose Not now and it may ask once more after 7 days; decline again and it stops asking.",
+          "off": "Settings → Calls & Vision"
+        },
+        {
+          "t": "Proactive camera (high sensitivity)",
+          "use": "Only when manually enabled; responds with text-only notices without ever saving or displaying photos, with one-tap mute.",
+          "def": "Off by default and never auto-prompted.",
           "off": "Settings → Calls & Vision"
         },
         {
@@ -1514,17 +1544,17 @@
           "off": "Can be deleted; corresponding records are erased upon deletion"
         }
       ],
-      "shotAlt": "The consent dialog in the app, asking before any proactive screen look or photo",
+      "shotAlt": "In-app Screen Assistance consent dialog stating it is strictly screen-only and never opens the camera",
       "consent": {
-        "title": "Allow Sholarel to look at your screen / take a photo?",
-        "body": "Your companion wants to take a look at your screen or snap a photo, then follow up with a proactive message. It will not capture anything until you allow it.",
+        "title": "Allow Screen Assistance?",
+        "body": "Your companion wants to glance at your current screen to give more relevant help. Nothing is captured until you allow it (this switch is screen-only and never opens your camera).",
         "points": [
-          "Screen contents may include private information",
-          "This will use your device camera to take one photo"
+          "Screen contents may include private info; turn it off anytime in Settings → Calls & Vision",
+          "Proactive camera capture is a separate high-sensitivity switch, off by default"
         ],
-        "fine": "Choosing “Close” pauses this ability. It may ask again in 7 days, and will not ask again if you decline then. You can turn it back on anytime in Settings → Calls & Vision.",
-        "deny": "Close",
-        "allow": "Allow"
+        "fine": "Choosing “Not now” keeps it off. It may ask once more after 7 days only when needed; decline again and it won’t ask again.",
+        "deny": "Not now",
+        "allow": "Allow Screen Assistance"
       }
     },
     "pay": {
@@ -1590,8 +1620,8 @@
     "lede": "Sholarel opened to everyone on November 1, 2026. Below is every update worth mentioning since then; purely behind-the-scenes changes aren’t listed.",
     "spanLabel": "Since public beta",
     "spanFrom": "3.0.0",
-    "spanTo": "3.0.18",
-    "spanDates": "Nov 1 → Nov 6",
+    "spanTo": "3.8.0",
+    "spanDates": "Nov 1 → Dec 8",
     "latestLabel": "Latest",
     "startTag": "Public beta opens",
     "days": [
@@ -1717,10 +1747,10 @@
       },
       {
         "q": "Where do I report a problem?",
-        "a": "Open a GitHub issue or write to support@instarmony.com. Including your version number and a screenshot helps us find it faster."
+        "a": "The fastest way is Settings → Help & Support inside the app (with an optional sanitized diagnostic snapshot and instant ticket ID), or email support@instarmony.com with your app version and a screenshot."
       }
     ],
-    "issues": "Send feedback on GitHub →",
+    "issues": "Send feedback →",
     "cta": {
       "h2": "The latest version is ready to install.",
       "lede": "Full apps on Windows & Android, plus Web Sholarel Lite for HarmonyOS NEXT, iOS, macOS, and Linux."
@@ -1957,13 +1987,13 @@
       },
       {
         "cat": "character",
-        "q": "Which platforms are supported? What about HarmonyOS NEXT, iOS, macOS, or Linux?",
-        "a": "Sholarel now supports every platform via the web: install the full native version on Windows 10 / 11 (64-bit) and Android 7.0+ (arm64); on new Huawei devices (HarmonyOS NEXT), iOS, macOS, Linux, or any other system, open Web Sholarel Lite (web.sholarel.instarmony.com) directly in your browser with full cloud account sync."
+        "q": "How do Fea and Ael differ? Can I customize their look and voice?",
+        "a": "Fea is warm, observant, and fond of shared journaling; Ael is calm, structured, and action-oriented. Both share the exact same memory and capabilities. You can switch between them anytime, rename them, import custom VRM 3D / Live2D / Bongo Cat avatars, pick from 5 themes, or clone a custom voice on higher plans."
       },
       {
         "cat": "device",
-        "q": "What operating systems are supported? What about macOS and iOS?",
-        "a": "Currently, the public beta supports Windows 10 / 11 (64-bit) and Android 7.0+ (64-bit arm64). Web client access is available via closed invitation. Dedicated macOS and iOS versions are on our roadmap and will be released in future milestones."
+        "q": "Which platforms are supported? What about HarmonyOS NEXT, iOS, macOS, or Linux?",
+        "a": "Sholarel covers every platform: install full native apps on Windows 10 / 11 (64-bit) and Android 7.0+ (arm64), or open Sholarel Lite (web.sholarel.instarmony.com) directly in any modern browser on HarmonyOS NEXT, iOS, iPad, macOS, and Linux (with Add to Home Screen support). One account syncs across all devices, and invite codes are no longer required."
       },
       {
         "cat": "device",

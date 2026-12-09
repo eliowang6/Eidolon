@@ -75,7 +75,7 @@ const config: Config = {
   url: process.env.DOCS_URL ?? 'https://sholarel.instarmony.com',
   baseUrl: process.env.DOCS_BASE_URL ?? '/docs/',
 
-  organizationName: 'eliowang6',
+  organizationName: 'instarmony',
   projectName: 'Sholarel',
 
   onBrokenLinks: 'throw',
@@ -112,8 +112,6 @@ const config: Config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          editUrl:
-            'https://github.com/eliowang6/Eidolon/tree/main/eidolon_github/docs/',
           showLastUpdateAuthor: false,
           showLastUpdateTime: false,
         },
@@ -169,8 +167,8 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://github.com/eliowang6/Eidolon',
-          label: 'GitHub',
+          href: 'https://sholarel.instarmony.com/',
+          label: '官网',
           position: 'right',
         },
         {
@@ -207,10 +205,6 @@ const config: Config = {
               label: 'Discord',
               href: 'https://discord.gg/nKMe6vrkZD',
             },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/eliowang6/Eidolon',
-            },
           ],
         },
         {
@@ -227,10 +221,6 @@ const config: Config = {
             {
               label: '登录 / 注册',
               href: 'https://sholarel.instarmony.com/login.html',
-            },
-            {
-              label: 'Bilibili',
-              href: 'https://space.bilibili.com/520926548',
             },
           ],
         },

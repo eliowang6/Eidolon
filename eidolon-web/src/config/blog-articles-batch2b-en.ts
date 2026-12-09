@@ -327,7 +327,7 @@ export const ARTICLES_BATCH2B_EN: Record<string, ArticleData> = {
               'Symbiosis (Ω) & Fable (✦)',
               '$899 / $2,899 (¥5,998 / ¥19,998)',
               'Omniscience / Singularity · 420× / 1,450× Echo · Custom voice',
-              'Power users wanting flagship writing, massive allowances, custom voice, and direct founder access on Fable',
+              'Power users wanting flagship writing, massive allowances, custom voice, and dedicated one-on-one team support on Fable',
             ],
           ],
         },

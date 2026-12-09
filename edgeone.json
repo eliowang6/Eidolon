@@ -11,18 +11,43 @@
       "statusCode": 301
     },
     {
+      "source": "/team",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/elio",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/elio/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/elio/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/team/eli0wang6",
-      "destination": "/team/elio/",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/team/eli0wang6/",
-      "destination": "/team/elio/",
+      "destination": "/",
       "statusCode": 301
     },
     {
       "source": "/team/eli0wang6/index.html",
-      "destination": "/team/elio/",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -73,6 +98,26 @@
     {
       "source": "/eidolon/pricing.html",
       "destination": "https://sholarel.instarmony.com/pricing.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "https://sholarel.instarmony.com/terms.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/terms",
+      "destination": "https://sholarel.instarmony.com/en/terms.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy",
+      "destination": "https://sholarel.instarmony.com/privacy.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "https://sholarel.instarmony.com/en/privacy.html",
       "statusCode": 301
     },
     {

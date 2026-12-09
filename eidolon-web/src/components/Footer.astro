@@ -53,12 +53,12 @@ const p = (href: string) => localizePath(lang, href);
           <li><a href={p('/how-it-works.html')}>{f.trust}</a></li>
           <li><a href={localizeDocsPath(lang, SITE.docs.home)}>{f.docs}</a></li>
           <li><a href={p('/about.html')}>{f.about}</a></li>
-          <li><a href={SITE.social.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
       <div>
         <h2>{f.contact}</h2>
         <ul>
+          <li><a href={p(SITE.supportChat.path)} target="_blank" rel="noopener noreferrer">{f.liveSupport} ↗</a></li>
           <li><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></li>
           <li><a href="mailto:report@instarmony.com">{f.reportEmail}</a></li>
           <li><a href="mailto:privacy@instarmony.com">{f.privacyEmail}</a></li>

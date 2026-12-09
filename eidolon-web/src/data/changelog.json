@@ -1,7 +1,38 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T05:22:00Z",
+  "updated_at": "2026-12-09T10:56:00Z",
   "releases": [
+    {
+      "version": "3.9.0",
+      "display_version": "3.9.0",
+      "date": "2026-12-09",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "9 国语言全面上线、活动通知中心与 24/7 在线支持",
+        "items": [
+          "支持 9 种语言与母语回复：新增繁体中文、日语、韩语、西班牙语、法语、德语、葡萄牙语并全面打磨英文界面，伙伴对话与内容生成也会优先跟随你选择的语言。",
+          "首页活动通知中心上线：首页顶栏新增通知入口，集中查看版本更新、重要公告与支持进度（支持未读提醒与直达跳转）；设置入口同步归位至「我们」页。",
+          "应用内 24/7 在线智能支持：设置页与通知中心新增在线客服入口，随时解答使用、订阅与排查问题，需要时可直接衔接人工支持。",
+          "更丰富的个性化扩展与安全守护：全新整理「扩展与技能」页面，支持安全导入与体验社区外观美化及轻量小工具扩展，并在启用本地扩展前提供清晰的风险确认。",
+          "修复热更新偶发卡顿：修复手机端更新时偶发停留在「正在安装更新」需手动重启的问题，现在更新完成后会自动刷新进入新版本。"
+        ]
+      },
+      "en": {
+        "title": "9 Languages, Activity Center & 24/7 In-App Support",
+        "items": [
+          "9 Languages & Native Replies: Added Traditional Chinese, Japanese, Korean, Spanish, French, German, and Portuguese alongside a polished English UI, with your companion preferring your chosen language across conversations.",
+          "Home Activity Center: Added a notification center in the Home top bar for announcements, release notes, and support updates with unread indicators; Settings moved cleanly to the Us page.",
+          "24/7 In-App Support: Added direct access to online support from Settings and the Activity Center for quick help with features, subscriptions, and troubleshooting.",
+          "Refreshed Extensions & Safety Prompts: Reorganized Extensions & Skills with support for safely trying community themes and lightweight extensions, plus clear confirmation dialogs before enabling local tools.",
+          "Smoother In-App Updates: Fixed an issue where mobile updates could stall on the installing screen; updates now finish and reload into the new version automatically."
+        ]
+      }
+    },
     {
       "version": "3.8.0",
       "display_version": "3.8.0",
