@@ -811,16 +811,18 @@
       "title": "Windows",
       "req": "Windows 10 / 11 · 64-bit",
       "desc": "Full desktop edition: Archival Cotton v7 UI, floating VRM / Live2D / Bongo Cat companion, external companion extensions, chat, real-time calls, journal, local tools, and deep explore.",
-      "cta": "Download for Windows",
-      "file": "EXE · about 230 MB",
-      "note": "Needs WebView2 — the installer adds it if it’s missing."
+      "cta": "Download Official Installer (Recommended)",
+      "file": "EXE · about 150 MB",
+      "note": "Needs WebView2 — the installer adds it if it’s missing.",
+      "storeCta": "Also on Microsoft Store",
+      "storeNote": "Verified on the official Microsoft Store — we still recommend the official installer above for faster updates."
     },
     "android": {
       "title": "Android",
       "req": "Android 7.0 or later · 64-bit (arm64)",
       "desc": "Full mobile edition: chat and calls on the go, with reminders and proactive messages in your notification bar.",
       "cta": "Download for Android",
-      "file": "APK · about 270 MB",
+      "file": "APK · about 190 MB",
       "note": "The first install asks you to allow apps from unknown sources. 32-bit devices aren’t supported yet."
     },
     "stepsLabel": "After install",
@@ -872,13 +874,13 @@
       ],
       [
         "Package",
-        "EXE, about 230 MB",
-        "APK, about 270 MB",
+        "Official EXE (recommended, ~150 MB) or Microsoft Store",
+        "APK, about 190 MB",
         "No download needed"
       ],
       [
         "Updates",
-        "In-app delta updates & seamless hot updates",
+        "Official EXE: in-app delta & hot updates; Store: Microsoft Store",
         "In-app incremental updates & non-intrusive hot updates",
         "Always up to date on load"
       ],
@@ -1498,7 +1500,7 @@
         {
           "id": "microsoft",
           "name": "Microsoft",
-          "role": "Azure · Store"
+          "role": "Azure · Microsoft Store"
         },
         {
           "id": "google",

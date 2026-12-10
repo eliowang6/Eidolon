@@ -6,6 +6,8 @@ export const SITE = {
   downloads: {
     // 主线路：storage 直链。中国大陆地区在前端自动切换至 ModelScope 国内优化线路。
     android: 'https://storage.instarmony.com/Sholarel_latest.apk',
+    // Microsoft Store 官方商店通道（辅助渠道，Windows 仍优先推荐官方 EXE 安装包）。
+    microsoftStore: 'https://apps.microsoft.com/detail/9NJD240KKLQ6',
   },
   // 备用线路：R2 直连域名，和主线路是同一个 bucket。主线路探测不通时自动切换。
   downloadsFallback: {

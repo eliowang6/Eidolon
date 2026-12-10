@@ -811,16 +811,18 @@
       "title": "Windows",
       "req": "Windows 10 / 11 · 64 位",
       "desc": "完整版桌面体验：原脉棉纸 v7 视觉、VRM / Live2D / Bongo Cat 悬浮桌宠、外接桌宠扩展、聊天、实时通话、手账、本地工具与深度探索。",
-      "cta": "下载 Windows 版",
-      "file": "EXE · 约 230 MB",
-      "note": "需要 WebView2；缺少时安装程序会自动补上。"
+      "cta": "下载官方安装包（推荐）",
+      "file": "EXE · 约 150 MB",
+      "note": "需要 WebView2；缺少时安装程序会自动补上。",
+      "storeCta": "也可通过 Microsoft Store 获取",
+      "storeNote": "已通过微软官方认证上架；日常更新更快、功能最及时仍推荐上方官方安装包。"
     },
     "android": {
       "title": "Android",
       "req": "Android 7.0 及以上 · 64 位（arm64）",
       "desc": "完整版移动体验：随身聊天和通话，提醒与主动消息直达系统通知栏。",
       "cta": "下载 Android 版",
-      "file": "APK · 约 270 MB",
+      "file": "APK · 约 190 MB",
       "note": "首次安装需要允许「安装未知来源应用」。暂不支持 32 位设备。"
     },
     "stepsLabel": "装好之后 / After install",
@@ -872,13 +874,13 @@
       ],
       [
         "安装包",
-        "EXE，约 230 MB",
-        "APK，约 270 MB",
+        "官方 EXE（推荐，约 150 MB）或 Microsoft Store",
+        "APK，约 190 MB",
         "免下载，打开即用"
       ],
       [
         "更新方式",
-        "App 内原生增量更新与静默前端热更",
+        "官方版：App 内增量与静默热更；商店版：Microsoft Store 托管",
         "App 内增量更新与非打断前端热更",
         "刷新即最新版"
       ],
@@ -1498,7 +1500,7 @@
         {
           "id": "microsoft",
           "name": "Microsoft",
-          "role": "Azure · Store"
+          "role": "Azure · 微软商店"
         },
         {
           "id": "google",

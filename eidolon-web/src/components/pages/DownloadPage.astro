@@ -71,6 +71,26 @@ const [, ...cols] = dp.tableHead;
             <a class="plat-backup" href={pf.fallback || pf.href} data-dl-backup data-dl-manifest={pf.manifest || undefined}>
               {dp.backupLink}
             </a>
+            {pf.key === 'windows' && (
+              <div class="plat-store-box">
+                <a
+                  class="plat-store-link"
+                  href={SITE.downloads.microsoftStore}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="plat-store-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="8.7" height="8.7" rx="0.7" />
+                    <rect x="12.8" y="2.5" width="8.7" height="8.7" rx="0.7" />
+                    <rect x="2.5" y="12.8" width="8.7" height="8.7" rx="0.7" />
+                    <rect x="12.8" y="12.8" width="8.7" height="8.7" rx="0.7" />
+                  </svg>
+                  <span>{dp.windows.storeCta}</span>
+                  <span class="plat-store-arrow" aria-hidden="true">↗</span>
+                </a>
+                <p class="plat-store-note">{dp.windows.storeNote}</p>
+              </div>
+            )}
           </div>
           <div class="plat-stage" aria-hidden="true">
             {pf.key === 'windows' ? (
@@ -331,6 +351,50 @@ const [, ...cols] = dp.tableHead;
   .plat-backup:hover {
     color: var(--ink);
     border-bottom-color: var(--ink);
+  }
+  .plat-store-box {
+    margin-top: 16px;
+    padding-top: 14px;
+    width: 100%;
+    border-top: 1px solid rgba(238, 240, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .plat-store-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(238, 240, 255, 0.2);
+    transition:
+      background var(--t-fast) var(--ease),
+      border-color var(--t-fast) var(--ease),
+      transform var(--t-fast) var(--ease);
+  }
+  .plat-store-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(238, 240, 255, 0.38);
+    transform: translateY(-1px);
+  }
+  .plat-store-ico {
+    flex-shrink: 0;
+    opacity: 0.92;
+  }
+  .plat-store-arrow {
+    font-size: 12px;
+    opacity: 0.72;
+  }
+  .plat-store-note {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-3);
   }
   .plat--web {
     grid-column: 1 / -1;
