@@ -171,7 +171,13 @@
     "useCases": "Use Cases",
     "blog": "Blog & Insights",
     "webLite": "Web Sholarel Lite",
-    "liveSupport": "Live AI Support"
+    "liveSupport": "Live AI Support",
+    "community": "Community",
+    "qqGroup": "Official QQ group",
+    "wechatOfficial": "WeChat official account",
+    "wechatOfficialNote": "Search the name in WeChat to follow",
+    "xiaohongshu": "Xiaohongshu (RED)",
+    "discord": "Discord community"
   },
   "featuresPage": {
     "label": "Features",
@@ -972,15 +978,15 @@
       "h2": "Get in touch",
       "cards": [
         {
-          "k": "inapp",
+          "k": "inAppSupport",
           "t": "In-App Help & Support (Recommended)",
-          "d": "Open Settings → Help & Support inside Sholarel to attach an optional sanitized diagnostic snapshot and receive an instant SHL- ticket ID with email updates.",
-          "link": "Open Sholarel Web"
+          "d": "Open Settings → Help & Support inside Sholarel to attach a sanitized diagnostic snapshot and receive an automatic SHL- ticket ID. Live hours: daily 10:00–21:00 (UTC+8); overnight tickets are auto-queued for next-day priority.",
+          "link": "Open Sholarel Web App"
         },
         {
           "k": "support",
           "t": "Support Email",
-          "d": "For login trouble, billing, or refund requests. Live support runs daily 10:00–21:00 (UTC+8); typical replies within 1–2 working days.",
+          "d": "Account, billing, refund, or sign-in issues (daily 10:00–21:00 UTC+8; billing/login within 1 working day, general issues 1–2 working days).",
           "link": "support@instarmony.com"
         },
         {
@@ -1480,6 +1486,124 @@
     "cta": {
       "h2": "Install Sholarel. Let **{name}** say hello.",
       "lede": "Download for Windows or Android — new accounts can claim a limited 72-hour Welcome Preview, or start a plan right here on the web."
+    },
+    "ecosystem": {
+      "label": "Ecosystem",
+      "h2a": "Powered by **35+** global builders,",
+      "h2b": "from cloud giants to frontier labs.",
+      "lede": "Across cloud compute, multimodal AI, global payments, real-time audio, and observability — uniting foundational platforms from Microsoft, Google, Cloudflare, Alibaba Cloud, and Tencent Cloud with specialized frontier labs and agile startups behind every second of Sholarel.",
+      "tier1Label": "Global Giants & Core Platforms",
+      "tier2Label": "Frontier AI Labs, Cloud Infrastructure & Specialized Startups",
+      "flagships": [
+        {
+          "id": "microsoft",
+          "name": "Microsoft",
+          "role": "Azure · Store"
+        },
+        {
+          "id": "google",
+          "name": "Google",
+          "role": "Gemini · Cloud"
+        },
+        {
+          "id": "apple",
+          "name": "Apple",
+          "role": "Apple Pay"
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare",
+          "role": "DNS · R2 · Edge"
+        },
+        {
+          "id": "alibaba",
+          "name": "Alibaba Cloud",
+          "role": "DashScope · RTC"
+        },
+        {
+          "id": "tencent",
+          "name": "Tencent Cloud",
+          "role": "EdgeOne · WeChat"
+        },
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "role": "Claude Models"
+        },
+        {
+          "id": "bytedance",
+          "name": "ByteDance",
+          "role": "Volcengine · Doubao"
+        },
+        {
+          "id": "alipay",
+          "name": "Alipay",
+          "role": "Ant Group Pay"
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "role": "Reasoning Models"
+        },
+        {
+          "id": "mongodb",
+          "name": "MongoDB",
+          "role": "Voyage AI Rerank"
+        },
+        {
+          "id": "discord",
+          "name": "Discord",
+          "role": "Global Community"
+        }
+      ],
+      "ecosystemRowA": [
+        "Sentry Observability",
+        "Vercel AI Gateway",
+        "Groq Low-Latency ASR",
+        "OpenRouter",
+        "fal.ai Voice Cloud",
+        "SenseTime",
+        "Inworld AI",
+        "Exa Search",
+        "Tavily MCP",
+        "H Company",
+        "ModelScope",
+        "TeamoRouter",
+        "GeminiGen"
+      ],
+      "ecosystemRowB": [
+        "GitHub",
+        "Let's Encrypt",
+        "Brevo Email",
+        "Waffo Global MoR",
+        "Northflank PaaS",
+        "AMap Geolocation",
+        "JPush Delivery",
+        "QWeather",
+        "BOOTH (pixiv)",
+        "itch.io",
+        "Uptodown",
+        "Open-Meteo",
+        "CNB"
+      ],
+      "stats": [
+        {
+          "v": "35+",
+          "k": "Global technology platforms"
+        },
+        {
+          "v": "Multi-Cloud",
+          "k": "Cross-region compute & edge"
+        },
+        {
+          "v": "10+",
+          "k": "Frontier AI & voice engines"
+        },
+        {
+          "v": "End-to-End",
+          "k": "Payments, TLS & distribution"
+        }
+      ]
     }
   },
   "trustPage": {

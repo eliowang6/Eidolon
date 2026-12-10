@@ -1,5 +1,6 @@
 ---
 import CtaBand from '../CtaBand.astro';
+import EcosystemBand from '../EcosystemBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import Faq from '../Faq.astro';
 import Infinity from '../Infinity.astro';
@@ -318,6 +319,8 @@ const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
     </ol>
   </div>
 </section>
+
+<EcosystemBand lang={lang} />
 
 <!-- ── 7 · plans ───────────────────────────────────────────────── -->
 <section class="section section--paper2 plans" aria-labelledby="plans-h">

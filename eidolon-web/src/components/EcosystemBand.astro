@@ -1,0 +1,364 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import { pr, prPlain, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const e = t(lang).home.ecosystem;
+
+type FlagshipItem = {
+  id: string;
+  name: string;
+  role: string;
+};
+
+const flagshipIcons: Record<string, string> = {
+  microsoft:
+    '<rect x="2.5" y="2.5" width="8.7" height="8.7" rx="0.7"/><rect x="12.8" y="2.5" width="8.7" height="8.7" rx="0.7"/><rect x="2.5" y="12.8" width="8.7" height="8.7" rx="0.7"/><rect x="12.8" y="12.8" width="8.7" height="8.7" rx="0.7"/>',
+  google:
+    '<path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/>',
+  apple:
+    '<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>',
+  cloudflare:
+    '<path d="M16.509 16.906c.15-.524.093-1.01-.158-1.367-.23-.326-.614-.517-1.08-.54l-8.803-.113a.17.17 0 0 1-.142-.076.178.178 0 0 1-.017-.158.234.234 0 0 1 .206-.156l8.884-.114c1.055-.048 2.198-.903 2.598-1.946l.507-1.325a.357.357 0 0 0 .016-.197C17.939 8.327 15.595 6.38 12.79 6.38c-2.596 0-4.797 1.674-5.587 4a2.658 2.658 0 0 0-1.855-.518c-1.246.124-2.248 1.125-2.372 2.37a2.71 2.71 0 0 0 .07.94A3.75 3.75 0 0 0 0 16.84c0 .18.014.357.04.53a.246.246 0 0 0 .243.208h15.79a.304.304 0 0 0 .294-.22l.142-.452zM19.29 11.462c-.082 0-.164.002-.245.006a.193.193 0 0 0-.176.14l-.346 1.195c-.15.524-.093 1.009.158 1.367.23.326.614.517 1.08.54l1.878.113c.057.003.11.033.141.076a.178.178 0 0 1 .017.158.234.234 0 0 1-.205.156l-1.954.114c-1.06.049-2.203.903-2.603 1.946l-.141.368a.143.143 0 0 0 .128.197h6.72a.24.24 0 0 0 .234-.173 4.86 4.86 0 0 0 .19-1.347c0-2.681-2.186-4.856-4.876-4.856z"/>',
+  alibaba:
+    '<path d="M5.12 5.4A5.12 5.12 0 0 0 0 10.52v2.96A5.12 5.12 0 0 0 5.12 18.6h2.86l-.96-2.4H5.12a2.72 2.72 0 0 1-2.72-2.72v-2.96A2.72 2.72 0 0 1 5.12 7.8h1.9l.96-2.4H5.12zm13.76 0h-2.86l.96 2.4h1.9a2.72 2.72 0 0 1 2.72 2.72v2.96a2.72 2.72 0 0 1-2.72 2.72h-1.9l-.96 2.4h2.86A5.12 5.12 0 0 0 24 13.48v-2.96A5.12 5.12 0 0 0 18.88 5.4zM8.5 10.8h7v2.4h-7v-2.4z"/>',
+  tencent:
+    '<path d="M18.6 10.6A5.8 5.8 0 0 0 7.45 8.85a4.6 4.6 0 0 0 .45 9.15h10.3a4.2 4.2 0 0 0 .4-7.4zm-6.9 4.9H8.1a2.1 2.1 0 0 1-.1-4.2c.38 0 .74.1 1.05.28l.68.4.25-.74A3.3 3.3 0 0 1 16.3 11l.14.84.84.12a1.8 1.8 0 0 1-.26 3.54h-5.32z"/>',
+  anthropic:
+    '<path d="M17.304 3.541h-3.672l6.696 16.918H24Zm-10.608 0L0 20.459h3.744l1.37-3.553h7.005l1.369 3.553h3.744L10.536 3.541Zm-.371 10.223L8.616 7.82l2.291 5.945Z"/>',
+  bytedance:
+    '<path d="M19.877 1.82 24 3.044v17.912l-4.123 1.225V1.82zm-5.41 7.213 4.122 1.224v9.69l-4.122 1.224V9.033zm-5.411 2.66 4.122 1.224v7.03l-4.122 1.224v-9.478zM3.645 4.48 7.767 5.704v13.252l-4.122 1.224V4.48z"/>',
+  alipay:
+    '<path d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2zm8.4 4.2h-1.8v1.9H6.8v1.45h4.3v1.45H7.6v1.4h6.8c-.45 1.15-1.15 2.2-2.05 3.05-1.45-.58-2.95-.95-4.1-.95-1.75 0-2.85.85-2.85 2.1 0 1.25 1.1 2.05 2.85 2.05 1.85 0 3.65-.9 5.1-2.25 1.75.78 3.65 1.75 5.45 2.75l.9-1.55c-1.7-.92-3.45-1.8-5.15-2.52 1.05-1.2 1.82-2.62 2.25-4.18h1.3V11H12.9V9.55h4.3V8.1h-4.3V6.2zm-4.55 9.65c.85 0 1.85.25 2.9.68-.98.75-2.05 1.22-3.05 1.22-.95 0-1.45-.38-1.45-.95 0-.58.55-.95 1.6-.95z"/>',
+  deepseek:
+    '<path d="M19.8 6.4c-1.2-.2-2.3.3-3.1 1.1-.6-.9-1.7-1.6-3.1-1.9-3.9-.8-8.1 1.4-9.6 5.1-.5 1.3-.6 2.8-.2 4.2-.8.3-1.5.9-1.8 1.7 1.2.3 2.5.1 3.4-.5 1.6 1.7 4 2.7 6.8 2.7 4.7 0 8.5-3.2 9.1-7.4.2-1.2-.1-2.4-.7-3.4.5-.5.9-1.1 1.1-1.8-.6.1-1.3.1-1.9.2zm-7.3 9.7c-2.6 0-4.7-1.5-5.3-3.6 1.5.7 3.4.9 5.2.5 1.4-.3 2.5-1 3.4-1.9-.1 2.8-1.5 5-3.3 5zm4.1-5.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/>',
+  mongodb:
+    '<path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/>',
+  discord:
+    '<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>',
+};
+
+const flagships: FlagshipItem[] = e.flagships;
+const rowA: string[] = e.ecosystemRowA;
+const rowB: string[] = e.ecosystemRowB;
+---
+
+<section class="eco-wrap" aria-labelledby="eco-h">
+  <div class="eco band-night stars">
+    <div class="container">
+      <div class="eco-head reveal">
+        <div class="eco-title-col">
+          <Eyebrow text={e.label} />
+          <h2 id="eco-h">
+            <Fragment set:html={prPlain(e.h2a)} /><br />
+            <Fragment set:html={prPlain(e.h2b)} />
+          </h2>
+        </div>
+        <p class="eco-lede" set:html={pr(e.lede)} />
+      </div>
+
+      <p class="eco-tier-label mono reveal" style="--i:1">{e.tier1Label}</p>
+      <ul class="eco-grid reveal" style="--i:2" aria-label={e.tier1Label}>
+        {
+          flagships.map((item) => (
+            <li class="eco-cell">
+              <span class="eco-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" set:html={flagshipIcons[item.id] ?? ''} />
+              </span>
+              <span class="eco-meta">
+                <span class="eco-name">{item.name}</span>
+                <span class="eco-role mono">{item.role}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="eco-ribbon-block reveal" style="--i:3">
+        <p class="eco-tier-label mono">{e.tier2Label}</p>
+        <div class="eco-marquee" aria-label={e.tier2Label}>
+          <div class="eco-track">
+            {[0, 1].map((dup) => (
+              <ul class="eco-row" aria-hidden={dup === 1 ? 'true' : undefined}>
+                {rowA.map((label) => (
+                  <li class="eco-pill">{label}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
+          <div class="eco-track eco-track--rev">
+            {[0, 1].map((dup) => (
+              <ul class="eco-row" aria-hidden={dup === 1 ? 'true' : undefined}>
+                {rowB.map((label) => (
+                  <li class="eco-pill">{label}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <dl class="eco-stats reveal" style="--i:4">
+        {
+          e.stats.map((st: { v: string; k: string }) => (
+            <div class="eco-stat">
+              <dt class="eco-stat-k">{st.k}</dt>
+              <dd class="eco-stat-v">{st.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eco-wrap {
+    padding: 0 clamp(8px, 1.4vw, 20px);
+  }
+  .eco {
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(28px, 3.4vw, 48px);
+    padding: clamp(44px, 5vw, 68px) 0 clamp(38px, 4.4vw, 58px);
+    background:
+      radial-gradient(46% 46% at 18% 12%, rgba(239, 143, 187, 0.14), transparent 72%),
+      radial-gradient(46% 52% at 86% 84%, rgba(110, 169, 242, 0.16), transparent 72%),
+      linear-gradient(180deg, var(--night) 0%, #131740 100%);
+  }
+
+  .eco-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 18px clamp(28px, 4vw, 64px);
+    align-items: end;
+    margin-bottom: 26px;
+  }
+  .eco-title-col h2 {
+    margin-top: 12px;
+    font-size: clamp(1.65rem, 1.15rem + 1.75vw, 2.5rem);
+    line-height: 1.18;
+    color: var(--night-text);
+  }
+  .eco-lede {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--night-dim);
+    text-wrap: pretty;
+    max-width: 44em;
+  }
+
+  .eco-tier-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--night-faint);
+    margin-bottom: 10px;
+  }
+
+  /* Flat architectural hairline matrix — zero nested cards */
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    background: rgba(238, 240, 255, 0.12);
+    border: 1px solid rgba(238, 240, 255, 0.12);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .eco-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 14px;
+    background: rgba(14, 17, 49, 0.92);
+    transition: background var(--t-fast) var(--ease);
+  }
+  .eco-cell:hover {
+    background: rgba(28, 34, 86, 0.92);
+  }
+  .eco-mark {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    color: rgba(238, 240, 255, 0.88);
+    transition: color var(--t-fast) var(--ease);
+  }
+  .eco-cell:hover .eco-mark {
+    color: #ffffff;
+  }
+  .eco-meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .eco-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--night-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .eco-role {
+    font-size: 10.5px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--night-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Dual-row subtle infinite ribbon */
+  .eco-ribbon-block {
+    margin-top: 22px;
+  }
+  .eco-marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+  .eco-track {
+    display: flex;
+    width: max-content;
+    gap: 8px;
+    animation: eco-scroll 46s linear infinite;
+  }
+  .eco-track--rev {
+    animation-direction: reverse;
+    animation-duration: 52s;
+  }
+  .eco-marquee:hover .eco-track {
+    animation-play-state: paused;
+  }
+  .eco-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .eco-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: var(--r-full);
+    border: 1px solid rgba(238, 240, 255, 0.13);
+    background: rgba(238, 240, 255, 0.03);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--night-dim);
+    white-space: nowrap;
+    transition:
+      border-color var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
+  }
+  .eco-pill::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.72;
+  }
+  .eco-pill:hover {
+    border-color: rgba(238, 240, 255, 0.28);
+    color: var(--night-text);
+  }
+
+  @keyframes eco-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-50% - 4px));
+    }
+  }
+
+  /* Bottom 4-pillar summary strip */
+  .eco-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--night-line);
+  }
+  .eco-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+  .eco-stat-v {
+    font-family: var(--f-display);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--night-text);
+  }
+  .eco-stat-k {
+    font-size: 12px;
+    color: var(--night-faint);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1120px) {
+    .eco-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .eco-head {
+      grid-template-columns: 1fr;
+    }
+    .eco-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .eco-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .eco-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .eco-cell {
+      padding: 12px 11px;
+      gap: 9px;
+    }
+    .eco-name {
+      font-size: 12.5px;
+    }
+    .eco-role {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eco-marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .eco-track {
+      animation: none;
+      width: auto;
+    }
+    .eco-row[aria-hidden='true'] {
+      display: none;
+    }
+    .eco-row {
+      flex-wrap: wrap;
+    }
+  }
+</style>

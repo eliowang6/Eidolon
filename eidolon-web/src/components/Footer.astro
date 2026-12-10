@@ -66,6 +66,20 @@ const p = (href: string) => localizePath(lang, href);
         </ul>
       </div>
       <div>
+        <h2>{f.community}</h2>
+        <ul>
+          {lang === 'zh' ? (
+            <>
+              <li><a href={SITE.social.qqGroup} target="_blank" rel="noopener noreferrer">{f.qqGroup} ↗</a></li>
+              <li class="foot-note">{f.wechatOfficial} · {f.wechatOfficialNote}</li>
+              <li><a href={SITE.social.xiaohongshu} target="_blank" rel="noopener noreferrer">{f.xiaohongshu} ↗</a></li>
+            </>
+          ) : (
+            <li><a href={SITE.social.discord} target="_blank" rel="noopener noreferrer">{f.discord} ↗</a></li>
+          )}
+        </ul>
+      </div>
+      <div>
         <h2>{f.partners}</h2>
         <ul>
           <li><a href={`${p('/about.html')}#investors`}>{f.invest}</a></li>
@@ -167,7 +181,7 @@ const p = (href: string) => localizePath(lang, href);
   }
   .foot-cols {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 28px;
     padding-top: 10px;
   }

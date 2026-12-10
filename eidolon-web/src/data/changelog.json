@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T10:56:00Z",
+  "updated_at": "2026-12-10T15:33:00Z",
   "releases": [
+    {
+      "version": "3.10.0",
+      "display_version": "3.10.0",
+      "date": "2026-12-10",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "生活记录全端云同步、应用内支持与更轻盈的桌面体验",
+        "items": [
+          "生活页跨端云同步：每日回顾、心境定格、动态与评论现已全面支持云端双向同步，在手机、电脑与网页间切换不再丢失记录。",
+          "应用内帮助支持与官方社群：设置页新增「帮助与支持」分区（含常见问题、工单反馈与进度追踪），关于页上线官方社群入口；常规更新改为顶栏温和提示，不再打断聊天。",
+          "桌面宠物按需开启、安装包更轻盈：桌面宠物改为仅在你上传自定义模型后按需开启，未上传时默认关闭且不再自动弹出，同时大幅缩减安装包体积。",
+          "扩展能力与多端稳定性升级：升级扩展工作台与知识库联动；修复安卓重复闹钟误跳转系统时钟、部分设备更新后偶发卡在启动页，以及回复建议更贴近你的口吻、天气与定位同步等多项体验问题。"
+        ]
+      },
+      "en": {
+        "title": "Cross-Device Life Sync, In-App Support & a Lighter Desktop Experience",
+        "items": [
+          "Cross-Device Life Sync: Daily reviews, mood moments, feed posts, and comments now sync smoothly across phone, desktop, and web so nothing gets lost when switching devices.",
+          "In-App Help & Community: Added a dedicated Help & Support section in Settings with FAQs, ticket submission, and status tracking, plus official community links in About; routine updates now appear gently in the top bar without interrupting your chat.",
+          "On-Demand Desktop Pet & Smaller Installer: The desktop pet now stays off by default until you upload your own custom model, avoiding unexpected popups while noticeably reducing the installer size.",
+          "Upgraded Extensions & Reliability Fixes: Enhanced the Extensions workspace and knowledge integration; fixed Android recurring alarms opening the system clock, mobile update startup stalls, weather/location refresh issues, and refined reply suggestions to sound more naturally like you."
+        ]
+      }
+    },
     {
       "version": "3.9.0",
       "display_version": "3.9.0",

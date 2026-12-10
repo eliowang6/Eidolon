@@ -45,14 +45,16 @@ When you first open Sholarel, you'll see the login page.
    - **Nickname**: The name AI will use to address you (e.g. `Alex`)
    - **Password**: At least 8 characters
    - **Confirm Password**: Re-enter your password
-   - **Invite Code**: Required during the beta period (e.g. `ABCD-EFGH-JKLM`)
+   - **Invite Code**: Optional — enter a friend's referral or gift-card code if you have one (e.g. `ABCD-EFGH-JKLM`)
    - **Gender**: Male or Female
 3. Click **"Create Account & Enter"**
 
 After registration, you'll be automatically logged in and taken to the main interface.
 
 :::info Where to get an invite code?
-Invite codes are only needed for registration. In mainland China, join the QQ group — codes are handed out there. Everywhere else, fill in the waitlist and join our [Discord](https://discord.gg/nKMe6vrkZD). Subscriptions and Chrono Dew never need a code.
+The invite code is optional and only unlocks friend referrals or gift-card perks — leave it blank to register directly. Subscriptions and Chrono Dew never need a code.
+
+To chat with other users, join our official community: the [QQ group](https://qm.qq.com/q/oUgx5EwyVa) in mainland China, or [Discord](https://discord.gg/nKMe6vrkZD) everywhere else.
 :::
 
 ---

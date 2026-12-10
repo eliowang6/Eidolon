@@ -2,7 +2,7 @@
 sidebar_position: 3
 slug: /account
 title: Account Management
-description: "Sign up with a username and password, no email needed. Covers nickname and invite-code rules, password resets, account switching and cross-device sync. Invite codes are only for registration: join the QQ group in mainland China, or fill in the waitlist and join Discord elsewhere."
+description: "Sign up with a username and password, no email needed. Covers nickname and invite-code rules, password resets, account switching and cross-device sync. The invite code is optional and only unlocks friend referrals or gift-card perks."
 ---
 
 # Account Management
@@ -22,15 +22,15 @@ Sholarel uses a simple username + password authentication system — no email ve
 | Nickname | Any text | The name AI uses to address you |
 | Password | At least 8 characters | Include letters and numbers recommended |
 | Confirm Password | Must match password | Prevents typos |
-| Invite Code | Required for registration | Join the QQ group in mainland China, or fill in the waitlist and join Discord elsewhere |
+| Invite Code | Optional | Enter a friend's referral or gift-card code for perks; leave it blank to register directly |
 | Gender | Male/Female | Helps AI understand you better |
 
 3. Click **"Create Account & Enter"** — you'll be automatically logged in after registration
 
 :::info About Invite Codes
-Invite codes are only for registration. In mainland China, join the QQ group — codes are handed out there. Everywhere else, fill in the waitlist and join our [Discord](https://discord.gg/nKMe6vrkZD).
+The invite code is optional and only unlocks friend referrals or gift-card perks. Subscriptions and Chrono Dew never need an invite code — you can check out directly.
 
-Subscriptions and Chrono Dew never need an invite code — you can check out directly.
+To chat with other users, join our official community: the [QQ group](https://qm.qq.com/q/oUgx5EwyVa) in mainland China, or [Discord](https://discord.gg/nKMe6vrkZD) everywhere else.
 :::
 
 ---

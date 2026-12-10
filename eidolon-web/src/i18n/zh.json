@@ -171,7 +171,13 @@
     "useCases": "使用场景",
     "blog": "博客与洞见",
     "webLite": "网页端 Sholarel Lite",
-    "liveSupport": "在线智能客服"
+    "liveSupport": "在线智能客服",
+    "community": "社区",
+    "qqGroup": "QQ 官方交流群",
+    "wechatOfficial": "微信公众号「星谐科技」",
+    "wechatOfficialNote": "在微信内搜索名称即可关注",
+    "xiaohongshu": "小红书官方号",
+    "discord": "Discord 社区"
   },
   "featuresPage": {
     "label": "能力 / Features",
@@ -972,15 +978,15 @@
       "h2": "找到我们",
       "cards": [
         {
-          "k": "inapp",
+          "k": "inAppSupport",
           "t": "应用内帮助与支持（推荐）",
-          "d": "在 App「设置 → 帮助与支持」提交问题，可一键附带脱敏诊断快照，系统立即生成 SHL- 单号并通过邮件同步处理进度。",
-          "link": "打开网页端进入设置"
+          "d": "在 Sholarel 客户端「设置 → 帮助与支持」提交问题，可一键附带脱敏诊断快照并自动生成 SHL- 专属单号；人工服务每日 10:00–21:00（UTC+8），夜间自动建单次日优先处理。",
+          "link": "打开 Sholarel 客户端"
         },
         {
           "k": "support",
           "t": "官方支持邮箱",
-          "d": "无法登录、订单/退款或常规咨询请致信；人工服务时段每日 10:00–21:00（UTC+8），常规问题 1–2 个工作日内跟进。",
+          "d": "账号、订阅、退款与无法登录问题（人工时段每日 10:00–21:00 UTC+8，充值/登录 1 工作日内、常规 1–2 工作日回复）。",
           "link": "support@instarmony.com"
         },
         {
@@ -1480,6 +1486,124 @@
     "cta": {
       "h2": "装上 Sholarel，**⟨她|他⟩**先跟你打招呼。",
       "lede": "Windows 与 Android 都能下载，新账号可领限量 72 小时初次见面体验，订阅在网页上也能直接开通。"
+    },
+    "ecosystem": {
+      "label": "技术生态 / Ecosystem",
+      "h2a": "汇聚全球 **35+** 科技力量，",
+      "h2b": "从科技巨头到前沿实验室。",
+      "lede": "横跨云计算、多模态模型、全球支付、实时音视频与安全可观测性——上至 Microsoft、Google、Cloudflare 与阿里云、腾讯云等全球基础设施底座，下至深耕低延迟语音、语义检索与边缘网络的先锋实验室与新锐初创团队，全链路协同支撑 Sholarel 稳定运转。",
+      "tier1Label": "全球基础设施与核心平台 · Global Giants & Core Platforms",
+      "tier2Label": "先锋 AI 实验室与垂直初创生态 · Frontier Labs & Agile Startups",
+      "flagships": [
+        {
+          "id": "microsoft",
+          "name": "Microsoft",
+          "role": "Azure · Store"
+        },
+        {
+          "id": "google",
+          "name": "Google",
+          "role": "Gemini · Cloud"
+        },
+        {
+          "id": "apple",
+          "name": "Apple",
+          "role": "Apple Pay"
+        },
+        {
+          "id": "cloudflare",
+          "name": "Cloudflare",
+          "role": "DNS · R2 · Edge"
+        },
+        {
+          "id": "alibaba",
+          "name": "阿里云",
+          "role": "百炼 · 实时音视频"
+        },
+        {
+          "id": "tencent",
+          "name": "腾讯云",
+          "role": "EdgeOne · 微信支付"
+        },
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "role": "Claude 模型"
+        },
+        {
+          "id": "bytedance",
+          "name": "字节跳动",
+          "role": "火山引擎 · 豆包语音"
+        },
+        {
+          "id": "alipay",
+          "name": "支付宝",
+          "role": "蚂蚁集团支付"
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "role": "深度求索推理"
+        },
+        {
+          "id": "mongodb",
+          "name": "MongoDB",
+          "role": "Voyage AI 重排"
+        },
+        {
+          "id": "discord",
+          "name": "Discord",
+          "role": "全球多语社区"
+        }
+      ],
+      "ecosystemRowA": [
+        "Sentry 可观测性",
+        "Vercel AI Gateway",
+        "Groq 低延迟语音",
+        "OpenRouter",
+        "fal.ai 语音推理",
+        "商汤 SenseTime",
+        "Inworld AI",
+        "Exa 语义搜索",
+        "Tavily Agent 检索",
+        "H Company",
+        "魔搭 ModelScope",
+        "TeamoRouter",
+        "GeminiGen"
+      ],
+      "ecosystemRowB": [
+        "GitHub",
+        "Let's Encrypt",
+        "Brevo 邮件引擎",
+        "Waffo 跨境收单",
+        "Northflank 容器云",
+        "高德地图 AMap",
+        "极光推送 JPush",
+        "和风天气 QWeather",
+        "BOOTH (pixiv)",
+        "itch.io",
+        "Uptodown",
+        "Open-Meteo",
+        "CNB 云原生开发"
+      ],
+      "stats": [
+        {
+          "v": "35+",
+          "k": "全球科技与生态节点"
+        },
+        {
+          "v": "多云协同",
+          "k": "跨区算力与边缘加速"
+        },
+        {
+          "v": "10+",
+          "k": "前沿大模型与语音引擎"
+        },
+        {
+          "v": "全栈覆盖",
+          "k": "支付 · 安全 · 全球分发"
+        }
+      ]
     }
   },
   "trustPage": {

@@ -30,7 +30,9 @@ export const SITE = {
     faq: '/docs/faq/',
   },
   social: {
-    xiaohongshu: '',
+    // 小红书官方产品号（`Sholarel⭐`）。B 站 / 抖音 / X 暂不接入：现有账号为创始人个人号，
+    // 与「去个人化、对外统一 Instarmony 团队口径」冲突，待品牌官号独立后再补。
+    xiaohongshu: 'https://www.xiaohongshu.com/user/profile/62bb8465000000001b0268ac',
     bilibili: '',
     qqGroup: 'https://qm.qq.com/q/oUgx5EwyVa',
     discord: 'https://discord.gg/nKMe6vrkZD',
