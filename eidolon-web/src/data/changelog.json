@@ -1,7 +1,142 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:33:00Z",
+  "updated_at": "2026-12-11T10:42:00Z",
   "releases": [
+    {
+      "version": "3.11.0",
+      "display_version": "3.11.0",
+      "date": "2026-12-11",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "聊天执行记录抽屉、AI 自主探索与定时任务升级、3D 栖居家园焕新",
+        "items": [
+          "聊天页新增「Agent 活动记录」侧边抽屉：随时回看对话委托与自主探索的历史过程、结果和步骤明细，并在同一处管理所有定时任务（立即执行、暂停恢复或删除）。",
+          "自主探索与定时任务全面打通：开启自主探索后，伙伴会根据你们近期对话与你的偏好自然发起后台探索并带回新鲜发现；你也可以直接在聊天里让 TA 创建、暂停或删除定时任务。",
+          "桌面端浏览器协助更稳更顺手：修复访问复杂网页偶发超时、后台标签页中文输入或点击失效，以及切回窗口后实时执行日志偶发消失的问题，全程更少打扰你的当前窗口。",
+          "「生活 → 栖居」3D 家园升级：支持更细腻的光影预设、室内外家具自由摆放与记忆画架展示，并可生成与分享家园蓝图码，同时保留 2D 静谧窗台一键切换。"
+        ]
+      },
+      "en": {
+        "title": "Agent Activity Drawer, Smarter Self-Exploration & Scheduled Tasks, and 3D Habitat Homestead",
+        "items": [
+          "Agent Activity Side Drawer in Chat: Review past delegated tasks and autonomous explorations with full outcomes and step logs, and manage all scheduled jobs (run now, pause/resume, or delete) in one place.",
+          "Self-Initiated Exploration & Scheduled Tasks: When enabled, your companion can naturally start fresh background explorations based on recent conversations and your preferences, and can create, pause, or delete scheduled tasks directly from chat.",
+          "More Reliable Desktop Browser Assistance: Fixed timeouts on complex pages, background-tab Chinese input and clicking issues, and live execution logs disappearing when switching back to the window—keeping your active tabs undisturbed.",
+          "3D Habitat Homestead Refresh: Customize indoor and outdoor furnishings with refined lighting presets, showcase memories on the easel, and share layout blueprint codes, with one-click fallback to the calm 2D windowsill."
+        ]
+      }
+    },
+    {
+      "version": "3.10.4",
+      "display_version": "3.10.4",
+      "date": "2026-12-11",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "修复浏览器扩展连接与桌面端提示浮窗显示",
+        "items": [
+          "修复 Windows 端连接已打开的浏览器扩展时偶发误报未连接、多标签页下建立独立工作标签失败的问题，浏览器协助更稳更快。",
+          "修复聊天页「今日星光」等全局提示在右下角深色闪现并瞬间消失的问题，改为右上角高对比度清晰展示且不遮挡窗口按钮。",
+          "恢复桌面端聊天输入区自然过渡的画布底色，保持更干净一致的对话界面。"
+        ]
+      },
+      "en": {
+        "title": "Browser Extension Connection & Desktop Notification Toast Fixes",
+        "items": [
+          "Fixed an issue on Windows where connecting to the open browser extension could falsely report unavailable or fail to open a dedicated tab when multiple tabs were active.",
+          "Fixed global notifications (such as Daily Starlight charging tips) flashing briefly as dark popups and vanishing; they now display clearly in the top-right corner without blocking window controls.",
+          "Restored the seamless canvas backdrop for the desktop chat input bar for a cleaner layout."
+        ]
+      }
+    },
+    {
+      "version": "3.10.3",
+      "display_version": "3.10.3",
+      "date": "2026-12-11",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "优化长聊回响消耗，修复多端同步与星光显示",
+        "items": [
+          "优化长对话、记忆召回与画面观察场景的资源开销，显著降低同等聊天频率下的回响消耗，并修复剩余额度归零时「心流陪伴保障」误显「余量充足」的问题。",
+          "修复桌面端或长时间离线重连后，聊天记录偶发停留在旧时间点、未能自动拉齐最新消息的问题，离线期间的完整对话现可自动无缝补齐。",
+          "修复手机端领取「今日星光」后电脑端仍偶发重复弹出领取提示的问题，多端领取状态现已实时同步。"
+        ]
+      },
+      "en": {
+        "title": "Lower Long-Chat Usage, Sync Reliability & Starlight Fixes",
+        "items": [
+          "Optimized long-conversation, memory lookup, and visual observation overhead to noticeably reduce Echo consumption at the same chat pace, and fixed the Flow Assurance card showing 'Sufficient' when remaining quota reached 0%.",
+          "Fixed an issue where chat history could occasionally stall at an older timestamp after reconnecting on desktop or returning from extended offline periods, ensuring missed messages backfill seamlessly.",
+          "Fixed an issue where claiming Daily Starlight on one device could still show a duplicate claim prompt on another; claim status now stays in sync across all signed-in devices."
+        ]
+      }
+    },
+    {
+      "version": "3.10.2",
+      "display_version": "3.10.2",
+      "date": "2026-12-11",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "修复桌面宠物与小组件开启后本机协助无响应",
+        "items": [
+          "修复 Windows 端开启桌面宠物或桌面小组件后，浏览器协助、电脑操作及应用更新确认偶尔失去响应的问题。",
+          "优化桌面端浏览器连接与多标签页协同的响应速度，并增强异常超时时的自动恢复与提示。",
+          "优化多模型自动路由的容错切换，减少异常回复或波动对长任务的影响。"
+        ]
+      },
+      "en": {
+        "title": "Windows Desktop Assistance & Companion Window Stability Fix",
+        "items": [
+          "Fixed a Windows issue where enabling the desktop pet or floating widgets could cause browser assistance, desktop actions, and update confirmations to stop responding.",
+          "Improved desktop browser connection responsiveness across multiple tabs with faster timeout recovery and clearer diagnostics.",
+          "Improved automatic multi-model failover during long tasks to recover cleanly from upstream errors or malformed responses."
+        ]
+      }
+    },
+    {
+      "version": "3.10.1",
+      "display_version": "3.10.1",
+      "date": "2026-12-11",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "修复电脑端托盘后台执行偶发卡顿",
+        "items": [
+          "修复电脑端最小化或收进系统托盘后，后台协助操作浏览器与桌面任务偶发卡住超时的问题。",
+          "同步优化历史图片与语音在窗口后台运行时的加载稳定性。"
+        ]
+      },
+      "en": {
+        "title": "Background Desktop Assistance Reliability Fix",
+        "items": [
+          "Fixed an issue where background browser and desktop tasks could stall or time out when the desktop window was minimized or hidden in the system tray.",
+          "Improved background loading stability for chat images and voice messages while the window is minimized."
+        ]
+      }
+    },
     {
       "version": "3.10.0",
       "display_version": "3.10.0",
