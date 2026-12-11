@@ -12,6 +12,11 @@ const { lang } = Astro.props;
 const copy = t(lang);
 const f = copy.footer;
 const p = (href: string) => localizePath(lang, href);
+// 微信官方「关注公众号」二维码链接：微信内打开直接进入关注页，普通浏览器显示二维码可长按识别。
+// 微信号未填时退回纯文本指引（公众号没有稳定的可分享主页 URL）。
+const wechatFollowUrl = SITE.social.wechatOfficialId
+  ? `https://open.weixin.qq.com/qr/code?username=${SITE.social.wechatOfficialId}`
+  : '';
 ---
 
 <footer class="foot band-night">
@@ -59,7 +64,7 @@ const p = (href: string) => localizePath(lang, href);
         <h2>{f.contact}</h2>
         <ul>
           <li><a href={p(SITE.supportChat.path)} target="_blank" rel="noopener noreferrer">{f.liveSupport} ↗</a></li>
-          <li><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></li>
+          <li><a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail.split('@')[0]}@<wbr />{SITE.contactEmail.split('@')[1]}</a></li>
           <li><a href="mailto:report@instarmony.com">{f.reportEmail}</a></li>
           <li><a href="mailto:privacy@instarmony.com">{f.privacyEmail}</a></li>
           <li class="foot-note">{f.responseTime}</li>
@@ -71,8 +76,16 @@ const p = (href: string) => localizePath(lang, href);
           {lang === 'zh' ? (
             <>
               <li><a href={SITE.social.qqGroup} target="_blank" rel="noopener noreferrer">{f.qqGroup} ↗</a></li>
-              <li class="foot-note">{f.wechatOfficial} · {f.wechatOfficialNote}</li>
+              {wechatFollowUrl ? (
+                <>
+                  <li><a href={wechatFollowUrl} target="_blank" rel="noopener noreferrer">{f.wechatOfficial} ↗</a></li>
+                  <li class="foot-note">{f.wechatOfficialFollow}</li>
+                </>
+              ) : (
+                <li class="foot-note">{f.wechatOfficial} · {f.wechatOfficialNote}</li>
+              )}
               <li><a href={SITE.social.xiaohongshu} target="_blank" rel="noopener noreferrer">{f.xiaohongshu} ↗</a></li>
+              <li><a href={SITE.social.discord} target="_blank" rel="noopener noreferrer">{f.discord} ↗</a></li>
             </>
           ) : (
             <li><a href={SITE.social.discord} target="_blank" rel="noopener noreferrer">{f.discord} ↗</a></li>
@@ -181,8 +194,12 @@ const p = (href: string) => localizePath(lang, href);
   }
   .foot-cols {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 28px;
+    /* auto-fit instead of five fixed tracks: the community column pushed the row past what
+       the brand column leaves, so every track ended up narrower than its longest label and
+       the CJK notes spilled into the neighbouring column. Tracks of >=160px keep the email
+       and the community labels on one line and let the row wrap instead of overflowing. */
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 32px 24px;
     padding-top: 10px;
   }
   .foot-cols h2 {
@@ -201,6 +218,9 @@ const p = (href: string) => localizePath(lang, href);
   }
   .foot-cols ul {
     display: grid;
+    /* One explicit track. An implicit `auto` track sizes to max-content, so a long CJK
+       line or an email address spilled out of its column and overlapped the next one. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
   .foot-cols a {
@@ -211,7 +231,7 @@ const p = (href: string) => localizePath(lang, href);
     padding-block: 11px;
     font-size: 14.5px;
     color: var(--night-dim);
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
     transition: color var(--t-fast);
   }
   .foot-cols a:hover {
@@ -220,7 +240,7 @@ const p = (href: string) => localizePath(lang, href);
   .foot-note {
     font-size: 13px;
     color: var(--night-faint);
-    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .foot-bottom {
     display: flex;

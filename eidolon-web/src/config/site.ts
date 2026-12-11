@@ -38,6 +38,11 @@ export const SITE = {
     bilibili: '',
     qqGroup: 'https://qm.qq.com/q/oUgx5EwyVa',
     discord: 'https://discord.gg/nKMe6vrkZD',
+    // 微信公众号「星谐科技」的微信号（不是公众号名称）。填入后页脚会渲染成微信官方关注
+    // 二维码链接 https://open.weixin.qq.com/qr/code?username=<微信号> —— 微信内打开直接进
+    // 关注页，普通浏览器显示二维码可长按识别；留空则退回「在微信内搜索名称即可关注」。
+    // 取值位置：公众号后台 → 设置与开发 → 公众号设置 → 微信号。
+    wechatOfficialId: '' as string,
   },
   supportChat: {
     appId: 'mDi5xfAZQaukQpz2mFxfOALF26y3St',
