@@ -76,14 +76,12 @@ const wechatFollowUrl = SITE.social.wechatOfficialId
           {lang === 'zh' ? (
             <>
               <li><a href={SITE.social.qqGroup} target="_blank" rel="noopener noreferrer">{f.qqGroup} ↗</a></li>
-              {wechatFollowUrl ? (
-                <>
-                  <li><a href={wechatFollowUrl} target="_blank" rel="noopener noreferrer">{f.wechatOfficial} ↗</a></li>
-                  <li class="foot-note">{f.wechatOfficialFollow}</li>
-                </>
-              ) : (
-                <li class="foot-note">{f.wechatOfficial} · {f.wechatOfficialNote}</li>
-              )}
+              <li class="foot-qr">
+                <a href={wechatFollowUrl || '/assets/wechat-official-qr.png'} target="_blank" rel="noopener noreferrer">
+                  <img src="/assets/wechat-official-qr-card.png" alt={f.wechatOfficial} width="168" height="168" loading="lazy" decoding="async" />
+                </a>
+                <span class="foot-note">{f.wechatOfficialScan}</span>
+              </li>
               <li><a href={SITE.social.xiaohongshu} target="_blank" rel="noopener noreferrer">{f.xiaohongshu} ↗</a></li>
               <li><a href={SITE.social.discord} target="_blank" rel="noopener noreferrer">{f.discord} ↗</a></li>
             </>
@@ -241,6 +239,30 @@ const wechatFollowUrl = SITE.social.wechatOfficialId
     font-size: 13px;
     color: var(--night-faint);
     overflow-wrap: anywhere;
+  }
+  /* WeChat follow QR. The thumbnail opens the full-size card (or the one-tap follow
+     link once SITE.social.wechatOfficialId is filled) so it stays scannable on phones. */
+  .foot-qr {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+  .foot-qr a {
+    display: block;
+    min-height: 0;
+    margin-block: 0;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    line-height: 0;
+  }
+  .foot-qr img {
+    display: block;
+    width: 100%;
+    max-width: 168px;
+    height: auto;
+    aspect-ratio: 1;
   }
   .foot-bottom {
     display: flex;
