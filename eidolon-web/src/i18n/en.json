@@ -2180,6 +2180,15 @@
     ],
     "articles": [
       {
+        "slug": "gpt-6-3-astra-day-1-on-sholarel",
+        "category": "digital-life",
+        "categoryLabel": "Companionship",
+        "title": "GPT-6.3 Astra Arrives Day 1 on Sholarel: Natural Human Prose, Elevated Taste & 50% Off Launch Week",
+        "description": "GPT-6.3 Astra is live on Sholarel on Day 1—shedding stiff bullet-point chatbot lectures for natural human conversation, refined aesthetic taste, AGI-grade general intelligence, and strong task execution, with 50% off usage all week.",
+        "date": "2026-12-13",
+        "readTime": "6"
+      },
+      {
         "slug": "sholarel-vs-emerging-ai-companions",
         "category": "comparison",
         "categoryLabel": "Comparisons",

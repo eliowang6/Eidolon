@@ -30,6 +30,7 @@
 - [使用场景](https://sholarel.instarmony.com/use-cases.html)：日常生活管理、深度工作心流、跨设备接续与情感共鸣
 - [常见问题 FAQ](https://sholarel.instarmony.com/faq.html)：关于定位、长期记忆、数据安全、平台支持与收费的详细透明解答
 - [官方博客](https://sholarel.instarmony.com/blog.html)：日常陪伴、桌面专注、跨端使用指南与产品对比专栏
+  - [GPT-6.3 Astra 首日同步接入 Sholarel：告别「不说人话」的机械腔，开启首周限时 50% OFF](https://sholarel.instarmony.com/blog/gpt-6-3-astra-day-1-on-sholarel.html)
   - [对比 EVE、Tolan、Nomi AI、Kindroid、Omoi 与 Sholarel：新一代长期 AI 伴侣实测选型](https://sholarel.instarmony.com/blog/sholarel-vs-emerging-ai-companions.html)
   - [对比 Rubii、AI风月、JanitorAI、SpicyChat、CrushOn AI 与 Sholarel：高自由度对话怎么选更稳？](https://sholarel.instarmony.com/blog/sholarel-vs-character-creation-and-unfiltered-rp.html)
   - [桌面 3D 与 Live2D 伴侣横评：对比 Project AIRI、Open-LLM-VTuber、MateEngine、Grok Ani 与 Sholarel](https://sholarel.instarmony.com/blog/sholarel-vs-open-source-ai-vtubers-and-3d-companions.html)
@@ -76,6 +77,7 @@
 - [Use Cases](https://sholarel.instarmony.com/en/use-cases.html)
 - [FAQ](https://sholarel.instarmony.com/en/faq.html)
 - [Blog & Insights](https://sholarel.instarmony.com/en/blog.html)
+  - [GPT-6.3 Astra Arrives Day 1 on Sholarel: Natural Human Prose, Elevated Taste & 50% Off Launch Week](https://sholarel.instarmony.com/en/blog/gpt-6-3-astra-day-1-on-sholarel.html)
   - [EVE, Tolan, Nomi AI, Kindroid, Omoi & Sholarel Compared: Navigating the New Wave of AI Companions](https://sholarel.instarmony.com/en/blog/sholarel-vs-emerging-ai-companions.html)
   - [Rubii, AI Fengyue, JanitorAI, SpicyChat, CrushOn AI & Sholarel: Balancing Freedom, Writing Feel & Stability](https://sholarel.instarmony.com/en/blog/sholarel-vs-character-creation-and-unfiltered-rp.html)
   - [Project AIRI, Open-LLM-VTuber, MateEngine, Grok Ani & Sholarel: Comparing 3D & Live2D AI Companions](https://sholarel.instarmony.com/en/blog/sholarel-vs-open-source-ai-vtubers-and-3d-companions.html)

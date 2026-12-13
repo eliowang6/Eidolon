@@ -7,6 +7,7 @@ import { ARTICLES_BATCH3_ZH } from './blog-articles-batch3-zh';
 import { ARTICLES_BATCH3_EN } from './blog-articles-batch3-en';
 import { ARTICLES_BATCH4_ZH } from './blog-articles-batch4-zh';
 import { ARTICLES_BATCH4_EN } from './blog-articles-batch4-en';
+import { ARTICLES_ASTRA_ZH, ARTICLES_ASTRA_EN } from './blog-articles-astra';
 
 /**
  * User-facing, search-intent-driven blog articles for Sholarel.
@@ -27,6 +28,7 @@ import { ARTICLES_BATCH4_EN } from './blog-articles-batch4-en';
  */
 
 export const ARTICLES_ZH: Record<string, ArticleData> = {
+  ...ARTICLES_ASTRA_ZH,
   ...ARTICLES_BATCH4_ZH,
   ...ARTICLES_BATCH3_ZH,
   ...ARTICLES_BATCH2B_ZH,
@@ -421,6 +423,7 @@ export const ARTICLES_ZH: Record<string, ArticleData> = {
 };
 
 export const ARTICLES_EN: Record<string, ArticleData> = {
+  ...ARTICLES_ASTRA_EN,
   ...ARTICLES_BATCH4_EN,
   ...ARTICLES_BATCH3_EN,
   ...ARTICLES_BATCH2B_EN,

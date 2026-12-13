@@ -2180,6 +2180,15 @@
     ],
     "articles": [
       {
+        "slug": "gpt-6-3-astra-day-1-on-sholarel",
+        "category": "digital-life",
+        "categoryLabel": "日常陪伴",
+        "title": "GPT-6.3 Astra 首日同步接入 Sholarel：告别「不说人话」的机械腔，开启首周限时 50% OFF",
+        "description": "GPT-6.3 Astra 正式上线 Sholarel：一改过去端着架子列一二三的说教文风，大幅提升审美品味，同时兼备接近 AGI 的前沿通用智能、严密逻辑与任务执行力。12月13日至20日享首周限时 50% OFF 半价消耗。",
+        "date": "2026-12-13",
+        "readTime": "6"
+      },
+      {
         "slug": "sholarel-vs-emerging-ai-companions",
         "category": "comparison",
         "categoryLabel": "产品对比",

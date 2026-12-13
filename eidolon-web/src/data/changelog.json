@@ -1,7 +1,90 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-11T10:42:00Z",
+  "updated_at": "2026-12-13T08:06:00Z",
   "releases": [
+    {
+      "version": "3.12.0",
+      "display_version": "3.12.0",
+      "date": "2026-12-13",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "薄荷奶霜新主题、视频发送更轻快与只读回忆模式上线",
+        "items": [
+          "全新第 6 套主题「薄荷奶霜」上线，安装包再瘦身：带来清新微点阵手账画布与专属 3D 栖居地日夜配色，同时清理历史冗余资源，安装包进一步减重。",
+          "视频发送与回看更流畅：手机与桌面端升级视频硬件压缩与流式发送，大视频也能更快更稳地发给伙伴，多段历史视频回看更顺畅。",
+          "高阶档位新增自选旗舰模型 GPT-6.3 Astra：进阶订阅用户可在模型设置中按需切换体验（不影响原有默认模型）。",
+          "「今日星光 / 应急提灯」状态更清晰 & 只读回忆模式：聊天区清晰标示当前对话状态与切换分隔线；历史付费用户在订阅到期后支持进入只读回忆模式翻看聊天与手账，并新增临时记忆休眠选项。"
+        ]
+      },
+      "en": {
+        "title": "New Mint Cream Theme, Faster Video Sharing & Read-Only Memory Mode",
+        "items": [
+          "New \"Mint Cream\" Theme & Lighter App: Added a 6th theme with a crisp dotted-journal canvas and matching 3D Habitat day/night palettes, while removing legacy assets to further slim down the app.",
+          "Faster, Smoother Video Sharing: Upgraded hardware video compression and streaming upload across Android and desktop so larger videos send reliably and past videos stay easy to revisit.",
+          "Optional GPT-6.3 Astra Flagship Model: Higher-tier subscribers can now optionally select GPT-6.3 Astra in model settings without changing any existing defaults.",
+          "Clearer Starlight / Lantern Status & Read-Only Memory Mode: Added clear in-chat indicators when switching between full intelligence and Emergency Lantern mode; returning subscribers can now browse past chats and journals in Read-Only Memory mode after expiry, with an optional memory hibernation pause."
+        ]
+      }
+    },
+    {
+      "version": "3.11.4",
+      "display_version": "3.11.4",
+      "date": "2026-12-12",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "续费与到期页面全面焕新，桌面端网页任务更稳更快",
+        "items": [
+          "订阅到期与续费体验升级：全新适配全部主题（含深色模式）的到期提醒页，清晰展示当前账号与上次方案，老朋友续费可一键直达并随时联系在线支持。",
+          "桌面端网页任务更流畅：支持在浏览器中独立打开并保留多个参考标签页，提升页面交互响应速度，减少多步浏览时的误中断。"
+        ]
+      },
+      "en": {
+        "title": "Refreshed Renewal Screen Across All Themes & Faster Desktop Web Tasks",
+        "items": [
+          "Clearer Renewal Experience: Redesigned the expired-subscription screen to match all 5 themes (including dark mode), clearly showing your account, previous plan, and reassurance that your history stays intact, with one-tap access to support.",
+          "Smoother Desktop Web Tasks: Added support for opening and keeping multiple independent reference tabs in your browser, with faster page interaction and fewer interruptions during multi-step tasks."
+        ]
+      }
+    },
+    {
+      "version": "3.11.2",
+      "display_version": "3.11.2",
+      "date": "2026-12-11",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "待办跨端同步、更新保活与手机端通话交互修复",
+        "items": [
+          "修复重启或切换设备后，已完成或已删除的待办偶尔重新出现，以及手机与电脑待办进度不一致、习惯取消打卡无效的问题。",
+          "修复手机端点击视频通话后确认弹窗未正常显示、导致返回按钮卡住的问题。",
+          "修复电脑端版本更新后偶发需要重新登录的问题；优化复杂网络环境下的更新检测与下载切换，长时间无进度时自动切线并提供重试与浏览器下载入口。",
+          "修复电脑端连续使用浏览器协助时标签页偶尔重置为空白页、截图失败或窗口无法切到前台的问题。"
+        ]
+      },
+      "en": {
+        "title": "Cross-Device Task Sync, Seamless Updates & Mobile Call Dialog Fixes",
+        "items": [
+          "Fixed an issue where previously completed or deleted tasks could reappear after restarting or switching devices, kept mobile and desktop task states in sync, and fixed unchecking habits.",
+          "Fixed a mobile issue where tapping Video Call failed to display the confirmation dialog and left the chat back button unresponsive.",
+          "Fixed desktop updates occasionally signing you out, and improved update checks and downloads on restricted or proxied networks with automatic failover plus retry and browser-download options.",
+          "Fixed desktop browser assistance occasionally resetting to a blank tab between steps, timing out on screenshots, or failing to bring the target window to the foreground."
+        ]
+      }
+    },
     {
       "version": "3.11.0",
       "display_version": "3.11.0",
