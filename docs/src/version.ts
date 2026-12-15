@@ -5,4 +5,4 @@
  * (i.e. the build users download). Bump this manually after a release —
  * it is part of the release checklist.
  */
-export const LATEST_VERSION = '3.12.0';
+export const LATEST_VERSION = '3.13.0';
