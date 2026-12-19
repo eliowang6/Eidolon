@@ -2180,6 +2180,15 @@
     ],
     "articles": [
       {
+        "slug": "editable-memory-and-trackable-plans",
+        "category": "guide",
+        "categoryLabel": "日常指南",
+        "title": "从对话框到跨端个人数字生命：可查改记忆如何重塑桌面 AI 信任度",
+        "description": "当个人 AI 从单次问答迈向日常协同，长对话遗忘、黑盒记忆与多设备割裂正消耗用户信任。以 Sholarel 为代表的跨端个人数字生命形态，正以“三端常驻、记忆可查改、聊天计划转待办”的取舍重塑桌面 AI 的信任基础。",
+        "date": "2026-12-19",
+        "readTime": "5"
+      },
+      {
         "slug": "gpt-6-3-astra-day-1-on-sholarel",
         "category": "digital-life",
         "categoryLabel": "日常陪伴",

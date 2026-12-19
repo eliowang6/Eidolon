@@ -8,7 +8,7 @@ import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import PageHero from '../PageHero.astro';
 import { SITE } from '../../config/site';
-import { localizePath, pr, t, type Lang } from '../../i18n';
+import { localizeDocsPath, localizePath, pr, t, type Lang } from '../../i18n';
 
 export interface ArticleData {
   slug: string;
@@ -23,11 +23,22 @@ export interface ArticleData {
   sections: {
     heading: string;
     paragraphs: string[];
+    example?: {
+      label: string;
+      text: string;
+    };
+    closingParagraphs?: string[];
     table?: {
       headers: string[];
       rows: string[][];
     };
     quote?: string;
+  }[];
+  docLinks?: {
+    tag: string;
+    title: string;
+    href: string;
+    external?: boolean;
   }[];
   faq?: {
     q: string;
@@ -93,6 +104,15 @@ const breadcrumbs = [
               {sec.paragraphs.map((p) => (
                 <p set:html={pr(p)} />
               ))}
+              {sec.example && (
+                <aside class="art-example">
+                  <div class="art-example-label">{sec.example.label}</div>
+                  <p set:html={pr(sec.example.text)} />
+                </aside>
+              )}
+              {sec.closingParagraphs?.map((p) => (
+                <p set:html={pr(p)} />
+              ))}
               {sec.quote && (
                 <blockquote class="art-quote">
                   <p set:html={pr(sec.quote)} />
@@ -156,6 +176,27 @@ const breadcrumbs = [
           </section>
         )}
       </div>
+
+      {article.docLinks && article.docLinks.length > 0 && (
+        <div class="art-related">
+          <h3>{lang === 'zh' ? '相关帮助文档与网页入口' : 'Help Docs & Web Access'}</h3>
+          <div class="links-grid">
+            {article.docLinks.map((doc) => (
+              <a
+                class="link-card"
+                href={doc.external ? doc.href : localizeDocsPath(lang, doc.href)}
+                target={doc.external ? '_blank' : undefined}
+                rel={doc.external ? 'noopener noreferrer' : undefined}
+              >
+                <span class="lc-tag">{doc.tag}</span>
+                <span class="lc-title">
+                  {doc.title} {doc.external ? '↗' : '→'}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
 
       {relatedArticles.length > 0 && (
         <div class="art-related">
@@ -286,6 +327,31 @@ const breadcrumbs = [
   }
   .art-prose p:last-child {
     margin-bottom: 0;
+  }
+
+  .art-example {
+    margin: 24px 0;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: var(--pearl-2);
+    border-left: 3px solid var(--accent-ink);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .art-example-label {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    margin-bottom: 8px;
+  }
+  .art-example p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--ink);
   }
 
   .art-quote {

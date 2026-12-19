@@ -1,0 +1,44 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogArticlePage from '../../../components/pages/BlogArticlePage.astro';
+import { prPlain, t } from '../../../i18n';
+import { ARTICLES_EN } from '../../../config/blog-data';
+import { blogArticleSchema, breadcrumbListSchema } from '../../../config/schema';
+
+const copy = t('en');
+const article = ARTICLES_EN['editable-memory-and-trackable-plans'];
+const plainTitle = prPlain(article.title);
+const plainDesc = prPlain(article.description);
+const keywords = 'Sholarel, personal digital life, editable AI memory, chat to to-do, cross-device AI workflow';
+
+const schema = [
+  blogArticleSchema({
+    title: plainTitle,
+    description: plainDesc,
+    url: 'https://sholarel.instarmony.com/en/blog/editable-memory-and-trackable-plans.html',
+    datePublished: article.date,
+    lang: 'en',
+    articleSection: article.categoryLabel,
+    keywords,
+  }),
+  breadcrumbListSchema([
+    { name: copy.nav.home, url: 'https://sholarel.instarmony.com/en/' },
+    { name: copy.nav.blog, url: 'https://sholarel.instarmony.com/en/blog.html' },
+    { name: plainTitle, url: 'https://sholarel.instarmony.com/en/blog/editable-memory-and-trackable-plans.html' },
+  ]),
+];
+---
+
+<Base
+  lang="en"
+  path="/blog/editable-memory-and-trackable-plans.html"
+  title={`${plainTitle} — Sholarel Blog`}
+  description={plainDesc}
+  keywords={keywords}
+  ogType="article"
+  publishedTime={article.date}
+  articleSection={article.categoryLabel}
+  jsonLd={schema}
+>
+  <BlogArticlePage lang="en" article={article} />
+</Base>

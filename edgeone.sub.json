@@ -439,6 +439,16 @@
       "source": "/en/contact",
       "destination": "/en/contact.html",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/editable-memory-and-trackable-plans",
+      "destination": "/blog/editable-memory-and-trackable-plans.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/editable-memory-and-trackable-plans",
+      "destination": "/en/blog/editable-memory-and-trackable-plans.html",
+      "statusCode": 301
     }
   ],
   "headers": [

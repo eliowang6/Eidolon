@@ -2180,6 +2180,15 @@
     ],
     "articles": [
       {
+        "slug": "editable-memory-and-trackable-plans",
+        "category": "guide",
+        "categoryLabel": "Everyday Guide",
+        "title": "Why Editable Memory and Trackable Plans Outlast Endless Chat Logs",
+        "description": "As daily work spans computer, phone, and browser, a personal digital life earns lasting trust by keeping memory inspectable and turning chat plans into clear to-dos.",
+        "date": "2026-12-19",
+        "readTime": "4"
+      },
+      {
         "slug": "gpt-6-3-astra-day-1-on-sholarel",
         "category": "digital-life",
         "categoryLabel": "Companionship",
