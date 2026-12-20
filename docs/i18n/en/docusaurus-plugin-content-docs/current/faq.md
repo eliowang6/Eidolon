@@ -10,14 +10,15 @@ description: "Answers to the questions we hear most: platforms, the Windows Smar
 ## Installation & Launch
 
 ### What platforms are supported?
-Sholarel is available on **Windows Desktop**, **Android**, and **Web**. macOS and iOS versions are planned.
+[Open Sholarel Lite](https://web.sholarel.instarmony.com/?utm_source=docs&utm_medium=guide&utm_campaign=first_chat&utm_content=en) on an iPhone, Mac or other device with a browser. Standalone apps are available for Windows and Android.
 
-### Windows shows "Windows protected your PC" during installation?
-This is Windows SmartScreen warning for unsigned apps. Click "More info" → "Run anyway" to proceed with installation.
+### What if Windows displays a warning?
+
+Cancel the installation and check where the file came from. If you cannot verify the source, use the web version.
 
 ### White screen / won't load after launch?
 - Check your network connection
-- Try disabling antivirus software and restarting
+- Restart the app. If the problem persists, try the web version.
 - Confirm your system meets requirements (Windows 10 1803+)
 
 ### Android installation failed?
@@ -30,7 +31,7 @@ This is Windows SmartScreen warning for unsigned apps. Click "More info" → "Ru
 ## Account
 
 ### Forgot my password?
-Currently, please contact the admin to reset your password. Self-service recovery will be available in future versions.
+Select **Forgot password** on the sign-in screen and follow the instructions. Select **Forgot username** if you need to recover your username.
 
 ### Can I change my username?
 Usernames cannot be changed after registration. Nicknames can be changed anytime.

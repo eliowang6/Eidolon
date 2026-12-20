@@ -2,30 +2,21 @@
 sidebar_position: 3
 slug: /account
 title: Account Management
-description: "Sign up with a username and password, no email needed. Covers nickname and invite-code rules, password resets, account switching and cross-device sync. The invite code is optional and only unlocks friend referrals or gift-card perks."
+description: "Create a Sholarel account with a username, email address and password. An invite code is optional. Learn how to sign in and recover access across devices."
 ---
 
 # Account Management
 
-Sholarel uses a simple username + password authentication system — no email verification required. Register and start using immediately.
+[Open Sholarel Lite](https://web.sholarel.instarmony.com/?utm_source=docs&utm_medium=guide&utm_campaign=first_chat&utm_content=en) or launch the app. If you have an account, sign in with your username or email.
 
----
+## Create an account
 
-## Register an Account
+1. Select **Create account** on the sign-in screen.
+2. Enter a username, email address and password of at least 8 characters. Select **Continue**.
+3. Enter your preferred name, choose Fea or Ael and select your pronoun preference. You can leave the invitation code blank.
+4. Read the terms and privacy policy. If you agree, accept them and select **Enter Sholarel**.
 
-1. Open Sholarel and click the **"Register"** tab on the login page
-2. Fill in the registration form:
-
-| Field | Requirements | Description |
-|--------|-------------|-------------|
-| Username | 3–64 chars, letters/numbers/underscores/hyphens | Used for login, cannot be changed |
-| Nickname | Any text | The name AI uses to address you |
-| Password | At least 8 characters | Include letters and numbers recommended |
-| Confirm Password | Must match password | Prevents typos |
-| Invite Code | Optional | Enter a friend's referral or gift-card code for perks; leave it blank to register directly |
-| Gender | Male/Female | Helps AI understand you better |
-
-3. Click **"Create Account & Enter"** — you'll be automatically logged in after registration
+Use an email address you can access. Select **Forgot password** on the sign-in screen and follow the instructions. Select **Forgot username** if you need to recover your username.
 
 :::info About Invite Codes
 The invite code is optional and only unlocks friend referrals or gift-card perks. Subscriptions and Chrono Dew never need an invite code — you can check out directly.
@@ -38,8 +29,8 @@ To chat with other users, join our official community: the [QQ group](https://qm
 ## Login
 
 1. Open Sholarel — the login page is shown by default
-2. Enter your username and password
-3. Click **"Login & Enter"**
+2. Enter your username or email, then your password
+3. Click **"Sign in"**
 
 After logging in, the system automatically syncs your conversation history, memories, and personalization settings.
 

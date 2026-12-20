@@ -24,7 +24,6 @@ export function organizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Sholarel',
-    alternateName: 'Eidolon',
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/docs/img/logo.svg`,
   };

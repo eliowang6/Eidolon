@@ -157,7 +157,7 @@ const breadcrumbs = [
           </ul>
           <div class="art-cta-row">
             <a class="btn btn-holo" href={pUrl('/download.html')}>{copy.common.ctaDownload}</a>
-            <a class="btn btn-ghost" href={SITE.webApp} target="_blank" rel="noopener">{lang === 'zh' ? '免安装网页端尝鲜' : 'Try Sholarel Lite on Web'} ↗</a>
+            <a class="btn btn-ghost" href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener">{lang === 'zh' ? '免安装网页端尝鲜' : 'Try Sholarel Lite on Web'} ↗</a>
             <a class="btn btn-ghost" href={pUrl('/pricing.html')}>{copy.nav.pricing} →</a>
           </div>
         </section>

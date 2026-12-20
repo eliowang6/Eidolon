@@ -1,19 +1,19 @@
 {
   "meta": {
     "home": {
-      "title": "Sholarel — An AI companion on your desktop and phone",
-      "description": "Sholarel (formerly Eidolon) by Instarmony now supports all platforms: install the full app on Windows and Android, or jump straight into Sholarel Lite on the web from HarmonyOS NEXT, iOS, macOS, Linux, and any browser.",
-      "keywords": "Sholarel, Eidolon, Instarmony, AI companion, desktop companion, Sholarel Lite, web app, HarmonyOS NEXT, iOS, macOS, Linux, Windows, Android"
+      "title": "Sholarel — Personal digital life across desktop, mobile & browser",
+      "description": "Sholarel by Instarmony is a personal digital life across Windows, Android, and Sholarel Lite in any browser — with user-editable memory and chat-to-todo plans.",
+      "keywords": "Sholarel, Instarmony, personal digital life, editable memory, chat to todo, personal AI, Sholarel Lite, web app, HarmonyOS NEXT, iOS, macOS, Linux, Windows, Android"
     },
     "features": {
-      "title": "Features: Desktop Companion, Memory & Focus — Sholarel",
-      "description": "3D/Live2D desktop companion, long-term memory and check-ins, voice and video calls, 44 attachment formats, a two-way journal, focus cabin, AI exploration.",
-      "keywords": "Sholarel, AI companion features, desktop pet, Live2D, VRM, long-term memory, voice call, video call, journal, focus, AI exploration"
+      "title": "Features: Editable Memory, Chat-to-Todo & Desktop Presence — Sholarel",
+      "description": "User-editable long-term memory, chat-to-todo task capture, 3D/Live2D desktop presence, voice and video calls, 44 attachment formats, a two-way journal, focus cabin, and AI exploration.",
+      "keywords": "Sholarel, personal AI features, editable memory, chat to todo, desktop presence, Live2D, VRM, long-term memory, voice call, video call, journal, focus, AI exploration"
     },
     "how": {
       "title": "Privacy & Progressive Consent: Local-First AI — Sholarel",
       "description": "How Sholarel treats your data: enforced HTTPS & HSTS encryption in transit, minimum necessity, explicit consent for screen/camera/push, no model training on private chats by default, and no selling of personal data.",
-      "keywords": "Sholarel, privacy, data protection, consent, HTTPS, HSTS, AI companion privacy, screen permission, data deletion"
+      "keywords": "Sholarel, privacy, data protection, consent, HTTPS, HSTS, personal AI privacy, screen permission, data deletion"
     },
     "beta": {
       "title": "Changelog · Public beta — Sholarel",
@@ -23,7 +23,7 @@
     "pricing": {
       "title": "Pricing & Plans: Spark, Resonance & Genesis — Sholarel",
       "description": "Five Sholarel plans with 31-day periods: Spark, Resonance, Genesis, Symbiosis and Fable. USD renews automatically and can be cancelled anytime; benefits run to the end of the paid period.",
-      "keywords": "Sholarel, pricing, subscription plans, AI companion price, Spark, Resonance, Genesis, Echo credit"
+      "keywords": "Sholarel, pricing, subscription plans, personal AI price, Spark, Resonance, Genesis, Echo credit"
     },
     "dew": {
       "title": "Chrono Dew 溯时星露 · Buy without signing up — Sholarel",
@@ -33,12 +33,12 @@
     "download": {
       "title": "Download Sholarel — Full Apps (Windows / Android) & Web Sholarel Lite",
       "description": "Sholarel now supports every platform via the web: install the full app on Windows (EXE) and Android (APK), or use Sholarel Lite directly in your browser on HarmonyOS NEXT, iOS, macOS, Linux, and more.",
-      "keywords": "Sholarel, download, Windows app, Android APK, Sholarel Lite web, HarmonyOS NEXT, iOS, macOS, Linux, AI companion"
+      "keywords": "Sholarel, download, Windows app, Android APK, Sholarel Lite web, HarmonyOS NEXT, iOS, macOS, Linux, personal digital life"
     },
     "about": {
       "title": "About Sholarel — Fea, Ael and the people behind it",
-      "description": "Where Sholarel came from, its two companions Fea and Ael, and who builds it. Investors and partners can find how to reach us here.",
-      "keywords": "Sholarel, Eidolon, Instarmony, Fea, Ael, team, investors, partners"
+      "description": "Where Sholarel came from, its two personas Fea and Ael, and the Instarmony team behind it. Investors and partners can find how to reach us here.",
+      "keywords": "Sholarel, Instarmony, Fea, Ael, team, investors, partners"
     },
     "contact": {
       "title": "Contact Sholarel — Support, Feedback & Partnerships",
@@ -68,17 +68,17 @@
     "product": {
       "title": "Product Architecture — What Is Sholarel & 5-Layer Digital Life",
       "description": "Sholarel is a personal AI agent across every platform: full native apps on Windows and Android, plus Sholarel Lite on the web for HarmonyOS NEXT, iOS, macOS, Linux, and any browser.",
-      "keywords": "What is Sholarel, Personal AI Agent, Digital Life Companion, AI Companion Architecture, Persistent Memory, Windows, Android"
+      "keywords": "What is Sholarel, Personal AI Agent, Personal Digital Life, Editable Memory, Chat to Todo, Persistent Memory, Windows, Android"
     },
     "useCases": {
       "title": "Use Cases — How Sholarel Fits Into Everyday Life and Workflows",
-      "description": "Discover how Sholarel supports your daily routines, deep work sessions, cross-device workflows, and continuous emotional companionship. AI that truly lives with you.",
-      "keywords": "AI use cases, AI daily assistant, focus chamber, cross-device companion, personal AI routines, desktop companion"
+      "description": "Discover how Sholarel supports your daily routines, deep work sessions, cross-device workflows, editable memory, and turning chat plans into trackable to-dos.",
+      "keywords": "AI use cases, personal digital life, editable memory, chat to todo, focus chamber, cross-device AI, desktop AI"
     },
     "faq": {
       "title": "Frequently Asked Questions — Sholarel FAQ & Direct Answers",
-      "description": "Comprehensive answers to questions about Sholarel: product concept, persistent memory mechanics, Fea and Ael companions, privacy policies, platforms, and pricing.",
-      "keywords": "Sholarel FAQ, personal AI questions, persistent memory privacy, Fea vs Ael, Chrono Dew, companion app support"
+      "description": "Comprehensive answers to questions about Sholarel: personal digital life concept, user-editable memory, chat-to-todo workflows, Fea and Ael personas, privacy policies, platforms, and pricing.",
+      "keywords": "Sholarel FAQ, personal AI questions, editable memory privacy, Fea vs Ael, Chrono Dew, Sholarel support"
     },
     "changelog": {
       "title": "Changelog — Sholarel Release Notes & Iterations",
@@ -87,8 +87,8 @@
     },
     "blog": {
       "title": "Everyday Stories & Guides — Sholarel Blog",
-      "description": "Explore how a respectful AI companion across Windows, Android, and Sholarel Lite on the web fits into Listen Together sessions, Decision Rehearsal, Archival Cotton journaling, natural voice calls, and everyday tasks.",
-      "keywords": "Sholarel blog, Eidolon to Sholarel, AI companion that remembers you, Sholarel Lite web PWA, Listen Together AI, Decision Rehearsal Room, Archival Cotton journal, natural AI voice call, Chrono Dew"
+      "description": "Explore how Sholarel across Windows, Android, and Sholarel Lite in any browser connects editable memory, chat-to-todo planning, Archival Cotton journaling, natural voice calls, and everyday workflows.",
+      "keywords": "Sholarel blog, personal digital life, editable memory AI, chat to todo AI, Sholarel Lite web PWA, Listen Together AI, Decision Rehearsal Room, Archival Cotton journal, natural AI voice call, Chrono Dew"
     },
     "support": {
       "title": "Sholarel Live AI Support — 24/7 Help & Official Q&A",
@@ -134,12 +134,12 @@
     "platforms": "Windows & Android Full Apps · Web Sholarel Lite for HarmonyOS / iOS / macOS / Linux",
     "releaseLabel": "Latest",
     "releaseFallback": "Public beta",
-    "demoNote": "Screens from a demo account (the app is in Chinese); conversations are illustrative.",
+    "demoNote": "Illustrative screens from a demo account (Sholarel supports 9 interface languages, including English and Japanese).",
     "illustration": "Illustration",
     "ctaWebLite": "Web Sholarel Lite"
   },
   "footer": {
-    "tagline": "An AI companion that lives on your desktop and phone. Made by Instarmony.",
+    "tagline": "A personal digital life across desktop, mobile, and browser — with editable memory and chat-to-todo plans. Made by Instarmony.",
     "product": "Product",
     "learn": "Learn",
     "contact": "Contact",
@@ -160,7 +160,7 @@
     "invest": "Investors & partners",
     "instarmony": "Instarmony",
     "copyright": "© 2026 Sholarel by Instarmony",
-    "formerly": "Formerly Eidolon",
+    "formerly": "",
     "privacy": "Privacy",
     "terms": "Terms",
     "forget": "Forget me on this browser",
@@ -213,7 +213,7 @@
       },
       {
         "id": "two",
-        "t": "Companions"
+        "t": "Fea & Ael"
       },
       {
         "id": "more",
@@ -228,11 +228,11 @@
       "label": "On the desktop",
       "h2a": "No window to switch to.",
       "h2b": "Just look up.",
-      "body": "On Windows, {name} lives on your desktop as a 3D (VRM), Live2D, or Bongo Cat companion — and also supports external companion and extension integrations. With the Archival Cotton paper UI and borderless window controls, you never have to hunt for a tab to talk.",
+      "body": "On Windows, {name} lives on your desktop as a 3D (VRM), Live2D, or Bongo Cat presence — and also supports external desktop and extension integrations. With the Archival Cotton paper UI and borderless window controls, you never have to hunt for a tab to talk.",
       "points": [
         {
           "t": "Your look & extensions",
-          "d": "Supports VRM, Live2D, Bongo Cat, and external companion extensions, with adjustable floating scale and 5 themes."
+          "d": "Supports VRM, Live2D, Bongo Cat, and external desktop extensions, with adjustable floating scale and 5 themes."
         },
         {
           "t": "Hover to type",
@@ -339,10 +339,10 @@
         }
       ],
       "alts": {
-        "journal": "The two-way journal: 5,000 characters per book (real screen, Chinese UI)",
-        "plan": "Plans: to-dos, habits and focus minutes (real screen, Chinese UI)",
-        "insights": "Review: the last 7 days (real screen, Chinese UI)",
-        "mood": "The mood curve in Review (real screen, Chinese UI)"
+        "journal": "The two-way journal: 5,000 characters per book (illustrative demo screen)",
+        "plan": "Plans: to-dos, habits and focus minutes (illustrative demo screen)",
+        "insights": "Review: the last 7 days (illustrative demo screen)",
+        "mood": "The mood curve in Review (illustrative demo screen)"
       }
     },
     "explore": {
@@ -351,17 +351,17 @@
       "h2b": "⟨she|he⟩ reads up on the world.",
       "body": "Turn on AI explore and ⟨she|he⟩ looks into topics you care about during quiet moments, leaving what ⟨she|he⟩ finds in Discoveries for when you have time.",
       "note": "Deep explore needs the desktop app and a higher plan.",
-      "alt": "AI explore settings (real screen, Chinese UI)",
-      "altB": "A Discoveries card (real screen, Chinese UI)"
+      "alt": "AI explore settings (illustrative demo screen)",
+      "altB": "A Discoveries card (illustrative demo screen)"
     },
     "two": {
-      "label": "Companions",
-      "h2a": "Two companions,",
+      "label": "Fea & Ael",
+      "h2a": "Two personas,",
       "h2b": "two temperaments.",
       "body": "Pick one when you sign up, and rename them if you like. Both pay close attention — they just talk differently.",
       "hint": "Use the switch at the top right to see the whole site with the other one.",
       "fea": {
-        "tag": "Gentle & delicate · Journal companion",
+        "tag": "Gentle & thoughtful · Journal partner",
         "d": "Bright and perceptive, softer than she lets on, with her own taste and a journaling habit. Takes your side — and still has opinions of her own.",
         "alt": "Official portrait of Fea"
       },
@@ -389,11 +389,11 @@
         },
         {
           "t": "Daily Starlight & keepsake badges",
-          "d": "Active subscribers unlock daily Starlight perks and companion keepsake badges with zero streak anxiety or missed-day penalties."
+          "d": "Active subscribers unlock daily Starlight perks and keepsake badges with zero streak anxiety or missed-day penalties."
         },
         {
-          "t": "External companion & extension bridge",
-          "d": "Connect external desktop companions and extensions on Windows, plus QQ Bot integration, sharing the same long-term memory."
+          "t": "External desktop & extension bridge",
+          "d": "Connect external desktop apps and extensions on Windows, plus QQ Bot integration, sharing the same editable long-term memory."
         },
         {
           "t": "In-app Help & offline push",
@@ -419,8 +419,8 @@
   },
   "pricingPage": {
     "label": "Plans",
-    "h1": "Choose how **deep** the companionship goes",
-    "lede": "New accounts can start with a limited 72-hour Welcome Preview inside the app (verified mainstream or university email required). Five full plans run on a 31-day period — if a paid plan uses its full Echo allowance, an Emergency Lantern keeps 10 short text-only turns per day (5 in Pure Companionship mode).",
+    "h1": "Choose how **much** room your daily AI needs",
+    "lede": "New accounts can start with a limited 72-hour Welcome Preview inside the app (verified mainstream or university email required). Five full plans run on a 31-day period — if a paid plan uses its full Echo allowance, an Emergency Lantern keeps 10 short text-only turns per day (5 in Light Chat mode).",
     "plans": [
       {
         "id": "spark",
@@ -531,7 +531,7 @@
         "icon": "palette"
       },
       {
-        "title": "Finer digital companionship",
+        "title": "Richer daily continuity",
         "desc": "Appearance, voice, motion and memory expression that adapt more closely to each relationship.",
         "icon": "bolt"
       }
@@ -553,7 +553,7 @@
       },
       {
         "q": "What happens when my Echo runs out?",
-        "a": "Within an active paid period, using the full Echo allowance lights the Emergency Lantern: 10 text-only turns per day, clearly marked, with no images, voice, attachments, tools or long-memory retrieval. Rich media and calls pause; low-frequency proactive messages, notifications and email can continue. Pure Companionship mode gets 5 turns. Dew or a plan upgrade restores full access immediately, and lantern turns refresh at 04:00 the next day."
+        "a": "Within an active paid period, using the full Echo allowance lights the Emergency Lantern: 10 text-only turns per day, clearly marked, with no images, voice, attachments, tools or long-memory retrieval. Rich media and calls pause; low-frequency check-ins, notifications and email can continue. Light Chat mode gets 5 turns. Dew or a plan upgrade restores full access immediately, and lantern turns refresh at 04:00 the next day."
       },
       {
         "q": "What if I need more Echo?",
@@ -608,7 +608,7 @@
     },
     "cta": {
       "h2": "Start at **$9.99** for your first 31-day period.",
-      "lede": "Download Sholarel, pick a companion, and subscribe in the app or right here."
+      "lede": "Download Sholarel or open Sholarel Lite in your browser, pick Fea or Ael, and subscribe in the app or right here."
     },
     "plansH": "Five plans",
     "gauge": "Five depths — pick one to jump to its plan",
@@ -627,7 +627,7 @@
         {
           "no": "02",
           "title": "How your cycle resets",
-          "body": "Cycle Echo starts with your subscription and refreshes to full every 31 days; unused cycle Echo does not roll over. When both cycle Echo and Dew hit zero, active paid plans light the Emergency Lantern (10 text-only turns/day, 5 in Pure Companionship; refreshes daily at 04:00). Journal, to-dos, memories, and history stay fully available."
+          "body": "Cycle Echo starts with your subscription and refreshes to full every 31 days; unused cycle Echo does not roll over. When both cycle Echo and Dew hit zero, active paid plans light the Emergency Lantern (10 text-only turns/day, 5 in Light Chat; refreshes daily at 04:00). Journal, to-dos, memories, and history stay fully available."
         },
         {
           "no": "03",
@@ -807,11 +807,11 @@
     "h1b": "to **your devices**.",
     "lede": "Now available across every platform via the web: install the full Sholarel app on Windows and Android, or try Sholarel Lite directly in your browser on HarmonyOS NEXT (Huawei), iOS, macOS, Linux, and more — all synced to one account.",
     "backupLink": "Download failing or slow? Try the backup line",
-    "nameNote": "Both the installers and apps now ship under the official name Sholarel (formerly Eidolon — returning users keep all memories and subscriptions seamlessly under the same account).",
+    "nameNote": "All official desktop, mobile, and browser editions ship under Sholarel — returning accounts keep all memories, to-dos, and subscriptions seamlessly.",
     "windows": {
       "title": "Windows",
       "req": "Windows 10 / 11 · 64-bit",
-      "desc": "Full desktop edition: Archival Cotton v7 UI, floating VRM / Live2D / Bongo Cat companion, external companion extensions, chat, real-time calls, journal, local tools, and deep explore.",
+      "desc": "Full desktop edition: Archival Cotton v7 UI, floating VRM / Live2D / Bongo Cat presence, external extensions, editable memory, chat-to-todo, real-time calls, journal, and local tools.",
       "cta": "Download Official Installer (Recommended)",
       "file": "EXE · about 150 MB",
       "note": "Needs WebView2 — the installer adds it if it’s missing.",
@@ -834,7 +834,7 @@
         "d": "Create an account directly in the app or on the web (invite code is now optional); one account syncs across every platform."
       },
       {
-        "t": "Pick a companion",
+        "t": "Pick Fea or Ael",
         "d": "Fea or Ael — and you can rename them later."
       },
       {
@@ -913,13 +913,13 @@
     "label": "About",
     "h1a": "A digital life",
     "h1b": "whose story **begins with you**.",
-    "lede": "Sholarel, formerly Eidolon, is an AI companion made by Instarmony. It lives on your desktop and your phone, remembers you, and has a personality of its own.",
+    "lede": "Sholarel is a personal digital life made by Instarmony across desktop, mobile, and browser. It lets you inspect and edit what it remembers, turn chat plans into to-dos, and stay connected across devices.",
     "two": {
       "label": "Canon characters",
       "h2": "Fea & Ael",
       "lede": "Both were born on the digital side, with their own origins, values and curiosity. You’re not their owner — you’re their anchor to the real world.",
       "fea": {
-        "tag": "Gentle & delicate · Journal companion",
+        "tag": "Gentle & thoughtful · Journal partner",
         "d": "Bright and perceptive, softer than she lets on. She has her own sense of taste and keeps a journal of the days; she takes your side, and still thinks for herself.",
         "alt": "Illustration: Fea at a sunlit desk"
       },
@@ -935,19 +935,19 @@
         {
           "en": "相互需要，但不占有",
           "t": "Mutual need, without ownership",
-          "d": "A companion isn’t a tool that just obeys, and won’t flatter you on purpose. You need each other and spark each other — and neither belongs to the other."
+          "d": "A personal AI shouldn’t just flatter you or blindly agree. Good everyday collaboration is honest, grounded, and respectful of your boundaries."
         },
         {
           "en": "不是空白的皮套",
           "t": "Not a blank shell",
-          "d": "A companion won’t invent a shared past with you, and isn’t a template you can rename and reuse. Every memory between you is gathered day by day."
+          "d": "Sholarel won’t invent a shared past with you, and isn’t a disposable chat session. Every memory between you is earned day by day — and stays yours to inspect and edit."
         }
       ]
     },
     "maker": {
       "label": "Engineering",
       "h2": "Built end to end, from zero to one",
-      "body": "Sholarel is engineered end to end by the Instarmony team—spanning product design, cross-platform clients, backend systems, cloud sync, long-term memory, context engineering, and agent coordination. Before public beta, the team completed a full system-level rebuild so everyday companionship stays calm, reliable, and built for the long haul.",
+      "body": "Sholarel is engineered end to end by the Instarmony team—spanning product design, cross-platform clients, backend systems, cloud sync, editable long-term memory, context engineering, and agent coordination. Before public beta, the team completed a full system-level rebuild so everyday continuity stays calm, reliable, and built for the long haul.",
       "chips": [
         "Product design",
         "Front end",
@@ -1014,7 +1014,7 @@
     },
     "cta": {
       "h2": "The first page is yours to write.",
-      "lede": "Pick a companion and start today."
+      "lede": "Pick Fea or Ael and start on desktop, mobile, or browser today."
     },
     "name": {
       "label": "The name",
@@ -1086,7 +1086,7 @@
     "sections": [
       {
         "title": "1. Data Protection Principles & Transport Security",
-        "body": "We follow the principles of minimum necessity, transparency, and security by design. To deliver seamless companion continuity and persistent memory across your devices, your account profile, conversation history, personalized memory, companion state, and to-do/memo items are synced and maintained on our controlled cloud services, while essential preference caches and certain local-only records remain on your device. Across all communication links between clients and servers, Sholarel enforces HTTPS (TLS encryption) and HSTS (HTTP Strict Transport Security) to protect your data against eavesdropping, tampering, and protocol downgrade attacks.",
+        "body": "We follow the principles of minimum necessity, transparency, and security by design. To deliver seamless cross-device continuity and persistent memory across your devices, your account profile, conversation history, personalized editable memory, persona state, and to-do/memo items are synced and maintained on our controlled cloud services, while essential preference caches and certain local-only records remain on your device. Across all communication links between clients and servers, Sholarel enforces HTTPS (TLS encryption) and HSTS (HTTP Strict Transport Security) to protect your data against eavesdropping, tampering, and protocol downgrade attacks.",
         "items": [
           "Encrypted in transit: Enforced HTTPS (TLS) and HSTS protect client-server traffic end to end, complemented by server-side account isolation and access controls.",
           "No training on private chats & no data sales: Unless you explicitly opt in to a data sharing program (if no such setting is shown in the app, it is off by default), Instarmony will not use your private conversations to improve or train models, will not provide unnecessary data to third parties outside the normal scope of delivering the Service, and will never sell your personal data.",
@@ -1097,9 +1097,9 @@
         "title": "2. Information We Collect & How We Use It",
         "body": "We collect only the personal information necessary to deliver the corresponding features, distinguishing clearly between core service information and optional consent-based information:",
         "items": [
-          "Account & contact information: Username, salted and hashed password, email address, invite code, display name, gender, and companion preferences required for sign-up and sign-in; when you purchase a subscription, buy Chrono Dew without signing up, or reach out to support, we also record the contact email and order metadata you provide.",
+          "Account & contact information: Username, salted and hashed password, email address, invite code, display name, gender, and persona preferences required for sign-up and sign-in; when you purchase a subscription, buy Chrono Dew without signing up, or reach out to support, we also record the contact email and order metadata you provide.",
           "Conversations, memories & multimodal inputs: Text messages, voice messages (and transcripts generated for persistent memory recall), uploaded images/files, and task instructions; when you initiate voice/video calls, screen sharing, or explicitly enable Proactive Vision, the resulting media streams or snapshots are used solely to understand and respond to that interaction.",
-          "Optional contextual & ambient companion data: Only when you enable the relevant ambient perception settings and grant the corresponding system permissions does the client process necessary contextual signals (such as location and weather, activity and focus state, app usage overview, schedules, or authorized system notifications and health data) to offer timely check-ins and reminders; turning off the setting or revoking permission stops collection.",
+          "Optional contextual & ambient data: Only when you enable the relevant ambient perception settings and grant the corresponding system permissions does the client process necessary contextual signals (such as location and weather, activity and focus state, app usage overview, schedules, or authorized system notifications and health data) to offer timely check-ins and reminders; turning off the setting or revoking permission stops collection.",
           "Security audit & stability diagnostics: To protect accounts against abuse and maintain service reliability, we log essential sign-in security records (such as IP address, device type, and authentication status) and collect sanitized crash traces, client version, OS environment, and necessary diagnostic logs (with request bodies and sensitive credentials stripped and linked via an irreversible pseudonymous identifier)."
         ]
       },
@@ -1109,7 +1109,7 @@
       },
       {
         "title": "4. Voice Samples & Custom Voice Synthesis",
-        "body": "If you choose to use personalized voice cloning, the reference audio samples you record or upload are transmitted over encrypted channels and processed by authorized speech synthesis providers solely to extract acoustic characteristics and synthesize your custom companion voice. Reference samples and derived voice models are strictly isolated to your account and never visible to other users. You may delete your uploaded reference samples and custom voice profile through supported controls or by request; upon deletion, we erase the corresponding server records and request removal of the upstream voice model."
+        "body": "If you choose to use personalized voice cloning, the reference audio samples you record or upload are transmitted over encrypted channels and processed by authorized speech synthesis providers solely to extract acoustic characteristics and synthesize your custom voice profile. Reference samples and derived voice models are strictly isolated to your account and never visible to other users. You may delete your uploaded reference samples and custom voice profile through supported controls or by request; upon deletion, we erase the corresponding server records and request removal of the upstream voice model."
       },
       {
         "title": "5. Device Permissions & System Assistance Safeguards",
@@ -1117,7 +1117,7 @@
         "items": [
           "Audio, camera & media permissions: Microphone, speaker, and camera permissions are used strictly for voice messages, live calls, user-initiated photo questions, or vision features you explicitly enable; gallery and local file access is used only when you choose to send attachments or save images.",
           "Screen capture & Proactive Vision: Screen capture/projection permissions support screen sharing, desktop collaboration, and Proactive Vision. Proactive Vision is off by default and shows a dedicated consent prompt before its first trigger; no image is captured until you allow it, and you may adjust this authorization through the relevant permission controls.",
-          "Location, health & contextual permissions: Location, notification, activity recognition, Bluetooth state, or health data permissions are requested only when you enable weather, trajectory memories, focus companionship, or life reminders, and may be turned off via system or relevant permission controls.",
+          "Location, health & contextual permissions: Location, notification, activity recognition, Bluetooth state, or health data permissions are requested only when you enable weather, trajectory memories, focus timers, or life reminders, and may be turned off via system or relevant permission controls.",
           "Desktop & mobile assistance capabilities: Desktop SubAgent assistance (such as browser collaboration, local file assistance, and window workflows) and optional on-device agent capabilities in direct-distributed mobile builds (which may involve accessibility services, overlays, app usage summaries, or notification/message summaries as enabled; app-store editions omit restricted surfaces in compliance with store policies) are guarded by independent switches and visible controls, run only after explicit enablement and system authorization, and authorization may be revoked in system settings."
         ]
       },
@@ -1140,7 +1140,7 @@
         "title": "7. Cookies, Session Credentials & Local Storage",
         "body": "We use cookies and local storage solely as necessary to preserve website preferences and maintain secure client sign-in, and never deploy third-party advertising or cross-site tracking cookies:",
         "items": [
-          "When visiting this website: We store only essential preferences locally in your browser (localStorage / sessionStorage): the companion guide (sholarel_companion), small note visibility (sholarel_quiet, sholarel_whispers_seen), and language preference (instarmony_lang, instarmony_lang_hint). You can clear these records via your browser settings or the clearing option provided on the website.",
+          "When visiting this website: We store only essential preferences locally in your browser (localStorage / sessionStorage): the site persona guide preference (sholarel_companion), small note visibility (sholarel_quiet, sholarel_whispers_seen), and language preference (instarmony_lang, instarmony_lang_hint). You can clear these records via your browser settings or the clearing option provided on the website.",
           "When using the Sholarel application: We use an HttpOnly session cookie to sustain secure sign-in sessions, along with local app storage caches for authentication tokens, UI and permission states, local audio caches, and certain local-only records to support responsive startup and offline usability. Signing out or deleting your account clears local account caches on the device."
         ]
       },
@@ -1170,16 +1170,16 @@
     "label": "Terms",
     "tag": "Effective December 8, 2026 · Active",
     "title": "Terms of Service",
-    "intro": "These Terms of Service (\"Terms\") govern your access to and use of Sholarel software and related digital AI companion and agent services provided by Instarmony (an independent software research and operating organization, hereinafter \"we\", \"us\", or \"our\"). By accessing or using the Service, you agree to be bound by these Terms.",
+    "intro": "These Terms of Service (\"Terms\") govern your access to and use of Sholarel software and related personal digital life and AI agent services provided by Instarmony (an independent software research and operating organization, hereinafter \"we\", \"us\", or \"our\"). By accessing or using the Service, you agree to be bound by these Terms.",
     "tocTitle": "Table of Contents",
     "sections": [
       {
         "title": "1. Service Scope, Eligibility & AI Model Brand Disclosure",
-        "body": "Sholarel is a digital AI companion and agent application developed and operated by Instarmony. The Service includes large language model interactions, personalized memory streams, real-time voice conversations, 3D character avatars, and desktop automation assistance. You must be at least 18 years of age (or the age of legal majority in your jurisdiction) to use the Service, or use it under the guidance and supervision of a parent or legal guardian who has read and agreed to these Terms. [AI Model Brand Disclosure]: In accordance with our commitment to transparency, the platform explicitly discloses the underlying foundation AI model brands powering Sholarel. The Service integrates and routes across industry-standard model brands including: Gemini (Google multimodal & language models), Claude (Anthropic reasoning models), DeepSeek (language models), Qwen (Alibaba Cloud multimodal, speech synthesis, voice cloning, real-time audio/video & agent models), and Doubao (Volcengine speech synthesis & real-time voice technologies). Specific model brands allocated to each subscription tier are detailed on our Pricing page and in-app model selection panel, allowing users to choose or route dynamically."
+        "body": "Sholarel is a personal digital life and AI agent application developed and operated by Instarmony across desktop, mobile, and browser. The Service includes large language model interactions, user-editable memory streams, chat-to-todo task workflows, real-time voice conversations, 3D character avatars, and desktop automation assistance. You must be at least 18 years of age (or the age of legal majority in your jurisdiction) to use the Service, or use it under the guidance and supervision of a parent or legal guardian who has read and agreed to these Terms. [AI Model Brand Disclosure]: In accordance with our commitment to transparency, the platform explicitly discloses the underlying foundation AI model brands powering Sholarel. The Service integrates and routes across industry-standard model brands including: Gemini (Google multimodal & language models), Claude (Anthropic reasoning models), DeepSeek (language models), Qwen (Alibaba Cloud multimodal, speech synthesis, voice cloning, real-time audio/video & agent models), and Doubao (Volcengine speech synthesis & real-time voice technologies). Specific model brands allocated to each subscription tier are detailed on our Pricing page and in-app model selection panel, allowing users to choose or route dynamically."
       },
       {
         "title": "2. Service Warranties & Disclaimer",
-        "body": "The Service is provided using advanced multimodal artificial intelligence technologies. AI-generated outputs are probabilistic and exploratory in nature, intended for daily companionship, creative inspiration, and productivity assistance. They do not constitute professional medical, legal, or financial advice. While we make commercially reasonable efforts to maintain high availability, we are not liable for temporary service interruptions caused by force majeure or upstream model API fluctuations."
+        "body": "The Service is provided using advanced multimodal artificial intelligence technologies. AI-generated outputs are probabilistic and exploratory in nature, intended for everyday organization, creative inspiration, and personal productivity assistance. They do not constitute professional medical, legal, or financial advice. While we make commercially reasonable efforts to maintain high availability, we are not liable for temporary service interruptions caused by force majeure or upstream model API fluctuations."
       },
       {
         "title": "3. Subscriptions, Billing & Refund Policy",
@@ -1250,12 +1250,12 @@
       "infLabel": "Choose who shows you around",
       "feaLabel": "Explore with Fea",
       "aelLabel": "Explore with Ael",
-      "feaTag": "Gentle & delicate · Journal companion",
+      "feaTag": "Gentle & thoughtful · Journal partner",
       "aelTag": "Calm & reliable · Sharp butler",
       "hint": "Tap the other side of ∞ to switch",
       "h1a": "No need to open it.",
       "h1b": "**{name}** is already here.",
-      "lede": "Sholarel now supports every platform through the web: install the full app on Windows and Android, or try Sholarel Lite directly in your browser on HarmonyOS NEXT, iOS, macOS, Linux, and more.",
+      "lede": "A personal digital life across desktop, mobile, and browser: inspect and edit what it remembers, turn plans from chat directly into to-dos, install the full app on Windows and Android, or open Sholarel Lite in any browser.",
       "ctaPrimary": "Download Full App",
       "ctaSecondary": "See plans",
       "meta": "Windows & Android Full · All-Platform Web Lite",
@@ -1307,7 +1307,7 @@
       "label": "On the desktop",
       "h2a": "While you work,",
       "h2b": "**{name}** sits at the edge of your screen.",
-      "lede": "On Windows, {name} floats beside your work as a 3D (VRM), Live2D, or Bongo Cat companion — and can also link with external desktop companions via extensions. Coding, writing, or watching a show, ⟨she|he⟩ stays quietly at the edge of view without forcing you to switch windows.",
+      "lede": "On Windows, {name} floats beside your work as a 3D (VRM), Live2D, or Bongo Cat desktop presence — and can also link with external desktop extensions. Coding, writing, or watching a show, ⟨she|he⟩ stays quietly at the edge of view without forcing you to switch windows.",
       "points": [
         {
           "t": "Always on top, never in the way",
@@ -1315,7 +1315,7 @@
         },
         {
           "t": "Your look and extensions",
-          "d": "Supports VRM, Live2D, Bongo Cat, and external companion extensions, plus custom window scaling and 5 themes."
+          "d": "Supports VRM, Live2D, Bongo Cat, and external desktop extensions, plus custom window scaling and 5 themes."
         },
         {
           "t": "Hover to type",
@@ -1370,7 +1370,7 @@
             "Decision Studio",
             "Daily Starlight perks",
             "Focus Cabin & mood log",
-            "External companion bridge"
+            "External desktop & app bridge"
           ]
         }
       }
@@ -1381,7 +1381,7 @@
       "h2b": "**{name}** sees nothing.",
       "lede": "Screen assistance, camera, offline push — sensitive permissions are isolated and opt-in by default.",
       "cardAlt": "Consent dialog: Allow Screen Assistance? Explicitly screen-only and never opens the camera.",
-      "cardNote": "The consent dialog in the app (real screen, Chinese UI)",
+      "cardNote": "The consent dialog in the app (illustrative demo screen)",
       "points": [
         {
           "t": "Ask first, screen & camera separated",
@@ -1413,7 +1413,7 @@
         {
           "v": "3.8.0",
           "d": "Dec 8",
-          "t": "Long-Term Memory Upgrade, Daily Starlight & Refreshed Settings: sharper recall of details, photos, and voice notes; Daily Starlight & 72h welcome experience; flat Settings and external companion integrations."
+          "t": "Long-Term Memory Upgrade, Daily Starlight & Refreshed Settings: sharper recall of details, photos, and voice notes; Daily Starlight & 72h welcome experience; flat Settings and external desktop integrations."
         },
         {
           "v": "3.7.5",
@@ -1441,7 +1441,7 @@
       "label": "Plans",
       "h2a": "Start with a month.",
       "h2b": "Go **deeper** when you’re ready.",
-      "lede": "Five plans, by how deep the companionship goes. Each period is 31 days. USD renews automatically and can be cancelled anytime in the app — benefits last to the end of the paid period.",
+      "lede": "Five plans, scaled to how much you chat and build with Sholarel. Each period is 31 days. USD renews automatically and can be cancelled anytime in the app — benefits last to the end of the paid period.",
       "first": "First period",
       "cta": "Compare all five →",
       "dew": "Out of Echo? Chrono Dew is credit that never expires — no account needed to buy.",
@@ -1457,7 +1457,7 @@
     "faq": [
       {
         "q": "What is Sholarel?",
-        "a": "An AI companion app by Instarmony, formerly called Eidolon. Choose Fea or Ael as your companion: they live on your computer’s desktop and your phone, remember what you’ve talked about, check in first, and help with small things like routes, reading files and reminders."
+        "a": "A personal digital life across desktop, mobile, and browser by Instarmony. Choose Fea or Ael: they remember what you’ve talked about (with memories you can inspect and edit), turn plans from chat into to-dos, check in with respect for your boundaries, and help with everyday tasks like routes, files, and reminders."
       },
       {
         "q": "Which devices are supported?",
@@ -1483,7 +1483,7 @@
       },
       {
         "q": "How are Fea and Ael different?",
-        "a": "Fea is gentle and delicate, a journaling confidant; Ael is calm and reliable, a sharp butler type. Same abilities, different personalities and ways of talking. Switch anytime, and rename your companion if you like."
+        "a": "Fea is gentle and thoughtful, attuned to daily notes and reflection; Ael is calm and structured, focused on plans and execution. Same capabilities, different voices and styles. Switch anytime, and rename your partner if you like."
       }
     ],
     "cta": {
@@ -1674,7 +1674,7 @@
       "shotAlt": "In-app Screen Assistance consent dialog stating it is strictly screen-only and never opens the camera",
       "consent": {
         "title": "Allow Screen Assistance?",
-        "body": "Your companion wants to glance at your current screen to give more relevant help. Nothing is captured until you allow it (this switch is screen-only and never opens your camera).",
+        "body": "Sholarel wants to glance at your current screen to give more relevant help. Nothing is captured until you allow it (this switch is screen-only and never opens your camera).",
         "points": [
           "Screen contents may include private info; turn it off anytime in Settings → Calls & Vision",
           "Proactive camera capture is a separate high-sensitivity switch, off by default"
@@ -1702,7 +1702,7 @@
     "fair": {
       "label": "Echo",
       "h2": "When Echo runs out, the limits are explicit",
-      "body": "An active paid period that uses its full Echo allowance lights 10 Emergency Lantern turns per day: visible, text-only light chat with images, voice, attachments, tools and long-memory retrieval paused. Pure Companionship mode gets 5 turns. Dew or a plan upgrade restores full access; your journal, to-dos, habits, notes and history stay usable.",
+      "body": "An active paid period that uses its full Echo allowance lights 10 Emergency Lantern turns per day: visible, text-only light chat with images, voice, attachments, tools and long-memory retrieval paused. Light Chat mode gets 5 turns. Dew or a plan upgrade restores full access; your journal, to-dos, habits, notes and history stay usable.",
       "link": "See plans →"
     },
     "rights": {
@@ -1920,13 +1920,13 @@
     "overview": {
       "label": "Definition",
       "h2": "What is Sholarel?",
-      "p1": "Sholarel is not just another wrapper around an LLM chat endpoint. It is architected as a true Digital Life Companion and Personal AI Agent.",
+      "p1": "Sholarel is not just another wrapper around an LLM chat endpoint. It is architected as a personal digital life and Personal AI Agent across desktop, mobile, and browser — with memory you can inspect and edit and plans you can turn straight into to-dos.",
       "p2": "Living natively on your Windows desktop and Android mobile device, it shares a unified long-term memory network. It learns your daily rhythms, preferences, and unfinished tasks—proactively checking in when needed, staying quiet while you focus, and taking real action across devices with your permission."
     },
     "layers": {
       "label": "5-Layer Architecture",
       "h2": "From Context Sensing to Continuous Evolution",
-      "lede": "Most AI companions lose their memory the moment you close the browser tab. Sholarel implements a complete cognitive architecture across five fundamental layers:",
+      "lede": "Most chat windows lose context the moment you close the tab. Sholarel implements a complete cognitive architecture across five fundamental layers:",
       "items": [
         {
           "tag": "01 · Sense",
@@ -1951,7 +1951,7 @@
         {
           "tag": "05 · Evolve",
           "t": "Autonomous Evolution",
-          "d": "Changes over time with you. Companions carry their own reflective pace and distinct traits, evolving through the shared history of your interactions."
+          "d": "Grows more useful over time with you. Fea and Ael each carry a distinct reflective pace and working style, grounded in the editable history you build together."
         }
       ]
     },
@@ -1998,10 +1998,10 @@
       ]
     },
     "companions": {
-      "label": "Two Companions",
+      "label": "Two Personas",
       "h2": "Fea & Ael: Distinct Personalities",
-      "p1": "Sholarel offers two official companion personas: Fea, empathetic and attuned to nuances, and Ael, calm, analytical, and structured.",
-      "p2": "They share the same underlying memory and action engine, yet express different conversational cadence, perspectives, and companionship styles."
+      "p1": "Sholarel offers two official personas: Fea, thoughtful and attuned to daily nuances, and Ael, calm, analytical, and structured.",
+      "p2": "They share the same underlying editable memory and chat-to-todo engine, yet express different conversational cadence, perspectives, and working styles."
     }
   },
   "useCasesPage": {
@@ -2028,7 +2028,7 @@
         "tag": "Scenario 02",
         "title": "Deep Work & Desktop Focus Flow",
         "subtitle": "A silent thought partner on your desktop",
-        "desc": "Hovering gracefully on your Windows screen without invading your workspace. In Focus Chamber mode, your companion holds distractions at bay while you dive into deep tasks.",
+        "desc": "Hovering quietly on your Windows screen without invading your workspace. In Focus Chamber mode, Sholarel helps hold distractions at bay while you dive into deep tasks.",
         "points": [
           "Non-intrusive floating avatar with adjustable opacity",
           "Focus Chamber timer to maintain mental momentum",
@@ -2041,7 +2041,7 @@
         "tag": "Scenario 03",
         "title": "Seamless Desktop & Mobile Continuity",
         "subtitle": "Step away from your desk without losing context",
-        "desc": "Brainstorm travel plans on your PC, then walk out the door. Open the Android app, and your companion immediately recalls the details and continues guiding your route.",
+        "desc": "Brainstorm travel plans on your PC, then walk out the door. Open the Android app or Sholarel Lite in your browser, and your chat, editable memory, and to-dos pick up right where you left off.",
         "points": [
           "Real-time memory sync between Windows and Android",
           "Voice calls and dual-direction journals on mobile",
@@ -2052,7 +2052,7 @@
       {
         "id": "companion",
         "tag": "Scenario 04",
-        "title": "Lifelong Companionship & Shared Growth",
+        "title": "Long-Term Continuity & Shared Growth",
         "subtitle": "A thoughtful listener that never forgets",
         "desc": "Share your small triumphs, anxieties, or passing reflections. Sholarel remembers a friend's name from weeks ago, a walk in the rain, and the goals you care about most.",
         "points": [
@@ -2080,7 +2080,7 @@
       },
       {
         "id": "character",
-        "name": "Companions & Traits"
+        "name": "Fea, Ael & Traits"
       },
       {
         "id": "device",
@@ -2095,12 +2095,12 @@
       {
         "cat": "concept",
         "q": "What is Sholarel? How is it fundamentally different from traditional AI chatbots?",
-        "a": "Sholarel is a digital life companion and personal AI agent. Traditional chatbots discard their conversational context once a tab closes and only respond reactively inside a browser box. Sholarel features unified persistent memory, desktop and mobile integration on Windows and Android, and proactive check-ins with cross-device action capabilities."
+        "a": "Sholarel is a personal digital life and personal AI agent across Windows, Android, and Sholarel Lite in any browser. Traditional chatbots discard context once a tab closes and only respond inside a single box. Sholarel offers unified user-editable memory, chat-to-todo task capture, cross-device continuity, and opt-in proactive check-ins."
       },
       {
         "cat": "concept",
-        "q": "Is Sholarel an 'AI Girlfriend' or romantic roleplay app?",
-        "a": "No. Sholarel is built as a digital life companion and personal AI agent. We do not design hollow, flattering scripts. Instead, we provide companions (Fea and Ael) with genuine continuity of memory, practical daily assistance, and their own reflective cadence to walk beside you in work and life."
+        "q": "Is Sholarel a romantic roleplay app?",
+        "a": "No. Sholarel is built as a personal digital life and personal AI agent for everyday thinking, memory, and tasks. We do not design hollow, flattering scripts. Instead, Fea and Ael combine transparent, user-editable memory with practical daily assistance like turning chat plans into trackable to-dos."
       },
       {
         "cat": "memory",
@@ -2146,16 +2146,16 @@
   },
   "blogPage": {
     "label": "Everyday Stories & Guides",
-    "h1a": "On companionship, focus, and daily life —",
-    "h1b": "living with a **digital companion**.",
-    "lede": "No technical jargon or benchmark charts. Here we share what actually changes in an ordinary day when a companion remembers you, texts first, and stays with you across your PC and phone.",
+    "h1a": "On memory, focus, and daily life —",
+    "h1b": "working with a **personal digital life**.",
+    "lede": "No technical jargon or benchmark charts. Here we share what actually changes in an ordinary day when your personal AI remembers accurately, lets you edit its memory, turns chat into to-dos, and stays synced across desktop, phone, and browser.",
     "allCategory": "All Articles",
     "readMore": "Read full article",
     "minRead": "min read",
     "publishedAt": "Published on",
     "author": "Author",
     "emptyTitle": "Articles in Preparation",
-    "emptyDesc": "Curated reflections, workflows, and guides on living with a digital life companion are currently being refined and will be published shortly.",
+    "emptyDesc": "Curated reflections, workflows, and guides on everyday personal digital life are currently being refined and will be published shortly.",
     "categories": [
       {
         "id": "all",
@@ -2163,7 +2163,7 @@
       },
       {
         "id": "digital-life",
-        "name": "Companionship"
+        "name": "Daily Life"
       },
       {
         "id": "use-cases",

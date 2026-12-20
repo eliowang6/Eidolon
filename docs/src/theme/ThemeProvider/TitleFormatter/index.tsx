@@ -20,15 +20,15 @@ export default function ThemeProviderTitleFormatter({
     if (!rawTitle || rawTitle === baseSite) {
       return locale === 'en'
         ? 'Sholarel Official Docs — Quick Start, Features Guide & FAQ'
-        : 'Sholarel（原 Eidolon）官方使用文档 — 快速上手、功能手册与常见问题';
+        : 'Sholarel 官方使用文档 — 快速上手、功能手册与常见问题';
     }
     const suffix =
       locale === 'en'
         ? rawTitle.length < 24
-          ? 'Sholarel AI Companion Official Docs'
+          ? 'Sholarel Official User Docs'
           : 'Sholarel Official Docs'
         : rawTitle.length < 18
-          ? 'Sholarel（原 Eidolon）AI 伴侣官方文档'
+          ? 'Sholarel 官方使用文档'
           : 'Sholarel 官方文档';
     return params.defaultFormatter({
       ...params,

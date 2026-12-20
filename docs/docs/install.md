@@ -2,14 +2,12 @@
 sidebar_position: 2
 slug: /install
 title: 安装指南
-description: "按平台讲清安装：Windows 下载 MSI、绕过 SmartScreen 提示并允许防火墙访问，Android 安装 APK 时开启未知来源，网页端直接打开浏览器即可。本页还列出各平台的系统要求、磁盘占用和桌面端独有的悬浮窗功能。安装前先确认系统版本和剩余空间。"
+description: "了解 Sholarel 在 Windows 和 Android 上的安装步骤、系统要求和更新方式。也可以直接在浏览器里打开 Sholarel Lite。"
 ---
 
 # 安装指南
 
-Sholarel 提供 **Windows 桌面端**、**Android 手机端** 和 **网页端** 三种使用方式。下面详细介绍每种平台的安装步骤。
-
----
+想先聊两句？在手机或电脑上[直接打开 Sholarel Lite](https://web.sholarel.instarmony.com/?utm_source=docs&utm_medium=guide&utm_campaign=first_chat&utm_content=zh)，无需安装。以下是独立客户端的安装方法。
 
 ## Windows 桌面端
 
@@ -17,23 +15,14 @@ Sholarel 提供 **Windows 桌面端**、**Android 手机端** 和 **网页端** 
 
 - Windows 10 版本 1803 或更高
 - 4 GB 以上内存
-- 600 MB 以上可用磁盘空间（MSI 安装包 232,304,640 字节，约 222 MB；装完后程序目录约 252 MB）
+- 预留足够的磁盘空间用于下载和安装
 - 稳定的网络连接
 
 ### 安装步骤
 
-1. 前往 [官网下载页](https://sholarel.instarmony.com/download)
-2. 下载最新版 `.msi` 安装包
-3. 双击下载的 `.msi` 文件
-4. 如果 Windows 弹出"已保护你的电脑"提示：
-   - 点击 **「更多信息」**
-   - 点击 **「仍要运行」**
-5. 按照安装向导完成安装
-6. 安装完成后，从桌面或开始菜单启动 Sholarel
-
-### 首次启动
-
-首次启动时，Windows 可能会弹出防火墙提示，请选择 **「允许访问」**，否则 Sholarel 无法连接服务器。
+1. 前往 [官网下载页](https://sholarel.instarmony.com/download.html) 下载 Windows 安装包。
+2. 核对文件来源，打开安装包，按向导完成安装。
+3. 从桌面或开始菜单启动 Sholarel。遇到系统警告又无法确认来源时，请取消安装，先使用网页版。
 
 ### 桌面端独有功能
 

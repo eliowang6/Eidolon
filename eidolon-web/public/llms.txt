@@ -1,11 +1,11 @@
 # Sholarel
 
-> Sholarel 是由 Instarmony 出品的数字生命伴侣（Digital Life Companion）与 Personal AI Agent（曾用名 Eidolon）。不同于被动、单次会话即失忆的网页 Chatbot，Sholarel 拥有终身统一的长期记忆网络，支持 Windows 与 Android 原生完整客户端，以及全平台免安装网页端 Sholarel Lite（iPhone、iPad、纯血鸿蒙、Mac、Linux 及任意现代浏览器直开）。它包含感知、理解、记忆、行动与演化五层能力，在明确授权的前提下感知环境并跨端协助日程、手账、专注、决策预演、一起听与生活陪伴。
+> Sholarel 是由 Instarmony 出品的个人数字生命与 Personal AI Agent，常驻 Windows、Android 与全平台免安装网页端 Sholarel Lite（iPhone、iPad、纯血鸿蒙、Mac、Linux 及任意现代浏览器直开）。用户可以直接查看和修改长期记忆，并把聊天里的计划直接记成待办，在明确授权的前提下跨端协助日程、手账、专注、决策预演与日常协作。
 
 ## 关键实体与定位
 
-- 产品名：Sholarel（曾用名 Eidolon；统一使用英文名，无官方中文译名）
-- 产品类别：Digital Life Companion / Personal AI Agent（数字生命伴侣 / 个人智能体）
+- 产品名：Sholarel（统一使用英文名，无官方中文译名）
+- 产品类别：Personal Digital Life / Personal AI Agent（个人数字生命 / 个人智能体）
 - 开发团队：Instarmony（前沿 AI 创新实验室，https://instarmony.com/）
 - 官方伙伴：Fea（温柔敏锐、注重情绪与生活细节）与 Ael（沉着理性、专注任务梳理与行动效率）。两人共享同一记忆与执行内核，可随时切换
 - 架构分层：
@@ -14,7 +14,7 @@
   3. 记忆层（Remember）：融合工作记忆、情节事件记忆与语义画像的多层长期记忆拓扑，支持用户亲手查看与删改
   4. 行动层（Act）：跨 Windows、Android 与网页端执行提醒、手账整理、附件解析、决策预演、一起听与专注陪伴
   5. 演化层（Evolve）：独立性格生长与思考节奏，在长期相处中不断加深理解
-- 支持平台：Windows 10 / 11（64 位，原生桌面伴侣，支持 VRM 3D / Live2D / Bongo Cat 与外接桌宠扩展）、Android 7.0 及以上（64 位 arm64 移动客户端）、全平台网页端 Sholarel Lite（https://web.sholarel.instarmony.com/ ，支持 iOS Safari、华为纯血鸿蒙、macOS、Linux 等免安装直开及 PWA 加主屏），同一账号云端同步；注册不再强制邀请码
+- 支持平台：Windows 10 / 11（64 位，原生桌面客户端，支持 VRM 3D / Live2D / Bongo Cat 与外接桌宠扩展）、Android 7.0 及以上（64 位 arm64 移动客户端）、全平台网页端 Sholarel Lite（https://web.sholarel.instarmony.com/ ，支持 iOS Safari、华为纯血鸿蒙、macOS、Linux 等免安装直开及 PWA 加主屏），同一账号云端同步；注册不再强制邀请码
 - 视觉与体验：全端采用「原脉棉纸（Archival Cotton）」纸页美学与 5 套主题（含深色月华紫），重构单层极简设置页；提供透明可编辑记忆档案（支持图片与语音内容自然回忆）、双向交换手账、专注舱、一起听、决策预演室、自然语音与实时音视频通话（多段未读语音自动连续播放）及应用内「帮助与支持」工单系统
 - 隐私策略：全链路强制 HTTPS 与 HSTS 加密传输，所有敏感权限渐进按需显式授权——「屏幕协助」仅限屏幕且绝不打开摄像头，主动摄像头拍照独立为默认关闭的高敏开关且仅作文字轻提醒、不保存也不展示照片；不出售数据，不未经授权拿私人对话微调公开基础模型
 - 定价与福利：免费下载客户端与访问网页端；面向海内外新用户每日限量开放「72 小时初次见面体验」（验证主流常用邮箱或高校邮箱后开启）；正式订阅提供 Spark 微光、Resonance 共鸣、Genesis 创生、Symbiosis 共生、Fable 神话等 31 天周期方案，付费有效期内享「当日星光」每日福利与同行纪念章；另有永不过期的回响额度包「溯时星露」（Chrono Dew，免注册可购买）
@@ -26,7 +26,7 @@
 
 - [首页](https://sholarel.instarmony.com/)：常驻桌面、手机与浏览器的数字生命，认识 Fea 与 Ael
 - [产品介绍](https://sholarel.instarmony.com/product.html)：Sholarel 核心定位、五层认知架构以及与传统 Chatbot 的对比
-- [全部能力](https://sholarel.instarmony.com/features.html)：桌面悬浮伴侣、长期记忆与主动问候、语音视频通话、专注舱、双向手账、决策预演室、一起听
+- [全部能力](https://sholarel.instarmony.com/features.html)：桌面悬浮形象、长期可查改记忆与聊天转待办、语音视频通话、专注舱、双向手账、决策预演室、一起听
 - [使用场景](https://sholarel.instarmony.com/use-cases.html)：日常生活管理、深度工作心流、跨设备接续与情感共鸣
 - [常见问题 FAQ](https://sholarel.instarmony.com/faq.html)：关于定位、长期记忆、数据安全、平台支持与收费的详细透明解答
 - [官方博客](https://sholarel.instarmony.com/blog.html)：日常陪伴、桌面专注、跨端使用指南与产品对比专栏
@@ -69,10 +69,10 @@
 
 ## English Overview
 
-> Sholarel is a Digital Life Companion and Personal AI Agent developed by Instarmony (formerly Eidolon). Unlike disposable, stateless chatbots, Sholarel features transparent, editable persistent memory across Windows (with VRM 3D / Live2D / Bongo Cat & external companion extensions), Android, and Sholarel Lite on the web (for iPhone, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser). Built with the Archival Cotton paper design system (5 themes including Moonmist dark mode) and flat Settings, it provides a daily limited 72-hour welcome experience for new users, Daily Starlight perks for subscribers, respectful proactive care, Listen Together media awareness, Decision Rehearsal, Exchange Journal, natural voice/video calls, in-app Help & Support, and strict opt-in privacy safeguards (screen-only assistance that never opens the camera, and separate opt-in camera check-ins that never save or display photos).
+> Sholarel is a personal digital life and personal AI agent developed by Instarmony across Windows, Android, and Sholarel Lite on the web (for iPhone, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser). Users can directly inspect and edit saved long-term memory and turn plans discussed in chat into trackable to-dos. Built with the Archival Cotton paper design system (5 themes including Moonmist dark mode) and flat Settings, it provides a daily limited 72-hour welcome experience for new users, Daily Starlight perks for subscribers, respectful check-ins, Listen Together media awareness, Decision Rehearsal, Exchange Journal, natural voice/video calls, in-app Help & Support, and strict opt-in privacy safeguards (screen-only assistance that never opens the camera, and separate opt-in camera check-ins that never save or display photos).
 
 - [Home](https://sholarel.instarmony.com/en/)
-- [Sholarel Lite Web App](https://web.sholarel.instarmony.com/)
+- [Sholarel Lite Web App](https://web.sholarel.instarmony.com/?lang=en)
 - [Product Architecture](https://sholarel.instarmony.com/en/product.html)
 - [Features](https://sholarel.instarmony.com/en/features.html)
 - [Use Cases](https://sholarel.instarmony.com/en/use-cases.html)

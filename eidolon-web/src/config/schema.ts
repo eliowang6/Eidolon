@@ -7,8 +7,8 @@ export function softwareAppSchema(lang: 'zh' | 'en') {
     '@type': 'SoftwareApplication',
     '@id': `${SITE.url}/#software-application`,
     name: 'Sholarel',
-    alternateName: ['Eidolon', 'Sholarel AI'],
-    applicationCategory: 'LifestyleApplication',
+    alternateName: ['Sholarel AI'],
+    applicationCategory: 'ProductivityApplication',
     operatingSystem: 'Windows 10, Windows 11, Android 7.0+, HarmonyOS NEXT, iOS, macOS, Linux, Web',
     offers: {
       '@type': 'Offer',
@@ -17,8 +17,8 @@ export function softwareAppSchema(lang: 'zh' | 'en') {
       description: isZh ? '每日限量 72 小时初次见面体验与多档 31 天订阅方案' : 'Daily limited 72-hour welcome experience with optional 31-day subscriptions',
     },
     description: isZh
-      ? 'Sholarel 是由 Instarmony 出品的个人数字生命伴侣与 Personal AI Agent，具备透明可编辑长期记忆、原脉棉纸纸页视觉、主动在场陪伴与跨端行动能力：Windows 与 Android 提供完整版客户端，纯血鸿蒙、iOS、macOS、Linux 等全平台可直接通过网页端 Sholarel Lite 开启体验。'
-      : 'Sholarel is a personal digital life companion and personal AI agent with transparent editable long-term memory, Archival Cotton paper UI, proactive presence, and cross-device action: full native apps on Windows and Android, plus Sholarel Lite on the web for HarmonyOS NEXT, iOS, macOS, Linux, and any browser.',
+      ? 'Sholarel 是由 Instarmony 出品的个人数字生命与 Personal AI Agent，常驻 Windows、Android 与全平台网页端 Sholarel Lite，支持直接查看和修改长期记忆，并把聊天中的计划直接记成待办。'
+      : 'Sholarel is a personal digital life and personal AI agent by Instarmony across Windows, Android, and Sholarel Lite in any browser — with user-editable long-term memory and chat-to-todo task capture.',
     screenshot: `${SITE.url}/assets/shots/d-home.webp`,
     publisher: {
       '@id': 'https://instarmony.com/#organization',

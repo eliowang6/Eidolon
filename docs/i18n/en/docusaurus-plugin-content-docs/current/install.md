@@ -2,14 +2,12 @@
 sidebar_position: 2
 slug: /install
 title: Installation Guide
-description: "Install by platform: the Windows MSI and SmartScreen prompt, Android APK with unknown sources, and the browser build. Also lists requirements."
+description: "Open Sholarel Lite in a browser, or install the Windows or Android app. Check system requirements and learn how to update the app."
 ---
 
 # Installation Guide
 
-Sholarel is available on **Windows Desktop**, **Android**, and **Web**. Below are detailed steps for each platform.
-
----
+[Open Sholarel Lite in your browser](https://web.sholarel.instarmony.com/?utm_source=docs&utm_medium=guide&utm_campaign=first_chat&utm_content=en) to start without installing anything. For a standalone app, follow the steps below.
 
 ## Windows Desktop
 
@@ -17,23 +15,14 @@ Sholarel is available on **Windows Desktop**, **Android**, and **Web**. Below ar
 
 - Windows 10 version 1803 or higher
 - 4 GB RAM or more
-- 600 MB available disk space (MSI installer is 232,304,640 bytes, about 222 MB; the installed program directory is about 252 MB)
-- Stable internet connection
+- Allow disk space for both the download and the installation
+- A stable internet connection
 
-### Installation Steps
+### Installation steps
 
-1. Visit the [official download page](https://sholarel.instarmony.com/en/download)
-2. Download the latest `.msi` installer
-3. Double-click the downloaded `.msi` file
-4. If Windows shows a "Windows protected your PC" prompt:
-   - Click **"More info"**
-   - Click **"Run anyway"**
-5. Follow the installation wizard to complete setup
-6. Launch Sholarel from your desktop or Start menu
-
-### First Launch
-
-On first launch, Windows may show a firewall prompt. Select **"Allow access"**, otherwise Sholarel cannot connect to the server.
+1. Get the Windows installer from the [official download page](https://sholarel.instarmony.com/en/download.html).
+2. Check the source of the file, open it and follow the setup instructions.
+3. Launch Sholarel from the desktop or Start menu. If Windows displays a warning and you cannot verify the source, cancel the installation and use the web version.
 
 ### Desktop-Exclusive Features
 

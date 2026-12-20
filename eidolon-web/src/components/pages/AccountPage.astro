@@ -38,7 +38,7 @@ const p = (href: string) => localizePath(lang, href);
         <h2>{ap.webLiteTitle}</h2>
         <p>{ap.webLiteDesc}</p>
       </div>
-      <a class="btn btn-holo btn-lg ac-web-btn" href={SITE.webApp} target="_blank" rel="noopener noreferrer" data-web-lite-link>
+      <a class="btn btn-holo btn-lg ac-web-btn" href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener noreferrer" data-web-lite-link>
         {ap.webLiteCta} ↗
       </a>
     </div>

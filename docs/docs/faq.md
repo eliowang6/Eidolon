@@ -10,14 +10,15 @@ description: "汇总安装与使用里最常被问到的问题：哪些平台能
 ## 安装与启动
 
 ### 支持哪些平台？
-Sholarel 支持 **Windows 桌面端**、**Android 手机端** 和 **网页端**。macOS 和 iOS 版本正在规划中。
+在 iPhone、Mac、鸿蒙设备或其他带浏览器的设备上，可以[打开 Sholarel Lite](https://web.sholarel.instarmony.com/?utm_source=docs&utm_medium=guide&utm_campaign=first_chat&utm_content=zh)。Windows 和 Android 另有独立客户端。
 
-### Windows 安装时提示"已保护你的电脑"？
-这是 Windows SmartScreen 对未签名应用的提示。点击「更多信息」→「仍要运行」即可正常安装。
+### Windows 安装时提示「已保护你的电脑」？
+
+先取消安装并检查下载来源。如果无法确认，可以直接使用网页版。
 
 ### 启动后白屏/无法加载？
 - 检查网络连接是否正常
-- 尝试关闭杀毒软件后重启
+- 重新打开应用。如果白屏持续，可以先使用网页版。
 - 确认系统版本满足要求（Windows 10 1803+）
 
 ### Android 安装失败？
@@ -30,7 +31,7 @@ Sholarel 支持 **Windows 桌面端**、**Android 手机端** 和 **网页端**�
 ## 账号相关
 
 ### 忘记密码怎么办？
-目前请联系管理员重置。未来版本将支持自助找回。
+在登录页点 **「忘记密码」**，按提示操作。忘记用户名时可以点 **「找回账号」**。
 
 ### 可以修改用户名吗？
 用户名注册后不可修改。昵称可以随时更改。
