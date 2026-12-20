@@ -54,7 +54,16 @@ const faq = {
   ),
 };
 
-const config: Config = {
+export default function createConfig(): Config {
+  const isEn = process.env.DOCUSAURUS_CURRENT_LOCALE === 'en';
+  const siteHomeUrl = isEn
+    ? 'https://sholarel.instarmony.com/en/'
+    : 'https://sholarel.instarmony.com/';
+  const siteLoginUrl = isEn
+    ? 'https://sholarel.instarmony.com/en/login.html'
+    : 'https://sholarel.instarmony.com/login.html';
+
+  return {
   title: 'Sholarel 文档',
   tagline: 'Your other self in the AI era',
   favicon: 'img/favicon.ico',
@@ -167,12 +176,12 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://sholarel.instarmony.com/',
+          href: siteHomeUrl,
           label: '官网',
           position: 'right',
         },
         {
-          href: 'https://sholarel.instarmony.com/login.html',
+          href: siteLoginUrl,
           label: '登录',
           position: 'right',
         },
@@ -216,11 +225,11 @@ const config: Config = {
             },
             {
               label: 'Official Website',
-              href: 'https://sholarel.instarmony.com/',
+              href: siteHomeUrl,
             },
             {
               label: '登录 / 注册',
-              href: 'https://sholarel.instarmony.com/login.html',
+              href: siteLoginUrl,
             },
           ],
         },
@@ -240,6 +249,5 @@ const config: Config = {
       delay: 300,
     },
   } satisfies Preset.ThemeConfig,
-};
-
-export default config;
+  };
+}

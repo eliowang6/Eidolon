@@ -5,6 +5,7 @@ import Eyebrow from '../Eyebrow.astro';
 import Faq from '../Faq.astro';
 import Infinity from '../Infinity.astro';
 import Phone from '../Phone.astro';
+import QuickStart from '../QuickStart.astro';
 import Release from '../Release.astro';
 import Screen from '../Screen.astro';
 import { SITE } from '../../config/site';
@@ -46,8 +47,34 @@ const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
 ---
 
 <!-- ── 1 · the splash: ∞ with the two of them ─────────────────── -->
-<section class="hero band-night stars" data-whisper="hero" data-whisper-delay="5200">
+<section class="hero band-night stars">
   <div class="container hero-inner">
+    <div class="hero-copy">
+      <h1 class="hero-title">{h.hero.headline}</h1>
+      <p class="hero-lede">{h.hero.valueProp}</p>
+      <div class="hero-cta">
+        <a
+          class="btn btn-holo btn-lg hero-primary-cta"
+          href={lang === 'en' ? `${SITE.webApp}/?lang=en` : `${SITE.webApp}/`}
+          data-web-lite-cta="hero"
+        >{h.hero.ctaPrimaryWeb}</a>
+      </div>
+      <p class="hero-note">{h.hero.loginNote}</p>
+    </div>
+
+    <figure class="hero-sample" aria-label={h.hero.sampleCaption}>
+      <figcaption class="hero-sample-caption mono">{h.hero.sampleCaption}</figcaption>
+      <div class="hero-sample-box">
+        <p class="hero-sample-text">{h.hero.sampleText}</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<QuickStart lang={lang} />
+
+<section class="section companion-intro" aria-label={h.hero.infLabel}>
+  <div class="container companion-intro-inner">
     <div class="hero-mark">
       <Infinity
         groupLabel={h.hero.infLabel}
@@ -58,21 +85,6 @@ const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
       />
       <p class="hero-hint">{h.hero.hint}</p>
     </div>
-    <h1 class="hero-title">
-      <span class="hero-l1" set:html={pr(h.hero.h1a)} />
-      <span class="hero-l2" set:html={pr(h.hero.h1b)} />
-    </h1>
-    <p class="hero-lede" set:html={pr(h.hero.lede)} />
-    <div class="hero-cta">
-      <a class="btn btn-holo btn-lg" href={p('/download.html')}>{h.hero.ctaPrimary}</a>
-      <a class="btn btn-ghost btn-lg" href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener noreferrer">{h.hero.ctaWebLite} ↗</a>
-      <a class="btn btn-ghost btn-lg" href={p('/pricing.html')}>{h.hero.ctaSecondary}</a>
-    </div>
-    <p class="hero-meta mono">
-      <span class="live" aria-hidden="true"></span>
-      <Release label={copy.common.releaseLabel} fallback={copy.common.releaseFallback} />
-      <span>{h.hero.meta}</span>
-    </p>
   </div>
 </section>
 
@@ -415,120 +427,189 @@ const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
 </script>
 
 <style>
-  /* ── hero ───────────────────────────────────────── */
+  /* -- hero -- */
   .hero {
     position: relative;
     overflow: hidden;
-    padding: calc(var(--nav-h) + clamp(4px, 2vh, 28px)) 0 clamp(56px, 9vh, 104px);
-    border-radius: 0 0 clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px);
+    padding: calc(var(--nav-h) + 32px) 0 56px;
+    border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
     background:
-      radial-gradient(42% 46% at 28% 34%, rgba(239, 143, 187, 0.17), transparent 72%),
-      radial-gradient(42% 46% at 72% 34%, rgba(110, 169, 242, 0.19), transparent 72%),
-      radial-gradient(90% 60% at 50% 115%, rgba(60, 68, 150, 0.7) 0%, transparent 70%),
+      radial-gradient(42% 46% at 24% 32%, rgba(239, 143, 187, 0.16), transparent 72%),
+      radial-gradient(42% 46% at 76% 32%, rgba(110, 169, 242, 0.18), transparent 72%),
+      radial-gradient(90% 60% at 50% 115%, rgba(60, 68, 150, 0.65) 0%, transparent 70%),
       var(--night);
   }
   .hero-inner {
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 44px;
+    line-height: 54px;
+    font-weight: 700;
+    color: var(--night-text);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  :global(html[lang='en']) .hero-title {
+    font-size: 44px;
+    line-height: 52px;
+    font-weight: 600;
+  }
+  .hero-lede {
+    margin: 16px 0 0;
+    max-width: 34em;
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--night-dim);
+    text-wrap: pretty;
+  }
+  .hero-cta {
+    margin-top: 24px;
+    display: flex;
+    width: auto;
+  }
+  .hero-primary-cta {
+    min-height: 52px;
+    padding-inline: 28px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .hero-note {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--night-faint);
+  }
+  .hero-sample {
+    margin: 0;
+    padding: 20px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(238, 240, 255, 0.16);
+    background: rgba(14, 17, 49, 0.56);
+    pointer-events: none;
+    user-select: text;
+  }
+  .hero-sample-caption {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--night-faint);
+    margin-bottom: 10px;
+  }
+  .hero-sample-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(238, 240, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .hero-sample-text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--night-text);
+  }
+  .companion-intro {
+    overflow: hidden;
+    padding: 12px 0 8px;
+  }
+  .companion-intro-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
   .hero-mark {
-    width: min(780px, 94vw, calc((100svh - 470px) * 2.2));
-    min-width: min(340px, 94vw);
+    width: min(680px, 92vw);
+    min-width: min(300px, 92vw);
   }
   .hero-hint {
     margin-top: 10px;
     font-family: var(--f-hand);
     font-size: 15px;
-    color: var(--night-faint);
-    opacity: 0;
-    animation: rise 900ms var(--ease) 3200ms forwards;
+    color: var(--ink-3);
   }
-  .hero-title {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: clamp(20px, 3.4vh, 40px);
-    font-size: clamp(2.6rem, 1.2rem + 4.6vw, 5.6rem);
-    line-height: 1.08;
-    color: var(--night-text);
-    letter-spacing: -0.01em;
-  }
-  .hero-title > span {
-    opacity: 0;
-    animation: rise 1000ms var(--ease) forwards;
-  }
-  .hero-l1 {
-    animation-delay: 300ms !important;
-  }
-  .hero-l2 {
-    animation-delay: 480ms !important;
-  }
-  .hero-title :global(.cf),
-  .hero-title :global(.ca) {
-    display: inline;
-  }
-  :global(html[data-companion='ael']) .hero-title :global(.cf),
-  :global(html:not([data-companion='ael'])) .hero-title :global(.ca) {
-    display: none;
-  }
-  :global(html[lang='en']) .hero-title {
-    flex-direction: column;
-    font-size: clamp(2.5rem, 1.1rem + 4.4vw, 5.4rem);
-    line-height: 1.02;
-  }
-  .hero-lede {
-    max-width: 34em;
-    margin: 20px auto 0;
-    font-size: var(--fs-lede);
-    line-height: 1.75;
-    color: var(--night-dim);
-    text-wrap: pretty;
-    opacity: 0;
-    animation: rise 1000ms var(--ease) 650ms forwards;
-  }
-  .hero-cta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 32px;
-    opacity: 0;
-    animation: rise 1000ms var(--ease) 800ms forwards;
-  }
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px 14px;
-    margin-top: 20px;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    color: var(--night-dim);
-    opacity: 0;
-    animation: rise 1000ms var(--ease) 950ms forwards;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
+  @media (max-width: 959px) {
+    .hero {
+      padding: calc(var(--nav-h) + 18px) 0 32px;
     }
-    to {
-      opacity: 1;
-      transform: none;
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .hero-title,
+    :global(html[lang='en']) .hero-title {
+      font-size: 32px;
+      line-height: 38px;
+    }
+    .hero-lede {
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 23px;
+    }
+    .hero-cta {
+      margin-top: 18px;
+      width: 100%;
+    }
+    .hero-primary-cta {
+      width: 100%;
+      justify-content: center;
+      height: 52px;
+    }
+    .hero-note {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .hero-sample {
+      padding: 12px 14px;
+    }
+    .hero-sample-caption {
+      font-size: 11.5px;
+      margin-bottom: 6px;
+    }
+    .hero-sample-box {
+      padding: 10px 12px;
+    }
+    .hero-sample-text {
+      font-size: 14px;
+      line-height: 20px;
     }
   }
   @media (max-width: 640px) {
-    .hero-title {
-      flex-direction: column;
+    .hero {
+      padding: 72px 0 24px;
     }
-    .hero-cta .btn {
-      width: 100%;
+    .hero-inner {
+      padding-inline: 20px;
+      gap: 14px;
+    }
+    .hero-title,
+    :global(html[lang='en']) .hero-title {
+      font-size: 30px;
+      line-height: 36px;
+    }
+    .hero-lede {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 22px;
     }
     .hero-cta {
-      width: min(100%, 360px);
+      margin-top: 14px;
+    }
+    .hero-note {
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 19px;
     }
   }
 
@@ -1299,6 +1380,7 @@ const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
     .hero-title span,
     .hero-lede,
     .hero-cta,
+    .hero-starter,
     .hero-meta,
     .hero-hint {
       animation: none;

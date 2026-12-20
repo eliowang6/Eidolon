@@ -563,6 +563,14 @@ html[data-theme='dark'] {
   margin-top: 2rem;
 }
 
+.eid-hero__note {
+  margin: 1rem auto 0;
+  max-width: 38rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--eid-text-secondary);
+}
+
 /* ============================================================
    6.  HOMEPAGE — BUTTONS
    ============================================================ */
@@ -765,6 +773,13 @@ html[data-theme='dark'] {
   font-size: 1.1rem;
   color: var(--eid-text-secondary);
   margin-bottom: 2rem;
+}
+
+.eid-cta__actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* ============================================================

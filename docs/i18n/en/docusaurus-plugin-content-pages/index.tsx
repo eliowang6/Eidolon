@@ -116,7 +116,7 @@ export default function Home(): React.JSX.Element {
               Your other self in the AI era
               <br />
               <span className="eid-hero__subtitle-dim">
-                From zero to every conversation with your AI companion
+                A personal digital life across desktop, phone, and browser ? review and edit memory, turn chat plans into tasks
               </span>
             </p>
             <div className="eid-hero__actions">
@@ -124,6 +124,14 @@ export default function Home(): React.JSX.Element {
                 <span>Quick Start</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </Link>
+              <a
+                className="eid-btn eid-btn--ghost"
+                href="https://web.sholarel.instarmony.com/?lang=en"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Web Sholarel Lite ↗
+              </a>
               <Link className="eid-btn eid-btn--ghost" to="/features/chat">
                 Features
               </Link>
@@ -131,6 +139,9 @@ export default function Home(): React.JSX.Element {
                 FAQ
               </Link>
             </div>
+            <p className="eid-hero__note">
+              No install or invite code required — opens directly in any phone or desktop browser.
+            </p>
           </div>
         </section>
 
@@ -158,10 +169,20 @@ export default function Home(): React.JSX.Element {
           <div className="eid-cta__container">
             <h2 className="eid-cta__title">Ready to begin?</h2>
             <p className="eid-cta__desc">Get started in 5 minutes — begin your AI companion journey</p>
-            <Link className="eid-btn eid-btn--primary eid-btn--lg" to="/quick-start">
-              <span>Get Started</span>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </Link>
+            <div className="eid-cta__actions">
+              <Link className="eid-btn eid-btn--primary eid-btn--lg" to="/quick-start">
+                <span>Get Started</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </Link>
+              <a
+                className="eid-btn eid-btn--ghost eid-btn--lg"
+                href="https://web.sholarel.instarmony.com/?lang=en"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Web Sholarel Lite ↗
+              </a>
+            </div>
           </div>
         </section>
       </main>

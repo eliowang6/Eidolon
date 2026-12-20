@@ -116,13 +116,21 @@ export default function Home(): React.JSX.Element {
               你的 AI 时代另一个自己
               <br />
               <span className="eid-hero__subtitle-dim">
-                从零开始，学会与 AI 伴侣的每一次对话
+                常驻电脑、手机与浏览器的个人数字生命：查改记忆、把聊天计划记成待办
               </span>
             </p>
             <div className="eid-hero__actions">
               <a className="eid-btn eid-btn--primary" href={useBaseUrl('/quick-start')}>
                 <span>快速上手</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a
+                className="eid-btn eid-btn--ghost"
+                href="https://web.sholarel.instarmony.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                打开网页端 Sholarel Lite ↗
               </a>
               <a className="eid-btn eid-btn--ghost" href={useBaseUrl('/features/chat')}>
                 功能详解
@@ -131,6 +139,9 @@ export default function Home(): React.JSX.Element {
                 常见问题
               </a>
             </div>
+            <p className="eid-hero__note">
+              免安装直开，注册时邀请码选填，手机与电脑浏览器均可使用。
+            </p>
           </div>
         </section>
 
@@ -141,7 +152,7 @@ export default function Home(): React.JSX.Element {
               探索全部功能
             </h2>
             <p className="eid-features__subheading">
-              不只是聊天工具——Sholarel 是真正融入你生活的 AI 伴侣
+              不只是聊天工具——Sholarel 是常驻你日常设备的个人数字生命
             </p>
             <div className="eid-features__grid">
               {features.map((f, i) => (
@@ -159,11 +170,21 @@ export default function Home(): React.JSX.Element {
         <section className="eid-cta">
           <div className="eid-cta__container">
             <h2 className="eid-cta__title">准备好了吗？</h2>
-            <p className="eid-cta__desc">5 分钟上手，开启你的 AI 伴侣之旅</p>
-            <a className="eid-btn eid-btn--primary eid-btn--lg" href={useBaseUrl('/quick-start')}>
-              <span>开始使用</span>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <p className="eid-cta__desc">5 分钟上手，体验可查改记忆与聊天记待办</p>
+            <div className="eid-cta__actions">
+              <a className="eid-btn eid-btn--primary eid-btn--lg" href={useBaseUrl('/quick-start')}>
+                <span>开始使用</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a
+                className="eid-btn eid-btn--ghost eid-btn--lg"
+                href="https://web.sholarel.instarmony.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                打开网页端 Sholarel Lite ↗
+              </a>
+            </div>
           </div>
         </section>
       </main>

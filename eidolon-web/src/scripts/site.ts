@@ -1,4 +1,8 @@
+import { initAcquisitionPassthrough } from './acquisition';
+
 type Companion = 'fea' | 'ael';
+
+initAcquisitionPassthrough();
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;

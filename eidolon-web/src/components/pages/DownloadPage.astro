@@ -110,6 +110,10 @@ const [, ...cols] = dp.tableHead;
           <p class="plat-req">{dp.webLite.req}</p>
           <p class="plat-desc" set:html={pr(dp.webLite.desc)} />
           <p class="plat-note plat-note--web" set:html={pr(dp.webLite.note)} />
+          <p class="plat-starter">
+            <span class="plat-starter-label">{dp.webLite.starterLabel}</span>{' '}
+            <span>{dp.webLite.starterPrompt}</span>
+          </p>
         </div>
         <div class="plat-web-actions">
           <a class="btn btn-holo btn-lg" href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener noreferrer">
@@ -178,6 +182,7 @@ const [, ...cols] = dp.tableHead;
   <div class="container req-grid">
     <div class="req-wrap reveal">
       <h2 id="rq-h" class="req-title" set:html={prPlain(dp.tableTitle)} />
+      <div class="req-scroll">
       <table class="req">
         <thead>
           <tr>
@@ -200,6 +205,7 @@ const [, ...cols] = dp.tableHead;
           }
         </tbody>
       </table>
+      </div>
     </div>
     <aside class="help reveal" style="--i:1" aria-labelledby="hp-h">
       <h2 id="hp-h" class="help-title" set:html={prPlain(dp.helpTitle)} />
@@ -297,6 +303,13 @@ const [, ...cols] = dp.tableHead;
     flex-wrap: wrap;
     align-items: center;
     gap: 14px 20px;
+    max-width: 100%;
+  }
+  .plat-cta .btn,
+  .plat-web-actions .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
   .dl-ico {
     width: 19px;
@@ -433,6 +446,19 @@ const [, ...cols] = dp.tableHead;
   .plat-note--web {
     margin-top: 8px;
     max-width: 52em;
+  }
+  .plat-starter {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(238, 240, 255, 0.12);
+    max-width: 52em;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .plat-starter-label {
+    color: var(--ink);
+    font-weight: 600;
   }
   .plat-web-actions {
     flex: none;
@@ -683,9 +709,18 @@ const [, ...cols] = dp.tableHead;
   .help-link:hover .hl-arrow {
     color: var(--accent-ink);
   }
+  .req-wrap {
+    min-width: 0;
+  }
+  .req-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--r-lg);
+  }
   @media (max-width: 900px) {
     .req-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 480px) {
