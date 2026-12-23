@@ -1,7 +1,61 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T14:50:00Z",
+  "updated_at": "2026-12-23T07:42:00Z",
   "releases": [
+    {
+      "version": "3.14.0",
+      "display_version": "3.14.0",
+      "date": "2026-12-23",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "实时音视频通话全面焕新、安卓系统闹钟升级与极简登录上线",
+        "items": [
+          "实时语音与视频通话全面升级：修复语音中途开摄像头变声或中断的问题及手机端偶发无声；优化口语自然度，新增专属通话记录气泡（告别误显已读未回），支持接通后伙伴先开口、通话中智能主动搭话与一键「聊一句」。",
+          "Android 闹钟接入系统时钟主通道：日常与重复闹钟直接同步至手机系统时钟，清后台也能稳稳响铃且不再重复弹窗；兜底闹钟新增全屏响铃页与通知栏一键关闭、稍后 10 分钟提醒。",
+          "极简邮箱验证码登录注册与更顺畅的初次见面：支持邮箱验证码同框一键注册登录，优化网页端体验入口与 72 小时初次见面流程，更快开启第一场对话。",
+          "多端体验细节打磨：优化全页面滚动、返回导航与跨端消息同步稳定性。"
+        ]
+      },
+      "en": {
+        "title": "Upgraded Voice & Video Calls, Android System Clock Alarms & Instant Sign-In",
+        "items": [
+          "Major Voice & Video Call Upgrade: Fixed voice shifts and memory drops when turning on the camera mid-call as well as mobile silent-call issues; refined natural spoken conversation, added dedicated call-record cards (no more false unread badges), plus optional companion-first greetings, natural mid-call check-ins, and a one-tap prompt button.",
+          "Android System Clock Alarms: Recurring and daily alarms now sync directly to your phone's system Clock so they ring reliably even when the app is cleared from memory, alongside a redesigned full-screen fallback alarm with Dismiss and Snooze controls.",
+          "Streamlined Sign-In & First-Chat Experience: Added unified email verification sign-in/sign-up and smoothed out the web entry and 72-hour welcome experience so you can start talking faster.",
+          "Cross-Device Polish: Improved page scrolling, navigation, and message sync reliability across devices."
+        ]
+      }
+    },
+    {
+      "version": "3.13.1",
+      "display_version": "3.13.1",
+      "date": "2026-12-15",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "任务执行支持随时一键停止，气泡排序与探索收尾更稳",
+        "items": [
+          "执行任务时支持一键停止：输入框为空时按钮自动切换为「停止」，点击即可立刻终止任务并由伙伴直接同步当前进度，不再反复重启。",
+          "修复已完成任务气泡在收到新回复或同步后反复跳到聊天最底部的问题，并优化自主探索收尾判断，减少重复执行与超时。"
+        ]
+      },
+      "en": {
+        "title": "One-Tap Task Stop, Stable Timeline Ordering & Cleaner Exploration Wrap-Up",
+        "items": [
+          "One-Tap Stop During Tasks: When the input box is empty while a task is running, the button switches to Stop — tapping it ends the run immediately without automatic restarts and lets your companion summarize progress directly.",
+          "Fixed completed task cards jumping to the bottom of the chat after new replies or syncs, and improved autonomous exploration wrap-up to prevent unnecessary retries and timeouts."
+        ]
+      }
+    },
     {
       "version": "3.13.0",
       "display_version": "3.13.0",
