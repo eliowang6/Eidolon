@@ -1261,15 +1261,7 @@
       "ctaPrimary": "Download Full App",
       "ctaSecondary": "See plans",
       "meta": "Windows & Android Full · All-Platform Web Lite",
-      "ctaWebLite": "Try Web Sholarel Lite",
-      "starterLabel": "Try this first message:",
-      "starterPrompt": "“I've been meaning to sort my photos, but I only have ten minutes. Pick one thing I can finish now. Don't create a task yet.” (Turn plans into tasks or edit memory anytime.)",
-      "headline": "Plans changed? Turn a chat into a task.",
-      "valueProp": "Sholarel is a personal digital life on your computer, phone and browser. Review and edit its memory, and turn plans from chat into tasks.",
-      "ctaPrimaryWeb": "Open Sholarel Lite",
-      "loginNote": "No installation needed. Sign in or create an account to chat.",
-      "sampleCaption": "Example ? Unsent draft",
-      "sampleText": "Please add a task for the meeting moved to Sunday at 10:30 am."
+      "ctaWebLite": "Try Web Sholarel Lite"
     },
     "day": {
       "label": "A day",
@@ -1615,29 +1607,6 @@
         {
           "v": "End-to-End",
           "k": "Payments, TLS & distribution"
-        }
-      ]
-    },
-    "quickStart": {
-      "eyebrow": "Quick Start",
-      "title": "Three steps from first chat to tasks and editable memory",
-      "sampleTag": "Example",
-      "memoryTag": "Illustrative Example",
-      "steps": [
-        {
-          "title": "Start Anywhere",
-          "body": "Open Sholarel Lite in any browser with no install, or install the full desktop and Android app with the same synced account.",
-          "sample": ""
-        },
-        {
-          "title": "Turn a Chat Plan into a To-Do",
-          "body": "Mention a schedule change or task in chat and keep it trackable instead of buried in messages.",
-          "sample": "Please add a task for the meeting moved to Sunday at 10:30 am."
-        },
-        {
-          "title": "Inspect & Edit Memory Anytime",
-          "body": "Open the memory panel to inspect, edit, or remove preferences whenever your routine changes.",
-          "sample": "sweet tea ? unsweetened tea"
         }
       ]
     }

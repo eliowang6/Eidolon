@@ -22,7 +22,6 @@ interface Props {
   bodyClass?: string;
   /** What sits under the nav at the top of the page. Every page opens on night unless it says otherwise. */
   navTone?: 'night' | 'pearl';
-  homeMinimal?: boolean;
   disableSupportBubble?: boolean;
 }
 const {
@@ -39,7 +38,6 @@ const {
   jsonLd = [],
   bodyClass = '',
   navTone = 'night',
-  homeMinimal = false,
   disableSupportBubble = false,
 } = Astro.props;
 
@@ -167,7 +165,7 @@ const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">{copy.nav.skip}</a>
-    <Nav lang={lang} path={path} tone={navTone} minimal={homeMinimal} />
+    <Nav lang={lang} path={path} tone={navTone} />
     <main id="main">
       <slot />
     </main>
@@ -187,7 +185,7 @@ const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key
     </aside>
     <script type="application/json" id="whisper-lines" set:html={JSON.stringify(whispers)} />
 
-    {lang === 'zh' && !homeMinimal && (
+    {lang === 'zh' && (
       <aside class="lang-hint" id="lang-hint" hidden>
         <a href={localizePath('en', path)} data-lang-switch="en">{copy.footer.langHint}</a>
         <button type="button" aria-label={copy.footer.langHintClose} data-lang-hint-close>×</button>
@@ -198,7 +196,7 @@ const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key
       import '../scripts/site';
     </script>
 
-    {!disableSupportBubble && !homeMinimal && <SupportChatWidget lang={lang} mode="bubble" />}
+    {!disableSupportBubble && <SupportChatWidget lang={lang} mode="bubble" />}
 
     <style>
       main {

@@ -1261,15 +1261,7 @@
       "ctaPrimary": "下载完整版",
       "ctaSecondary": "首月 ¥9.9 起",
       "meta": "Win · Android 完整版 · 全平台网页端 Sholarel Lite",
-      "ctaWebLite": "网页端 Sholarel Lite 尝鲜",
-      "starterLabel": "开场可试这句：",
-      "starterPrompt": "「我一直想整理相册，但今天只有十分钟。帮我选一件现在能做完的小事，先别创建待办。」（之后可随时把计划记成待办，或查看修改记忆）",
-      "headline": "计划改了？聊一句，记成待办",
-      "valueProp": "Sholarel 是常驻电脑、手机、浏览器的个人数字生命，可查改记忆、把聊天计划记成待办。",
-      "ctaPrimaryWeb": "打开网页版，免安装",
-      "loginNote": "聊天前请登录或注册。",
-      "sampleCaption": "示例 · 尚未发送",
-      "sampleText": "会议改到周日上午 10:30 了，请帮我记成待办。"
+      "ctaWebLite": "网页端 Sholarel Lite 尝鲜"
     },
     "day": {
       "label": "一天 / A day",
@@ -1615,29 +1607,6 @@
         {
           "v": "全栈覆盖",
           "k": "支付 · 安全 · 全球分发"
-        }
-      ]
-    },
-    "quickStart": {
-      "eyebrow": "三步上手",
-      "title": "免安装打开，三步体验记忆与待办",
-      "sampleTag": "示例",
-      "memoryTag": "示例",
-      "steps": [
-        {
-          "title": "选手边的设备开始",
-          "body": "浏览器免安装直达 Sholarel Lite，Windows 与 Android 也可随时安装完整版，账号与记忆全端同步。",
-          "sample": ""
-        },
-        {
-          "title": "把聊天计划记成待办",
-          "body": "直接说出日程变动或小计划，确认后转为可追踪待办，不再散落在聊天记录里。",
-          "sample": "会议改到周日上午 10:30 了，请帮我记成待办。"
-        },
-        {
-          "title": "查看和修改记忆",
-          "body": "记忆面板随时可见、可改、可删，习惯变了直接纠正即可，不黑箱。",
-          "sample": "甜茶 → 无糖茶"
         }
       ]
     }

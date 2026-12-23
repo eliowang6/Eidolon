@@ -116,7 +116,7 @@ export default function Home(): React.JSX.Element {
               Your other self in the AI era
               <br />
               <span className="eid-hero__subtitle-dim">
-                A personal digital life across desktop, phone, and browser ? review and edit memory, turn chat plans into tasks
+                A personal digital life across desktop, phone, and browser — review and edit memory, turn chat plans into tasks
               </span>
             </p>
             <div className="eid-hero__actions">
