@@ -43,7 +43,7 @@ const isCurrent = (href: string) => path === href;
 <header class="nav" id="site-nav" data-tone={tone}>
   <div class="nav-in">
     <a class="brand" href={p('/')} aria-label={copy.nav.home}>
-      <Logo size={26} />
+      <Logo mono={path === '/'} size={path === '/' ? 32 : 26} stroke={path === '/' ? 3.5 : 2} />
       <span class="wordmark">Sholarel</span>
     </a>
 
@@ -54,7 +54,14 @@ const isCurrent = (href: string) => path === href;
     </nav>
 
     <div class="tools">
-      <div class="cswitch" role="group" aria-label={copy.nav.companion}>
+      {path === '/' ? (
+        <button class="tide-light" data-tide-light type="button" aria-label={copy.home.shore.light} aria-pressed="false" title={copy.home.shore.light}>
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="to-night"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.6 8.6 0 1 0 10.4 10.4Z"/><path d="M17 3v6m3-3h-6"/></g>
+            <g class="to-day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M5 19l1.5-1.5"/></g>
+          </svg>
+        </button>
+      ) : <div class="cswitch" role="group" aria-label={copy.nav.companion}>
         <button type="button" data-companion-set="fea" aria-pressed="true" title={copy.nav.withFea}>
           <img src="/assets/art/fea-avatar.webp" alt="" width="30" height="30" />
           <span class="sr-only">{copy.nav.withFea}</span>
@@ -63,7 +70,7 @@ const isCurrent = (href: string) => path === href;
           <img src="/assets/art/ael-avatar.webp" alt="" width="30" height="30" />
           <span class="sr-only">{copy.nav.withAel}</span>
         </button>
-      </div>
+      </div>}
       <a class="lang" href={localizePath(other, path)} data-lang-switch={other} hreflang={other === 'zh' ? 'zh-Hans' : 'en'} aria-label={copy.nav.langLabel}>{copy.nav.lang}</a>
       <a class="nav-login" href={p('/login.html')} aria-current={isCurrent('/login.html') ? 'page' : undefined}>{copy.nav.login}</a>
       <a class="nav-cta" href={p('/download.html')}>{copy.nav.download}</a>
@@ -91,7 +98,7 @@ const isCurrent = (href: string) => path === href;
     </nav>
     <div class="drawer-foot">
       <a class="drawer-account" href={p('/login.html')}>{copy.nav.login} / {copy.nav.download} →</a>
-      <div class="drawer-switch" role="group" aria-label={copy.nav.companion}>
+      {path !== '/' && <div class="drawer-switch" role="group" aria-label={copy.nav.companion}>
         <button type="button" data-companion-set="fea" aria-pressed="true">
           <img src="/assets/art/fea-avatar.webp" alt="" width="34" height="34" />
           <span>Fea</span>
@@ -100,7 +107,7 @@ const isCurrent = (href: string) => path === href;
           <img src="/assets/art/ael-avatar.webp" alt="" width="34" height="34" />
           <span>Ael</span>
         </button>
-      </div>
+      </div>}
       <div class="drawer-actions">
         <a class="btn btn-holo" href={p('/download.html')}>{copy.nav.download}</a>
         <a class="btn btn-ghost" href={localizePath(other, path)} data-lang-switch={other}>{copy.nav.langLong}</a>
@@ -110,6 +117,10 @@ const isCurrent = (href: string) => path === href;
 </header>
 
 <style>
+  .tide-light { width:44px; height:44px; display:grid; place-items:center; border-radius:50% }
+  .tide-light:hover { background:#8094aa20 }
+  .tide-light[aria-pressed="true"] .to-night, .tide-light[aria-pressed="false"] .to-day { display:none }
+  .nav:has(.tide-light) .wordmark { font-weight:740; letter-spacing:-.055em; font-size:27px }
   .nav {
     position: fixed;
     inset: 0 0 auto;

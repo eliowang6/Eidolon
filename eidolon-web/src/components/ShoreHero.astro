@@ -1,0 +1,191 @@
+---
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = t(lang).home.shore;
+const ids = ['otter', 'fea', 'ael'] as const;
+const chat = (id: typeof ids[number]) =>
+  SITE.webApp + '/?view=chat&companion=' + id + (lang === 'en' ? '&lang=en' : '');
+---
+<section class="shore" aria-labelledby="shore-heading">
+  <div class="coast-copy">
+    <h1 id="shore-heading">{copy.before}<span>{copy.accent}<svg viewBox="0 0 188 18" aria-hidden="true"><path d="M4 14C37 3 146-3 184 8Q192 12 183 12C130 7 51 10 6 18Q-3 18 4 14Z"/></svg></span>{copy.after}</h1>
+    <p>{copy.line1}<span>{copy.line2}</span></p>
+    <a class="meet" href={chat('otter')} data-meet>
+      <span>{copy.otter.cta}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="water">
+    <div class="shore-art">
+      <img src="/assets/art/tide-shore.webp" width="1816" height="866" alt={copy.alt} fetchpriority="high" />
+      <img class="night" src="/assets/art/tide-night.webp" width="1816" height="866" alt="" fetchpriority="low" />
+      <button class="envelope" type="button" aria-haspopup="dialog" aria-controls="first-letter">
+        <span class="mail-tag">{copy.open}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <dialog id="first-letter" aria-labelledby="letter-heading">
+    <form method="dialog"><button aria-label={copy.close} autofocus>×</button></form>
+    <h2 id="letter-heading">{copy.title}</h2>
+    <div class="writers" role="group" aria-label={copy.select}>
+      {ids.map(id => (
+        <button type="button" data-writer={id} aria-pressed={id === 'otter' ? 'true' : 'false'}>
+          <img src={`/assets/art/${id}-avatar.webp`} alt="" width="28" height="28" />
+          {copy[id].name}
+        </button>
+      ))}
+    </div>
+    <div aria-live="polite">
+      {ids.map(id => (
+        <div data-letter={id} hidden={id !== 'otter'}>
+          <p class="letter-body">{copy[id].letter}</p>
+          <p class="by">{copy[id].name}</p>
+          <a class="meet" href={chat(id)} data-reply={id}><span>{copy[id].cta}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </div>
+      ))}
+    </div>
+    <small>{copy.note}</small>
+  </dialog>
+</section>
+
+<script>
+  const shore = document.querySelector<HTMLElement>('.shore')!;
+  const nav = document.getElementById('site-nav')!;
+  const light = nav.querySelector<HTMLButtonElement>('[data-tide-light]')!;
+  const setNight = (night: boolean) => {
+    shore.classList.toggle('moonlit', night);
+    nav.dataset.tone = night ? 'night' : 'pearl';
+    light.setAttribute('aria-pressed', String(night));
+  };
+  setNight(location.hash === '#night');
+  light.addEventListener('click', () => setNight(!shore.classList.contains('moonlit')));
+
+  const letter = shore.querySelector<HTMLDialogElement>('dialog')!;
+  const primary = shore.querySelector<HTMLAnchorElement>('[data-meet]')!;
+  function choose(id: string) {
+    if (!['otter', 'fea', 'ael'].includes(id)) return;
+    const chat = shore.querySelector<HTMLAnchorElement>(`[data-reply="${id}"]`)!;
+    const target = new URL(primary.href);
+    target.searchParams.set('companion', id);
+    primary.href = target.href;
+    const closing = document.querySelector<HTMLAnchorElement>('[data-web-lite]');
+    if (closing) closing.href = target.href;
+    primary.querySelector('span')!.textContent = chat.querySelector('span')!.textContent;
+    letter.querySelectorAll<HTMLButtonElement>('[data-writer]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.writer === id)));
+    letter.querySelectorAll<HTMLElement>('[data-letter]').forEach(el => el.hidden = el.dataset.letter !== id);
+  }
+  const query = new URLSearchParams(location.search);
+  choose(query.get('companion') || query.get('c') || 'otter');
+  shore.querySelector('.envelope')!.addEventListener('click', () => letter.showModal());
+  letter.querySelectorAll<HTMLButtonElement>('[data-writer]').forEach(b =>
+    b.addEventListener('click', () => choose(b.dataset.writer!)));
+  document.querySelectorAll<HTMLButtonElement>('[data-demo-who]').forEach(b =>
+    b.addEventListener('click', () => choose(b.dataset.companionSet!)));
+  letter.addEventListener('click', e => {
+    if (e.target !== letter) return;
+    const bounds = letter.getBoundingClientRect();
+    if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) letter.close();
+  });
+</script>
+
+<style>
+  .shore {
+    --sky: #fcf8f0; --text: #142f40; --soft: #405b66; --coral: #fa7448;
+    position:relative; display:flex; flex-direction:column; text-align:center; min-height:100vh; min-height:100svh;
+    background:var(--sky); color:var(--text); overflow:hidden; transition:background .4s,color .4s;
+  }
+  .moonlit {--sky:#021932;--text:#fff4db;--soft:#d9e6ee;--coral:#ffac77}
+  .coast-copy{padding:calc(var(--nav-h) + clamp(24px,5svh,72px)) 16px 0}
+  h1{font:700 clamp(52px,min(5.4vw,8.5svh),102px)/1.28 var(--f-zh-display);letter-spacing:.015em;text-indent:.62em;color:inherit}
+  :global(html[lang="en"]) .shore h1{font:600 clamp(46px,min(5vw,8svh),100px)/1.2 var(--f-latin-display);letter-spacing:-.05em;text-indent:0}
+  h1 span{position:relative;display:inline-block;text-indent:0}
+  h1 svg{position:absolute;left:-4%;bottom:-.07em;width:108%;max-width:none;fill:var(--coral)}
+  .coast-copy p{font-size:clamp(17px,1.34vw,22px);color:var(--soft);margin-top:clamp(16px,2.3svh,34px);letter-spacing:.022em}
+  .meet,.mail-tag,.writers button{display:inline-flex;align-items:center;justify-content:center;border-radius:100px;white-space:nowrap}
+  .meet{min-height:54px;padding:0 27px;gap:22px;color:var(--sky);background:var(--text);font-size:17px;font-weight:600;
+    letter-spacing:.02em;margin-top:clamp(20px,3svh,38px);transition:transform .2s}
+  .meet svg,.mail-tag svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .meet:hover,.envelope:hover .mail-tag{transform:translateY(-3px)}
+  .water{position:relative;flex:1 0 max(32vw,310px);overflow:hidden;margin-top:clamp(12px,2svh,32px)}
+  .shore-art{position:absolute;left:50%;transform:translateX(-50%);width:100%;height:clamp(100%,47.69vw,119%)}
+  .shore-art img{position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent,black 3.5%);transition:opacity .45s}
+  .night,.moonlit .shore-art img:first-child{opacity:0}
+  .moonlit .night{opacity:1}
+  .envelope{position:absolute;left:43%;width:14%;top:53%;height:19%;border-radius:22%}
+  .envelope:focus-visible{outline:3px dashed white;outline-offset:6px}
+  .mail-tag{width:max-content;gap:8px;font-size:15px;font-weight:600;position:absolute;left:175%;top:3%;height:44px;color:#193440;
+    background:#fffcf6;box-shadow:0 4px 18px #17324521;padding:0 17px;transition:transform .2s}
+  .mail-tag svg,.mail-tag::before{flex:none}
+  .mail-tag::before{content:'';height:8px;width:8px;border-radius:100%;background:#fc7146}
+  .mail-tag::after{content:'';position:absolute;top:57%;left:-7px;border:9px solid transparent;border-top:0;border-right:12px solid #fffcf6;transform:rotate(-14deg)}
+  dialog{margin:auto;width:min(480px,calc(100% - 28px));max-height:92svh;overscroll-behavior:contain;border:none;border-radius:26px;
+    background:var(--sky);color:var(--text);padding:38px;text-align:left;box-shadow:0 30px 80px #00162740}
+  dialog::backdrop{background:#021b2d9c;backdrop-filter:blur(8px)}
+  :global(body:has(#first-letter[open])){overflow:hidden}
+  dialog form{position:absolute;right:10px;top:10px}
+  dialog form button{font-size:26px;width:44px;height:44px;border-radius:50%}
+  dialog h2{font-size:30px;color:var(--text)}
+  .writers{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}
+  .writers button{gap:6px;font-size:15px;min-height:44px;padding:4px 12px 4px 6px;border:1px solid color-mix(in srgb,var(--text) 20%,transparent)}
+  .writers img{border-radius:50%}
+  .writers button[aria-pressed="true"]{color:var(--sky);background:var(--text)}
+  .letter-body,.by{font:400 20px/1.82 var(--f-hand);white-space:pre-line}
+  .by{margin-top:12px}
+  dialog .meet{font-size:15px;min-height:46px;padding:0 20px;gap:15px}
+  dialog small{display:block;margin-top:16px;font-size:12px;color:var(--soft)}
+  @media(max-aspect-ratio:13/10){
+    .shore-art{width:max(100%,125svh);max-width:192%;height:100%}
+    .mail-tag{left:146%}
+  }
+  @media(max-width:760px){
+    .coast-copy{padding-top:calc(var(--nav-h) + clamp(24px,6svh,74px))}
+    h1{font-size:clamp(28px,10.4vw,56px);letter-spacing:0}
+    :global(html[lang="en"]) .shore h1{font-size:clamp(28px,8.7vw,50px)}
+    .coast-copy p{font-size:clamp(15px,4.15vw,19px);line-height:1.85;letter-spacing:0;margin-top:22px}
+    .coast-copy p span{display:block}
+    :global(html[lang="en"]) .coast-copy p{line-height:1.55;text-wrap:balance}
+    :global(html[lang="en"]) .coast-copy p span{display:inline}
+    .meet{min-height:52px;margin-top:24px;font-size:16px}
+    .water{flex-basis:280px;margin-top:4svh}
+    .shore-art{width:100%}
+    .shore-art img{object-fit:cover;object-position:center top}
+    .envelope{left:32%;width:36%;top:53%;height:43%}
+    .mail-tag{top:auto;bottom:2%;left:50%;translate:-50% 0;font-size:14px}
+    .mail-tag::after{border-width:0 8px 8px;border-color:transparent transparent #fffcf6;top:-7px;left:calc(50% - 8px);transform:none}
+    dialog{padding:36px 19px 24px}
+    .writers{gap:4px}
+    .writers button{font-size:14px;padding:4px 9px 4px 5px;gap:4px}
+    .letter-body,.by{font-size:18px}
+  }
+  @media(max-height:730px){
+    .coast-copy{padding-top:calc(var(--nav-h) + 13px)}
+    .coast-copy p{margin-top:14px}
+    .meet{margin-top:17px;min-height:48px}
+    .water{margin-top:14px}
+  }
+  @media(max-width:420px) and (max-height:640px){
+    .coast-copy{padding-top:calc(var(--nav-h) + 8px)}
+    .coast-copy p{font-size:14px;line-height:1.48;margin-top:12px;text-wrap:balance}
+    .water{flex-basis:260px;margin-top:10px}
+  }
+  @media(min-width:550px) and (min-aspect-ratio:19/10) and (max-height:600px){
+    .shore{flex-direction:row;padding-top:var(--nav-h)}
+    .coast-copy{width:50%;align-self:center;padding:0 0 14px 3%}
+    h1,:global(html[lang="en"]) .shore h1{font-size:min(4.6vw,10svh)}
+    .coast-copy p{font-size:14px}
+    .coast-copy p span{display:block}
+    .water{width:50%;flex:1;margin:0;mask-image:linear-gradient(to right,transparent,black 18%)}
+    .shore-art{height:100%}
+    .shore-art img{object-fit:cover}
+    .envelope{left:31%;top:52%;width:38%;height:48%}
+    .mail-tag{left:50%;translate:-50% 0;top:auto;bottom:4%}
+    .mail-tag::after{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.shore,.shore-art img,.meet,.mail-tag{transition:none}}
+</style>
+

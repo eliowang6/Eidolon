@@ -209,16 +209,16 @@ export const ARTICLES_BATCH4_EN: Record<string, ArticleData> = {
     categoryLabel: 'Comparisons',
     title: 'Project AIRI, Open-LLM-VTuber, MateEngine, Grok Ani & Sholarel: Comparing 3D & Live2D AI Companions',
     description:
-      'Want a visible, talking 3D or Live2D AI companion on screen? Compare Project AIRI, Open-LLM-VTuber, MateEngine, Grok Ani, and Sholarel across hardware needs, setup effort, and cross-device utility.',
-    date: '2026-12-05',
+      'Want a visible, talking 3D or Live2D AI companion on screen? Compare Project AIRI, Open-LLM-VTuber, MateEngine, Grok Ani, and Sholarel across setup effort, zero-API-key usability, hardware needs, and cross-device sync.',
+    date: '2026-12-24',
     readTime: '7',
     summary:
-      'Visual AI companions have taken off across both GitHub and mainstream apps: Project AIRI and Open-LLM-VTuber rally open-source builders, MateEngine keeps custom VRM avatars light on Steam, and Grok introduced animated 3D personas like Ani on mobile. They all look exciting in clips—yet once you install them on the laptop you actually use every day, VRAM footprint, setup friction, and phone continuity quickly decide which one stays.',
+      'Quick verdict up front: pick Project AIRI for self-hosted gaming/agent experiments, Open-LLM-VTuber for fully offline local Live2D stacks, MateEngine for ultra-light visual VRM display without AI memory, and Grok Ani for mobile-only 3D chats. Pick Sholarel if you want a turnkey Windows VRM 3D / Live2D / Bongo Cat desktop companion with zero API key or GPU setup, synced editable long-term memory, voice/video calls, and seamless mobile + web continuity (Android and Sholarel Lite for iOS/Mac/Linux).',
     takeaways: [
-      'Open-source AI VTuber stacks offer inspiring flexibility, though wiring local pipelines and feeding dedicated GPUs can feel heavy for everyday users.',
-      'Lightweight VRM display apps run effortlessly on modest hardware, yet turn into passive screen decor without memory and real conversation.',
-      'In-app mobile 3D companions feel lively on first launch, but cannot float beside your browser or editor on a Windows desktop.',
-      'If you want smooth laptop performance, instant mobile handoff, and real desk help behind the avatar, an all-in-one cross-platform client bridges the gap.',
+      'Project AIRI and Open-LLM-VTuber give developers deep open-source control, but require wiring Python/Node environments, API keys, or dedicated GPU headroom.',
+      'MateEngine runs effortlessly as a visual VRM desktop utility without persistent AI memory, while Grok Ani stays confined to a mobile app rather than a Windows desktop.',
+      'Sholarel bundles lightweight VRM/Live2D/Bongo Cat desktop presence with user-editable long-term memory, voice/video calls, chat-to-todo tracking, and cross-device sync — no local stack maintenance required.',
+      'Who should pick competitors vs. Sholarel: builders who love local tinkering should stay with open-source stacks; everyday users wanting smooth laptop performance and phone handoff can try Sholarel’s limited 72-hour Welcome Preview.',
     ],
     sections: [
       {
@@ -274,9 +274,10 @@ export const ARTICLES_BATCH4_EN: Record<string, ArticleData> = {
           'A lively 3D or Live2D figure earns the first smile; quiet laptop performance, honest memory, and real day-to-day usefulness are what keep it on your screen all year.',
       },
       {
-        heading: '3. Everyday Presence Without Hardware Headaches',
+        heading: '3. Which One Fits You: DIY Open-Source Stack or Turnkey Sholarel?',
         paragraphs: [
-          'You should not need a gaming rig or a weekend of terminal troubleshooting just to keep a warm visual companion beside your work. When lightweight performance, synced mobile continuity, and real task help all matter equally, an integrated official client makes daily life far smoother.',
+          'If configuring local models, game hooks, or pure visual 3D overlays is part of the fun, **Project AIRI**, **Open-LLM-VTuber**, and **MateEngine** are strong choices in their respective lanes.',
+          'If you simply want a calm, talking VRM 3D or Live2D companion on an ordinary Windows laptop — with zero API key setup, editable long-term memory, chat-to-todo planning, two-way journals, and instant sync to Android or iOS/Mac browsers via Sholarel Lite — **Sholarel** is built specifically for that everyday workflow.',
         ],
       },
     ],

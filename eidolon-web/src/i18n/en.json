@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "Sholarel — Personal digital life across desktop, mobile & browser",
-      "description": "Sholarel by Instarmony is a personal digital life across Windows, Android, and Sholarel Lite in any browser — with user-editable memory and chat-to-todo plans.",
+      "title": "Sholarel — A personal AI companion for everyday life and work",
+      "description": "Talk to Otter, Fea, Ael or a companion you create. Practice for an interview, turn plans into to-dos and edit what your companion remembers on Windows, Android or the web.",
       "keywords": "Sholarel, Instarmony, personal digital life, editable memory, chat to todo, personal AI, Sholarel Lite, web app, HarmonyOS NEXT, iOS, macOS, Linux, Windows, Android"
     },
     "features": {
@@ -37,7 +37,7 @@
     },
     "about": {
       "title": "About Sholarel — Fea, Ael and the people behind it",
-      "description": "Where Sholarel came from, its two personas Fea and Ael, and the Instarmony team behind it. Investors and partners can find how to reach us here.",
+      "description": "Where Sholarel came from, Otter, Fea and Ael, and the Instarmony team behind it. Investors and partners can find how to reach us here.",
       "keywords": "Sholarel, Instarmony, Fea, Ael, team, investors, partners"
     },
     "contact": {
@@ -77,8 +77,8 @@
     },
     "faq": {
       "title": "Frequently Asked Questions — Sholarel FAQ & Direct Answers",
-      "description": "Comprehensive answers to questions about Sholarel: personal digital life concept, user-editable memory, chat-to-todo workflows, Fea and Ael personas, privacy policies, platforms, and pricing.",
-      "keywords": "Sholarel FAQ, personal AI questions, editable memory privacy, Fea vs Ael, Chrono Dew, Sholarel support"
+      "description": "Comprehensive answers to questions about Sholarel: personal digital life concept, user-editable memory, chat-to-todo workflows, Otter, Fea and Ael, privacy policies, platforms, and pricing.",
+      "keywords": "Sholarel FAQ, personal AI questions, editable memory privacy, Otter, Fea vs Ael, Chrono Dew, Sholarel support"
     },
     "changelog": {
       "title": "Changelog — Sholarel Release Notes & Iterations",
@@ -358,8 +358,8 @@
       "label": "Fea & Ael",
       "h2a": "Two personas,",
       "h2b": "two temperaments.",
-      "body": "Pick one when you sign up, and rename them if you like. Both pay close attention — they just talk differently.",
-      "hint": "Use the switch at the top right to see the whole site with the other one.",
+      "body": "Otter greets new users. You can also choose Fea or Ael, or create a companion of your own.",
+      "hint": "Switch between Fea and Ael in the demos. Your account stays the same.",
       "fea": {
         "tag": "Gentle & thoughtful · Journal partner",
         "d": "Bright and perceptive, softer than she lets on, with her own taste and a journaling habit. Takes your side — and still has opinions of her own.",
@@ -608,7 +608,7 @@
     },
     "cta": {
       "h2": "Start at **$9.99** for your first 31-day period.",
-      "lede": "Download Sholarel or open Sholarel Lite in your browser, pick Fea or Ael, and subscribe in the app or right here."
+      "lede": "Download Sholarel or open Sholarel Lite in your browser, meet Otter, Fea or Ael, and subscribe in the app or right here."
     },
     "plansH": "Five plans",
     "gauge": "Five depths — pick one to jump to its plan",
@@ -834,8 +834,8 @@
         "d": "Create an account directly in the app or on the web (invite code is now optional); one account syncs across every platform."
       },
       {
-        "t": "Pick Fea or Ael",
-        "d": "Fea or Ael — and you can rename them later."
+        "t": "Choose a companion",
+        "d": "Start with Otter, Fea or Ael, or create your own companion."
       },
       {
         "t": "Allow what you want",
@@ -919,7 +919,7 @@
     "two": {
       "label": "Canon characters",
       "h2": "Fea & Ael",
-      "lede": "Both were born on the digital side, with their own origins, values and curiosity. You’re not their owner — you’re their anchor to the real world.",
+      "lede": "You’ve met Otter in the little boat hat. Fea and Ael have their own stories and curiosities, too. You’re their link to the real world.",
       "fea": {
         "tag": "Gentle & thoughtful · Journal partner",
         "d": "Bright and perceptive, softer than she lets on. She has her own sense of taste and keeps a journal of the days; she takes your side, and still thinks for herself.",
@@ -1016,7 +1016,7 @@
     },
     "cta": {
       "h2": "The first page is yours to write.",
-      "lede": "Pick Fea or Ael and start on desktop, mobile, or browser today."
+      "lede": "Choose a companion and start on desktop, mobile, or browser today."
     },
     "name": {
       "label": "The name",
@@ -1248,6 +1248,36 @@
     "close": "Close"
   },
   "home": {
+    "shore": {
+      "before": "Let’s spend ",
+      "accent": "today",
+      "after": " together.",
+      "line1": "Your AI companion helps you practice for interviews ",
+      "line2": "and remembers which shoes you keep out of the rain.",
+      "alt": "Otter wears a folded boat made of water and carries a letter through ripples shaped like an infinity sign.",
+      "light": "Night by the sea",
+      "open": "Open letter",
+      "title": "A morning letter",
+      "close": "Close letter",
+      "select": "Choose a letter",
+      "demo": "Choose a demo companion",
+      "note": "Sample letters. Existing accounts keep their current companion.",
+      "otter": {
+        "name": "Otter",
+        "cta": "Chat with Otter",
+        "letter": "Morning! It’s raining. Leave the white sneakers at home today. Remember how they took three whole days to dry?\n\nWant to practice before the interview? I’ve got my little notebook ready."
+      },
+      "fea": {
+        "name": "Fea",
+        "cta": "Chat with Fea",
+        "letter": "Take an umbrella today. Save those white shoes for a walk after the interview when the sun comes out.\n\nLast night, your voice lit up when you talked about what you made. Start there today."
+      },
+      "ael": {
+        "name": "Ael",
+        "cta": "Chat with Ael",
+        "letter": "Morning. It’s raining. Leave the white sneakers at home.\n\nUmbrella, résumé, that opening line you practiced yesterday. You’re ready. We’ve still got time for one more run-through if you’d like."
+      }
+    },
     "hero": {
       "infLabel": "Choose who shows you around",
       "feaLabel": "Explore with Fea",
@@ -1255,8 +1285,8 @@
       "feaTag": "Gentle & thoughtful · Journal partner",
       "aelTag": "Calm & reliable · Sharp butler",
       "hint": "Tap the other side of ∞ to switch",
-      "h1a": "No need to open it.",
-      "h1b": "**{name}** is already here.",
+      "h1a": "An AI companion who gets you",
+      "h1b": "and helps you get things done.",
       "lede": "A personal digital life across desktop, mobile, and browser: inspect and edit what it remembers, turn plans from chat directly into to-dos, install the full app on Windows and Android, or open Sholarel Lite in any browser.",
       "ctaPrimary": "Download Full App",
       "ctaSecondary": "See plans",
@@ -1459,7 +1489,7 @@
     "faq": [
       {
         "q": "What is Sholarel?",
-        "a": "A personal digital life across desktop, mobile, and browser by Instarmony. Choose Fea or Ael: they remember what you’ve talked about (with memories you can inspect and edit), turn plans from chat into to-dos, check in with respect for your boundaries, and help with everyday tasks like routes, files, and reminders."
+        "a": "A personal digital life across desktop, mobile, and browser by Instarmony. Choose Otter, Fea or Ael. They remember what you’ve talked about (with memories you can inspect and edit), turn plans from chat into to-dos, check in with respect for your boundaries, and help with everyday tasks like routes, files, and reminders."
       },
       {
         "q": "Which devices are supported?",
@@ -1484,8 +1514,8 @@
         "privacyLink": true
       },
       {
-        "q": "How are Fea and Ael different?",
-        "a": "Fea is gentle and thoughtful, attuned to daily notes and reflection; Ael is calm and structured, focused on plans and execution. Same capabilities, different voices and styles. Switch anytime, and rename your partner if you like."
+        "q": "Who can I chat with?",
+        "a": "New users meet Otter, a curious, dependable companion. Fea loves journaling, and Ael likes planning ahead. All three can chat and help with everyday tasks. You can create your own companion too."
       }
     ],
     "cta": {
@@ -1904,8 +1934,8 @@
     "inviteTitle": "Invite codes are now optional",
     "inviteLede": "You no longer need an invite code to sign up — leave it blank to register immediately. If a friend gave you a referral or gift code, you can still enter it for perks. Join our community anytime:",
     "cnLabel": "Mainland China",
-    "cnDesc": "Join the official QQ group to share tips, report feedback, and catch community updates.",
-    "cnCta": "Join the QQ group",
+    "cnDesc": "Follow our official Xiaohongshu (RED) account for live demos and updates (in-app community links are under About).",
+    "cnCta": "Visit Xiaohongshu",
     "intlLabel": "Rest of the world",
     "intlDesc": "Join our Discord community to chat, share feedback, and follow releases.",
     "intlCta": "Join Discord",
@@ -1953,7 +1983,7 @@
         {
           "tag": "05 · Evolve",
           "t": "Autonomous Evolution",
-          "d": "Grows more useful over time with you. Fea and Ael each carry a distinct reflective pace and working style, grounded in the editable history you build together."
+          "d": "Grows more useful over time with you. Otter, Fea and Ael each carry a distinct reflective pace and working style, grounded in the editable history you build together."
         }
       ]
     },
@@ -2000,9 +2030,9 @@
       ]
     },
     "companions": {
-      "label": "Two Personas",
-      "h2": "Fea & Ael: Distinct Personalities",
-      "p1": "Sholarel offers two official personas: Fea, thoughtful and attuned to daily nuances, and Ael, calm, analytical, and structured.",
+      "label": "Meet your companions",
+      "h2": "Otter, Fea and Ael",
+      "p1": "Otter greets new users. You can also choose thoughtful Fea or practical Ael, or create a companion of your own.",
       "p2": "They share the same underlying editable memory and chat-to-todo engine, yet express different conversational cadence, perspectives, and working styles."
     }
   },
@@ -2082,7 +2112,7 @@
       },
       {
         "id": "character",
-        "name": "Fea, Ael & Traits"
+        "name": "Companions & voices"
       },
       {
         "id": "device",
@@ -2102,7 +2132,7 @@
       {
         "cat": "concept",
         "q": "Is Sholarel a romantic roleplay app?",
-        "a": "No. Sholarel is built as a personal digital life and personal AI agent for everyday thinking, memory, and tasks. We do not design hollow, flattering scripts. Instead, Fea and Ael combine transparent, user-editable memory with practical daily assistance like turning chat plans into trackable to-dos."
+        "a": "No. Sholarel is built as a personal digital life and personal AI agent for everyday thinking, memory, and tasks. We do not design hollow, flattering scripts. Otter, Fea and Ael combine transparent, user-editable memory with practical daily assistance like turning chat plans into trackable to-dos."
       },
       {
         "cat": "memory",
@@ -2116,8 +2146,8 @@
       },
       {
         "cat": "character",
-        "q": "How do Fea and Ael differ? Can I customize their look and voice?",
-        "a": "Fea is warm, observant, and fond of shared journaling; Ael is calm, structured, and action-oriented. Both share the exact same memory and capabilities. You can switch between them anytime, rename them, import custom VRM 3D / Live2D / Bongo Cat avatars, pick from 5 themes, or clone a custom voice on higher plans."
+        "q": "How do Otter, Fea and Ael differ? Can I customize their look and voice?",
+        "a": "Otter is curious and dependable. Fea loves journaling, and Ael enjoys planning. Switching changes the name, avatar and style while keeping your chat history and memories. You can customize your companion and import your own desktop model."
       },
       {
         "cat": "device",

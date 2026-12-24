@@ -207,8 +207,8 @@ export default function createConfig(): Config {
           title: 'Community',
           items: [
             {
-              label: 'QQ Group',
-              href: 'https://qm.qq.com/q/oUgx5EwyVa',
+              label: '小红书官方号',
+              href: 'https://www.xiaohongshu.com/user/profile/62bb8465000000001b0268ac',
             },
             {
               label: 'Discord',

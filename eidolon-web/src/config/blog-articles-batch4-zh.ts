@@ -209,16 +209,16 @@ export const ARTICLES_BATCH4_ZH: Record<string, ArticleData> = {
     categoryLabel: '产品对比',
     title: '桌面 3D 与 Live2D 伴侣横评：对比 Project AIRI、Open-LLM-VTuber、MateEngine、Grok Ani 与 Sholarel',
     description:
-      '想在屏幕里养一个看得见、会说话的 3D 或 Live2D AI 伴侣？对比 Project AIRI、Open-LLM-VTuber、MateEngine、Grok Ani 与 Sholarel，看清硬件门槛、跨端同步与日常实用性的差别。',
-    date: '2026-12-05',
+      '想在屏幕里养一个看得见、会说话的 3D 或 Live2D AI 伴侣？对比 Project AIRI、Open-LLM-VTuber、MateEngine、Grok Ani 与 Sholarel，看清硬件门槛、免配 API Key、跨端同步与日常实用性的差别。',
+    date: '2026-12-24',
     readTime: '7',
     summary:
-      '过去一年，「看得见、会开口」的视觉系 AI 伴侣成了不少人的心头好：开源圈冒出了 Project AIRI 和 Open-LLM-VTuber，Steam 上有主打轻量 VRM 展示的 MateEngine，移动端里 Grok 也上线了 3D 动画伴侣 Ani。看起来都很酷，但真要装进自己每天用的电脑和手机里，显存占用、环境配置和平台限制往往才是决定能不能用过一周的关键。',
+      '选型结论先说在前：爱折腾自托管与游戏联动选 Project AIRI，追求完全本地离线语音与 Python 扩展选 Open-LLM-VTuber，只要超轻量 VRM 纯展示选 MateEngine，习惯单手机端看 3D 角色选 Grok Ani；但如果你希望普通轻薄本也能流畅挂 VRM 3D / Live2D / Bongo Cat 桌宠、全程免配 API Key 与显卡环境、且离开电脑后在 Android 与 iOS/鸿蒙网页端同步同一份可查改长期记忆与手账，Sholarel 是开箱即用的跨端选择。',
     takeaways: [
-      '开源 AI VTuber 项目极客氛围浓、可玩性高，但通常需要折腾本地环境、模型接口甚至准备独立显卡。',
-      '轻量化桌面模型软件占用低、画面流畅，但如果缺少连贯的长期记忆与对话能力，很快会变成安静的桌面壁纸。',
-      '移动端大厂 3D 伴侣上手快、动画鲜活，只是很难走出自家 App 悬浮到你每天工作的 Windows 桌面上。',
-      '如果希望轻薄本也能流畅挂桌宠、出门换手机不断线，同时真正帮着理文件和进专注舱，一体化全端产品会实用得多。',
+      'Project AIRI 与 Open-LLM-VTuber 开源自由度高，但通常需要折腾 Python/Node 环境、自行准备 API Key 或独立显卡。',
+      'MateEngine 轻量顺滑但偏纯视觉 VRM 展示，缺少持续对话记忆与日常任务协助；Grok Ani 仅限单一移动 App，无法常驻 Windows 桌面。',
+      'Sholarel 把 VRM 3D / Live2D / Bongo Cat 桌面悬浮、自然音视频通话、可查改长期记忆、聊天转待办与跨端同步打包进零配置客户端，普通轻薄本也能安静常驻。',
+      '谁更适合继续用竞品：把调优本地模型和写插件当乐趣的极客仍优先开源方案；想省下配置时间直接长期使用的用户优先试 Sholarel（支持限量 72 小时初次见面体验）。',
     ],
     sections: [
       {
@@ -274,9 +274,10 @@ export const ARTICLES_BATCH4_ZH: Record<string, ArticleData> = {
           '鲜活的 3D 或 Live2D 形象决定第一眼喜不喜欢，而轻薄本不发烫、记忆不乱套、真能帮着管日程，才决定它能不能留在桌角一整年。',
       },
       {
-        heading: '三、普通设备也能养得起、用得久的视觉伙伴',
+        heading: '三、按需求对号入座：开源折腾还是用 Sholarel 开箱常驻？',
         paragraphs: [
-          '想在屏幕右下角留一个看得见又懂你的伙伴，不一定非得买高配显卡或花一整个周末啃部署文档。如果更看重开箱流畅、跨电脑与手机不断线，且希望形象背后装着真正的记忆与日常帮手，从一体化客户端入手往往最省力。',
+          '如果你本身享受搭本地离线栈、调试游戏联动或只需要一个不带 AI 记忆的纯 3D 桌面模型，**Project AIRI**、**Open-LLM-VTuber** 和 **MateEngine** 各自都是优秀选择。',
+          '但如果你的核心诉求是「不买高配显卡、不配 API Key、不啃部署文档，轻薄本流畅挂 VRM/Live2D 桌宠，出门换 Android 或 iOS/鸿蒙浏览器还能接续同一份可查改长期记忆、待办与双向手账」，**Sholarel** 就是为此设计的一体化跨端方案。',
         ],
       },
     ],

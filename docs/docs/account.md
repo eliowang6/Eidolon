@@ -21,7 +21,7 @@ description: "创建 Sholarel 账号需要用户名、电子邮箱和密码，�
 :::info 关于邀请码
 邀请码为选填，只用于领取好友邀请或礼卡福利。开通订阅、购买溯时星露都不需要邀请码，可以直接结算。
 
-想和其他用户交流，可以加入官方社群：国内用户加入 [QQ 官方交流群](https://qm.qq.com/q/oUgx5EwyVa)，其他地区加入 [Discord](https://discord.gg/nKMe6vrkZD)。
+想查看最新动态或交流体验，国内用户可关注 [小红书官方号](https://www.xiaohongshu.com/user/profile/62bb8465000000001b0268ac)（已安装客户端可在应用内「设置 → 关于 Sholarel」找到交流群入口），其他地区加入 [Discord](https://discord.gg/nKMe6vrkZD)。
 :::
 
 ---

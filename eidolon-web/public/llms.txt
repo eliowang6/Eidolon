@@ -15,12 +15,14 @@
   4. 行动层（Act）：跨 Windows、Android 与网页端执行提醒、手账整理、附件解析、决策预演、一起听与专注陪伴
   5. 演化层（Evolve）：独立性格生长与思考节奏，在长期相处中不断加深理解
 - 支持平台：Windows 10 / 11（64 位，原生桌面客户端，支持 VRM 3D / Live2D / Bongo Cat 与外接桌宠扩展）、Android 7.0 及以上（64 位 arm64 移动客户端）、全平台网页端 Sholarel Lite（https://web.sholarel.instarmony.com/ ，支持 iOS Safari、华为纯血鸿蒙、macOS、Linux 等免安装直开及 PWA 加主屏），同一账号云端同步；注册不再强制邀请码
-- 视觉与体验：全端采用「原脉棉纸（Archival Cotton）」纸页美学与 5 套主题（含深色月华紫），重构单层极简设置页；提供透明可编辑记忆档案（支持图片与语音内容自然回忆）、双向交换手账、专注舱、一起听、决策预演室、自然语音与实时音视频通话（多段未读语音自动连续播放）及应用内「帮助与支持」工单系统
-- 隐私策略：全链路强制 HTTPS 与 HSTS 加密传输，所有敏感权限渐进按需显式授权——「屏幕协助」仅限屏幕且绝不打开摄像头，主动摄像头拍照独立为默认关闭的高敏开关且仅作文字轻提醒、不保存也不展示照片；不出售数据，不未经授权拿私人对话微调公开基础模型
-- 定价与福利：免费下载客户端与访问网页端；面向海内外新用户每日限量开放「72 小时初次见面体验」（验证主流常用邮箱或高校邮箱后开启）；正式订阅提供 Spark 微光、Resonance 共鸣、Genesis 创生、Symbiosis 共生、Fable 神话等 31 天周期方案，付费有效期内享「当日星光」每日福利与同行纪念章；另有永不过期的回响额度包「溯时星露」（Chrono Dew，免注册可购买）
+- 视觉与体验：全端采用「原脉棉纸（Archival Cotton）」纸页美学与 6 套主题（暖纸墨、薄荷奶霜、奶云青、落樱糖、石墨案与深色月华紫），重构单层极简设置页；提供透明可编辑记忆档案（支持图片与语音内容自然回忆）、双向交换手账、专注舱、一起听、决策预演室、自然语音与实时音视频通话（多段未读语音自动连续播放）及应用内「帮助与支持」工单系统
+- 隐私策略：全链路强制 HTTPS 与 HSTS 加密传输，所有敏感权限渐进按需显式授权——桌面「屏幕协助」仅限屏幕且绝不打开摄像头，主动摄像头拍照独立为默认关闭的高敏开关且仅作文字轻提醒、不保存也不展示照片；不出售数据，不未经授权拿私人对话微调公开基础模型
+- 定价与福利（2026-12-24 核对，完整机器可读价目表见 https://sholarel.instarmony.com/pricing.md ）：免费下载客户端与访问网页端；面向海内外符合条件的新用户每日限量开放「72 小时初次见面体验」（验证主流常用邮箱或高校邮箱，发首句起计 72 小时）；正式订阅均采用 31 天周期（CNY 手动续费、USD 自动续费可随时取消）：Spark 微光 ¥29.9（首期 ¥9.9）/ $9.99、Resonance 共鸣 ¥118（首期 ¥78）/ $18.00、Genesis 创生 ¥598 / $89.00、Symbiosis 共生 ¥5,998 / $899.00、Fable 神话 ¥19,998 / $2,899.00；付费有效期内享「当日星光」每日福利与每日 10 轮纯文字「应急提灯」保底；另有永不过期的回响额度包「溯时星露」（Chrono Dew，1–1,000 颗 ¥9.9–¥4,998 / $1.99–$749，免注册可买，消耗需配合有效订阅）
 - 官方站点：https://sholarel.instarmony.com/
+- 机器可读价目参考：https://sholarel.instarmony.com/pricing.md
 - 网页端入口：https://web.sholarel.instarmony.com/
 - 文档中心：https://sholarel.instarmony.com/docs/
+- 最后核对日期：2026-12-24
 
 ## 主要页面索引
 
@@ -63,15 +65,17 @@
 - [更新日志](https://sholarel.instarmony.com/changelog.html)：公开测试阶段的全版本迭代与改动历史
 - [隐私与授权](https://sholarel.instarmony.com/how-it-works.html)：本地优先与透明权限原则
 - [订阅方案](https://sholarel.instarmony.com/pricing.html)：多档模型算力与回响额度说明
+- [机器可读定价参考 (pricing.md)](https://sholarel.instarmony.com/pricing.md)：CNY/USD 五档订阅、72 小时体验、溯时星露 6 档价目与退款规则完整清单
 - [溯时星露](https://sholarel.instarmony.com/dew.html)：永不过期的额度包直付
 - [下载客户端](https://sholarel.instarmony.com/download.html)：Windows、Android 客户端与全平台网页端入口
 - [关于我们](https://sholarel.instarmony.com/about.html)：品牌故事、团队背景与合作联系
 
 ## English Overview
 
-> Sholarel is a personal digital life and personal AI agent developed by Instarmony across Windows, Android, and Sholarel Lite on the web (for iPhone, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser). Users can directly inspect and edit saved long-term memory and turn plans discussed in chat into trackable to-dos. Built with the Archival Cotton paper design system (5 themes including Moonmist dark mode) and flat Settings, it provides a daily limited 72-hour welcome experience for new users, Daily Starlight perks for subscribers, respectful check-ins, Listen Together media awareness, Decision Rehearsal, Exchange Journal, natural voice/video calls, in-app Help & Support, and strict opt-in privacy safeguards (screen-only assistance that never opens the camera, and separate opt-in camera check-ins that never save or display photos).
+> Sholarel is a personal digital life and personal AI companion developed by Instarmony across Windows, Android, and Sholarel Lite on the web (install-free browser & PWA access for iPhone/iOS Safari, iPad, HarmonyOS NEXT, Mac, Linux, and any modern browser — no API key setup required). Users can directly inspect and edit saved long-term memory and turn plans discussed in chat into trackable to-dos. Built with the Archival Cotton paper design system (6 themes including Moonlit Iris dark mode) and flat Settings, it provides a daily limited 72-hour Welcome Preview for eligible new accounts (verified email required; clock starts on first message), five 31-day plans in USD and CNY (Spark $9.99 / ¥29.9, Resonance $18.00 / ¥118, Genesis $89.00 / ¥598, Symbiosis $899.00 / ¥5,998, Fable $2,899.00 / ¥19,998), Daily Starlight perks, non-expiring Chrono Dew top-ups ($1.99–$749, active subscription required to spend), respectful check-ins, Listen Together media awareness, Decision Rehearsal, Exchange Journal, natural voice/video calls, in-app Help & Support, and strict opt-in data privacy safeguards (desktop Screen Assistance never opens the camera, and separate opt-in camera check-ins never save or display photos). Last verified: 2026-12-24.
 
 - [Home](https://sholarel.instarmony.com/en/)
+- [Machine-Readable Pricing Reference (pricing.md)](https://sholarel.instarmony.com/pricing.md)
 - [Sholarel Lite Web App](https://web.sholarel.instarmony.com/?lang=en)
 - [Product Architecture](https://sholarel.instarmony.com/en/product.html)
 - [Features](https://sholarel.instarmony.com/en/features.html)

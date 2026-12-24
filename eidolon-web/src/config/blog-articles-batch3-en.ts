@@ -110,16 +110,16 @@ export const ARTICLES_BATCH3_EN: Record<string, ArticleData> = {
     categoryLabel: 'Comparisons',
     title: 'Character.AI, Replika, Talkie, Maoxiang, DreamIsland & Sholarel: Roleplay vs. Daily Companionship',
     description:
-      'Tried Character.AI, Replika, Talkie, Maoxiang, or DreamIsland, yet felt strangely disconnected once you closed the app? Compare six AI companion styles to see where fictional roleplay ends and everyday presence begins.',
-    date: '2026-12-05',
+      'Tried Character.AI, Replika, Talkie, Maoxiang, or DreamIsland, yet felt disconnected once you closed the app? Compare six AI companion platforms to see where fictional roleplay ends and Sholarel’s everyday presence begins.',
+    date: '2026-12-24',
     readTime: '7',
     summary:
-      'For many people, AI companionship starts with roleplay apps: pick a character card, step into a scripted scene, and trade lines before bed. It can be an easy way to unwind—until you put your phone down and realize the character knows nothing about your 8 a.m. class, your messy desk, or why this week felt exhausting. Here is a clear-eyed comparison across six well-known apps.',
+      'Quick verdict up front: stick with Character.AI, Talkie, Maoxiang, or DreamIsland for endless fictional roleplay, and Replika for mobile-only casual venting. Choose Sholarel if you want a grounded everyday AI companion across Windows desktop, Android, and install-free web (Sholarel Lite for iOS/Mac/Linux) with user-editable long-term memory, chat-to-todo planning, Focus Chamber, and a two-way shared journal — without API key setup or sudden amnesia.',
     takeaways: [
-      'Roleplay hubs shine at switching fictional genres on a whim, whereas grounded companions focus on remembering your actual week and living on your desk.',
-      'Two quick dealbreakers in long-term chat are silent memory drift and exaggerated action-bracket theatrics or guilt-tripping streaks.',
-      'If you love expressive voices, visual presence, and warm prose—but hate feeling detached afterward—prioritize transparent memory and real daily utility.',
-      'Before choosing, ask one simple question: do you want a fictional scene tonight, or a steady partner who helps carry ordinary days?',
+      'Character.AI, Talkie, Maoxiang, and DreamIsland excel at genre-hopping fictional scenes; Sholarel focuses on remembering your real week across desktop and mobile.',
+      'Two quick dealbreakers in long-term chat are black-box memory drift and exaggerated action-bracket theatrics or guilt-tripping streaks.',
+      'Sholarel pairs transparent, editable memory with VRM/Live2D desktop presence, natural voice/video calls, Theater mode, and daily tools under one synced account.',
+      'Who should keep using competitors: fans of scripted multi-character stories belong in roleplay hubs; people wanting a steady daily partner can start with Sholarel’s limited 72-hour Welcome Preview.',
     ],
     sections: [
       {
@@ -181,9 +181,10 @@ export const ARTICLES_BATCH3_EN: Record<string, ArticleData> = {
           'Every fictional storyline eventually reaches the last page; a companion who remembers why last Tuesday felt heavy stays meaningful long after you close the tab.',
       },
       {
-        heading: '3. Knowing When to Switch Lanes',
+        heading: '3. Who Should Stick With Roleplay Apps — and When to Switch to Sholarel',
         paragraphs: [
-          'If you want an imaginative Saturday-night story, roleplay communities remain lively playgrounds. If you have grown tired of sudden amnesia, stiff roleplay clichés, or that hollow feeling when you lock your phone, anchoring companionship in your real desk and routine tends to feel far steadier.',
+          'If you primarily enjoy Saturday-night fictional worlds and community character feeds, Character.AI, Talkie, Maoxiang, and DreamIsland remain lively playgrounds built specifically for that.',
+          'If you have grown tired of sudden amnesia, stiff roleplay clichés, or that hollow disconnect when you lock your phone, **Sholarel** anchors companionship in your real desk and routine — syncing editable long-term memory, chat-to-todo tracking, Focus Chamber blocks, and two-way journals across Windows, Android, and any browser (Sholarel Lite), with a daily limited 72-hour Welcome Preview for eligible new accounts.',
         ],
       },
     ],

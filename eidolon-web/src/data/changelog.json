@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-23T07:42:00Z",
+  "updated_at": "2026-12-24T09:18:00Z",
   "releases": [
+    {
+      "version": "3.15.0",
+      "display_version": "3.15.0",
+      "date": "2026-12-24",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "「今天」个人工作台、从其他 AI 一键迁入记忆与新伙伴小海獭",
+        "items": [
+          "全新「今天」个人工作台与默认伙伴小海獭 Otter：电脑与手机端上线焕新「今天」首页，集中呈现今日待办、习惯与伙伴来信；新朋友迎来默认伙伴小海獭 Otter（同时保留菲娅 Fea、艾尔 Ael 与自定义角色，老账号原伙伴与资料完全不变）；网页端支持免登录完整内页预览。",
+          "「从其他 AI 迁入记忆与历史」上线：在「我们 → 记忆档案」支持纯本地解析并一键导入 ChatGPT、Claude、DeepSeek、Gemini、Grok、豆包、Kimi 等平台的历史与记忆，支持预览筛选与按批次随时撤销。",
+          "沙箱小组件与外部服务授权：上线隔离沙箱小功能体验与外部服务连接管理，扩展日常效率与趣味玩法。",
+          "聊天流畅度、记忆召回与桌面端自愈升级：修复聊天发消息卡顿与历史滚动掉帧，优化长期记忆召回质量，并增强 Windows 桌面端更新窗口与意外异常后的自动恢复能力。"
+        ]
+      },
+      "en": {
+        "title": "New Today Workbench, Import Memories from Other AIs & Welcome Otter",
+        "items": [
+          "Redesigned Today Workbench & New Companion Otter: A refreshed Today home across desktop and mobile brings your daily tasks, habits, and letters together; new users now meet Otter by default (Fea, Ael, and custom companions remain available, and existing accounts keep their current companion), plus full guest preview on Web Lite.",
+          "Import Memories & History from Other AIs: Privately parse and import your history from ChatGPT, Claude, DeepSeek, Gemini, Grok, and more right inside Us → Memory Archive, with preview filtering and one-click batch rollback.",
+          "Sandboxed Mini-Widgets & External Connectors: Explore isolated sandboxed extensions and manage authorized external service connections in Settings.",
+          "Smoother Chat, Sharper Recall & Desktop Auto-Recovery: Fixed chat send lag and scroll stutter, improved long-term memory recall, and added automatic recovery for Windows desktop view and update windows."
+        ]
+      }
+    },
     {
       "version": "3.14.0",
       "display_version": "3.14.0",
