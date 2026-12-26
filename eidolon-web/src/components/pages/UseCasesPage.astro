@@ -6,10 +6,11 @@
 import Breadcrumb from '../Breadcrumb.astro';
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
+import ExampleNote from '../ExampleNote.astro';
 import PageHero from '../PageHero.astro';
 import Phone from '../Phone.astro';
 import Screen from '../Screen.astro';
-import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
+import { localizePath, pr, t, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -26,7 +27,8 @@ const breadcrumbs = [
 ---
 
 <PageHero label={u.label} h1a={u.h1a} h1b={u.h1b} lede={u.lede}>
-  <Breadcrumb items={breadcrumbs} tone="night" class="uc-crumb" />
+  <nav class="case-index">{u.cases.map(item=><a href={'#'+item.id}>{item.title} ↓</a>)}</nav>
+  <Breadcrumb items={breadcrumbs} tone="pearl" class="uc-crumb" />
 </PageHero>
 
 <div class="usecases-body">
@@ -60,6 +62,7 @@ const breadcrumbs = [
                 <Phone shot={item.shot} alt={item.title} class="uc-phone" />
               )
             }
+            <ExampleNote lang={lang} pair={item.shot.endsWith("-fea")} />
           </div>
         </div>
       </section>
@@ -72,7 +75,7 @@ const breadcrumbs = [
   h2={copy.home.cta.h2}
   lede={copy.home.cta.lede}
   secondary="pricing"
-  whisper="desk"
+
 />
 
 <style>
@@ -154,8 +157,11 @@ const breadcrumbs = [
     overflow: hidden;
     box-shadow: 0 24px 60px -20px rgba(14, 17, 49, 0.2);
   }
+  .uc-media:not(.uc-media-phone){padding-bottom:14px;background:var(--card)}
   .uc-media-phone {
     display: flex;
+    flex-direction:column;
+    align-items:center;
     justify-content: center;
     background: transparent;
     box-shadow: none;
@@ -177,4 +183,6 @@ const breadcrumbs = [
       order: 2;
     }
   }
+  .case-index{display:flex;flex-wrap:wrap;gap:8px 23px;margin:20px 0 0}
+  .case-index a{padding-block:7px;color:var(--accent-ink);border-bottom:1px solid var(--line-2)}
 </style>

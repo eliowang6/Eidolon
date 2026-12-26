@@ -46,7 +46,7 @@ const wechatFollowUrl = SITE.social.wechatOfficialId
           <li><a href={p('/pricing.html')}>{f.pricing}</a></li>
           <li><a href={p('/dew.html')}>{f.dew}</a></li>
           <li><a href={p('/download.html')}>{f.download}</a></li>
-          <li><a href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener noreferrer">{f.webLite} ↗</a></li>
+          <li><a data-preview-chat href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener noreferrer">{f.webLite} ↗</a></li>
         </ul>
       </nav>
       <nav aria-label={f.learn}>
@@ -55,6 +55,7 @@ const wechatFollowUrl = SITE.social.wechatOfficialId
           <li><a href={p('/blog.html')}>{f.blog}</a></li>
           <li><a href={p('/faq.html')}>{f.faq}</a></li>
           <li><a href={p('/changelog.html')}>{f.changelog}</a></li>
+          <li><a href={p('/trust.html')}>{lang === 'en' ? 'Philosophy & Trust Charter' : '理念与信任公约'}</a></li>
           <li><a href={p('/how-it-works.html')}>{f.trust}</a></li>
           <li><a href={localizeDocsPath(lang, SITE.docs.home)}>{f.docs}</a></li>
           <li><a href={p('/about.html')}>{f.about}</a></li>
@@ -92,7 +93,7 @@ const wechatFollowUrl = SITE.social.wechatOfficialId
       <div>
         <h2>{f.partners}</h2>
         <ul>
-          <li><a href={`${p('/about.html')}#investors`}>{f.invest}</a></li>
+          <li><a href={p('/investors.html')}>{f.invest}</a></li>
           <li>
             <a class="foot-instarmony-link" href="https://instarmony.com/" target="_blank" rel="noopener noreferrer">
               <InstarmonyMark size={15} />

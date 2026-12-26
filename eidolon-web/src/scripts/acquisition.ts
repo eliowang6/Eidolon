@@ -125,12 +125,11 @@ export function initAcquisitionPassthrough(): void {
     }
     if (url.hostname !== WEB_APP_HOST) return;
 
-    // Language resolution: explicit incoming lang takes precedence when compatible,
-    // otherwise /en/ defaults to lang=en and / preserves bare root unless explicit.
+    // Follow the current page after a language switch. Preserve Japanese campaign links.
     const targetLang: AllowedLang | null =
-      explicitLang ?? (pageLang === 'en' ? 'en' : null);
+      fromUrl?.lang ?? (explicitLang === 'ja' ? 'ja' : pageLang);
 
-    if (targetLang === 'en' || targetLang === 'ja' || (targetLang === 'zh' && explicitLang === 'zh')) {
+    if (targetLang === 'en' || targetLang === 'ja' || targetLang === 'zh') {
       url.searchParams.set('lang', targetLang);
     }
 

@@ -9,7 +9,6 @@ import {
   websiteJsonLd,
 } from '../../../src/seo/site-meta';
 import FeatureIcon, { type FeatureIconName } from '../../../src/components/FeatureIcon';
-import { LATEST_VERSION } from '../../../src/version';
 
 const HOME_DESCRIPTION =
   'Sholarel docs: install, sign up and your first chat, then guides on text, voice and video calls, to-dos, memory, AI agents and theater, and a FAQ by topic.';
@@ -53,7 +52,7 @@ const features: Array<{
   {
     icon: 'memory',
     title: 'Long-Term Memory',
-    desc: 'AI remembers every important moment — the more you chat, the better it knows you',
+    desc: 'Review, edit or remove what your companion remembers',
     to: '/features/memory',
   },
   {
@@ -65,13 +64,13 @@ const features: Array<{
   {
     icon: 'agent',
     title: 'AI Agent',
-    desc: 'Let AI operate your computer, search the web, and execute tasks',
+    desc: 'Authorize tools on supported devices and review the results',
     to: '/features/agent',
   },
   {
     icon: 'theme',
     title: 'Themes & Personalization',
-    desc: '9 beautiful themes, character models, voice customization',
+    desc: 'Choose a theme, import models and tune your companion’s voice',
     to: '/features/theme',
   },
 ];
@@ -95,30 +94,15 @@ export default function Home(): React.JSX.Element {
       </Head>
       <main className="eid-home">
         <section className="eid-hero">
-          <div className="eid-hero__bg">
-            <div className="eid-hero__orb eid-hero__orb--1" />
-            <div className="eid-hero__orb eid-hero__orb--2" />
-            <div className="eid-hero__orb eid-hero__orb--3" />
-            <div className="eid-hero__grid" />
-          </div>
           <div className="eid-hero__content">
-            <div className="eid-hero__badge">
-              <span className="eid-hero__badge-dot" />
-              v{LATEST_VERSION} Open Beta
-            </div>
+            <img width="92" height="92" className="eid-guide-stamp" src="/assets/art/otter-avatar.webp" alt="" />
             <h1 className="eid-hero__title">
               <span className="eid-hero__title-line">Sholarel</span>
               <span className="eid-hero__title-line eid-hero__title-gradient">
                 Docs
               </span>
             </h1>
-            <p className="eid-hero__subtitle">
-              Your other self in the AI era
-              <br />
-              <span className="eid-hero__subtitle-dim">
-                A personal digital life across desktop, phone, and browser — review and edit memory, turn chat plans into tasks
-              </span>
-            </p>
+            <p className="eid-hero__subtitle">Meet Otter, Fea or Ael. Learn how to turn a conversation into a plan and review what your companion remembers.</p>
             <div className="eid-hero__actions">
               <Link className="eid-btn eid-btn--primary" to="/quick-start">
                 <span>Quick Start</span>
@@ -126,11 +110,11 @@ export default function Home(): React.JSX.Element {
               </Link>
               <a
                 className="eid-btn eid-btn--ghost"
-                href="https://web.sholarel.instarmony.com/?lang=en"
+                href="https://web.sholarel.instarmony.com/?view=chat&lang=en"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open Web Sholarel Lite ↗
+                Open Sholarel Lite ↗
               </a>
               <Link className="eid-btn eid-btn--ghost" to="/features/chat">
                 Features
@@ -151,7 +135,7 @@ export default function Home(): React.JSX.Element {
               Explore All Features
             </h2>
             <p className="eid-features__subheading">
-              Not just a chat tool — Sholarel is an AI companion that truly integrates into your life
+              Find instructions, supported devices and permissions for each activity.
             </p>
             <div className="eid-features__grid">
               {features.map((f, i) => (
@@ -168,7 +152,7 @@ export default function Home(): React.JSX.Element {
         <section className="eid-cta">
           <div className="eid-cta__container">
             <h2 className="eid-cta__title">Ready to begin?</h2>
-            <p className="eid-cta__desc">Get started in 5 minutes — begin your AI companion journey</p>
+            <p className="eid-cta__desc">Start with one small thing you want to do today.</p>
             <div className="eid-cta__actions">
               <Link className="eid-btn eid-btn--primary eid-btn--lg" to="/quick-start">
                 <span>Get Started</span>
@@ -176,11 +160,11 @@ export default function Home(): React.JSX.Element {
               </Link>
               <a
                 className="eid-btn eid-btn--ghost eid-btn--lg"
-                href="https://web.sholarel.instarmony.com/?lang=en"
+                href="https://web.sholarel.instarmony.com/?view=chat&lang=en"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open Web Sholarel Lite ↗
+                Open Sholarel Lite ↗
               </a>
             </div>
           </div>

@@ -24,7 +24,7 @@ const breadcrumbs = [
 ---
 
 <PageHero label={b.label} h1a={b.h1a} h1b={b.h1b} lede={b.lede}>
-  <Breadcrumb items={breadcrumbs} tone="night" class="blog-crumb" />
+  <Breadcrumb items={breadcrumbs} tone="pearl" class="blog-crumb" />
 </PageHero>
 
 <div class="blog-body">
@@ -35,7 +35,9 @@ const breadcrumbs = [
         b.categories.map((cat, i) => (
           <a
             href={cat.id === 'all' ? '#all' : `#${cat.id}`}
+            id={cat.id}
             data-cat-pill={cat.id}
+            aria-current={i===0?"true":undefined}
             class:list={['filter-pill', i === 0 && 'on']}
           >
             {cat.name}
@@ -47,7 +49,7 @@ const breadcrumbs = [
     <!-- Article grid or coming soon state -->
     {
       b.articles.length > 0 ? (
-        <div class="blog-grid" id="all">
+        <div class="blog-grid">
           {b.articles.map((art, index) => (
             <article class="article-card reveal" data-art-cat={art.category} style={`--i:${index + 1}`}>
               <div class="card-meta">
@@ -106,17 +108,21 @@ const breadcrumbs = [
     if (!bar) return;
     const pills = bar.querySelectorAll('[data-cat-pill]');
     const cards = document.querySelectorAll('[data-art-cat]');
-    pills.forEach((pill) => {
-      pill.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cat = pill.getAttribute('data-cat-pill') || 'all';
-        pills.forEach((p) => p.classList.toggle('on', p === pill));
-        cards.forEach((card) => {
-          const c = card.getAttribute('data-art-cat');
-          card.style.display = cat === 'all' || c === cat ? '' : 'none';
-        });
+    const select = () => {
+      const key = location.hash.slice(1);
+      const cat = [...pills].some(p => p.dataset.catPill === key) ? key : 'all';
+      pills.forEach(pill => {
+        const active = pill.dataset.catPill === cat;
+        pill.classList.toggle('on', active);
+        if (active) pill.setAttribute('aria-current','true');
+        else pill.removeAttribute('aria-current');
       });
-    });
+      cards.forEach(card => {
+        card.hidden = cat !== 'all' && card.dataset.artCat !== cat;
+      });
+    };
+    window.addEventListener('hashchange', select);
+    select();
   })();
 </script>
 
@@ -140,6 +146,7 @@ const breadcrumbs = [
     max-width: 1100px;
   }
 
+  .article-card[hidden]{display:none}
   .blog-filter {
     display: flex;
     flex-wrap: wrap;
@@ -147,6 +154,7 @@ const breadcrumbs = [
     margin-bottom: clamp(32px, 5vw, 54px);
   }
   .filter-pill {
+    scroll-margin-block-start: 106px;
     padding: 8px 16px;
     border-radius: var(--r-full);
     font-size: 14px;
@@ -206,7 +214,7 @@ const breadcrumbs = [
 
   .blog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px,100%), 1fr));
     gap: 28px;
   }
   .article-card {

@@ -3,6 +3,7 @@
  * Dedicated FAQ page: Direct, transparent answers organized by topic.
  * Formatted for human readability and optimal AI/GEO citation.
  */
+import { SITE } from '../../config/site';
 import Breadcrumb from '../Breadcrumb.astro';
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
@@ -24,7 +25,7 @@ const breadcrumbs = [
 ---
 
 <PageHero label={f.label} h1a={f.h1a} h1b={f.h1b} lede={f.lede}>
-  <Breadcrumb items={breadcrumbs} tone="night" class="faq-crumb" />
+  <Breadcrumb items={breadcrumbs} tone="pearl" class="faq-crumb" />
 </PageHero>
 
 <div class="faq-page-body">
@@ -45,7 +46,7 @@ const breadcrumbs = [
           </ul>
           <div class="faq-nav-help">
             <p>{lang === 'zh' ? '仍有疑问？' : 'Still have questions?'}</p>
-            <a class="btn btn-ghost btn-sm" href={`mailto:${copy.footer.contact}`}>
+            <a class="btn btn-ghost btn-sm" href={`mailto:${SITE.contactEmail}`}>
               {lang === 'zh' ? '联系支持团队' : 'Contact Support'} →
             </a>
           </div>

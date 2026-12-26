@@ -8,7 +8,7 @@ const height = Number(process.argv[4] ?? 900);
 // e.g. '?c=ael' to see the page with Ael
 const query = process.argv[5] ?? '';
 // the home page's sections, top to bottom
-const targets = (process.argv[6] ?? '.hero,.day,.desk,.powers,.trust,.log,.plans,.investors,.home-faq,#site-footer').split(',');
+const targets = (process.argv[6] ?? '.shore,.practice,.day,.decide,.last,#site-footer').split(',');
 mkdirSync('.shots', { recursive: true });
 
 const browser = await puppeteer.launch({

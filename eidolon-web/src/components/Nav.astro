@@ -33,17 +33,22 @@ const drawerLinks = [
   { href: '/blog.html', label: copy.nav.blog },
   { href: '/faq.html', label: copy.nav.faq },
   { href: '/changelog.html', label: copy.nav.changelog },
+  { href: '/trust.html', label: lang === 'en' ? 'Trust Charter' : '理念与信任公约' },
   { href: '/about.html', label: copy.nav.about },
+  { href: '/investors.html', label: lang === 'en' ? 'Investors' : '投资与合作' },
   { href: SITE.docs.home, label: copy.nav.docs },
 ];
 const other = otherLang(lang);
+const resume = SITE.webApp + '/?view=chat&mode=login' + (lang === 'en' ? '&lang=en' : '');
+const back = lang === 'zh' ? '回到我的伙伴' : 'My companion';
+const names = Object.fromEntries((['otter','fea','ael'] as const).map(id => [id, copy.home.shore[id].name]));
 const isCurrent = (href: string) => path === href;
 ---
 
-<header class="nav" id="site-nav" data-tone={tone}>
+<header data-shore-names={JSON.stringify(names)} class="nav" id="site-nav" data-tone={tone}>
   <div class="nav-in">
     <a class="brand" href={p('/')} aria-label={copy.nav.home}>
-      <Logo mono={path === '/'} size={path === '/' ? 32 : 26} stroke={path === '/' ? 3.5 : 2} />
+      <Logo mono size={30} stroke={3.3} />
       <span class="wordmark">Sholarel</span>
     </a>
 
@@ -54,25 +59,14 @@ const isCurrent = (href: string) => path === href;
     </nav>
 
     <div class="tools">
-      {path === '/' ? (
         <button class="tide-light" data-tide-light type="button" aria-label={copy.home.shore.light} aria-pressed="false" title={copy.home.shore.light}>
           <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <g class="to-night"><path d="M20.2 14.2A8.7 8.7 0 0 1 9.8 3.8a8.6 8.6 0 1 0 10.4 10.4Z"/><path d="M17 3v6m3-3h-6"/></g>
             <g class="to-day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M5 19l1.5-1.5"/></g>
           </svg>
         </button>
-      ) : <div class="cswitch" role="group" aria-label={copy.nav.companion}>
-        <button type="button" data-companion-set="fea" aria-pressed="true" title={copy.nav.withFea}>
-          <img src="/assets/art/fea-avatar.webp" alt="" width="30" height="30" />
-          <span class="sr-only">{copy.nav.withFea}</span>
-        </button>
-        <button type="button" data-companion-set="ael" aria-pressed="false" title={copy.nav.withAel}>
-          <img src="/assets/art/ael-avatar.webp" alt="" width="30" height="30" />
-          <span class="sr-only">{copy.nav.withAel}</span>
-        </button>
-      </div>}
       <a class="lang" href={localizePath(other, path)} data-lang-switch={other} hreflang={other === 'zh' ? 'zh-Hans' : 'en'} aria-label={copy.nav.langLabel}>{copy.nav.lang}</a>
-      <a class="nav-login" href={p('/login.html')} aria-current={isCurrent('/login.html') ? 'page' : undefined}>{copy.nav.login}</a>
+      <a class="nav-login" href={resume} data-resume>{back}</a>
       <a class="nav-cta" href={p('/download.html')}>{copy.nav.download}</a>
       <button type="button" class="burger" data-drawer-open aria-controls="nav-drawer" aria-expanded="false">
         <span class="sr-only">{copy.nav.menu}</span>
@@ -84,30 +78,20 @@ const isCurrent = (href: string) => path === href;
   <div class="drawer" id="nav-drawer" hidden role="dialog" aria-modal="true" aria-label={copy.nav.menu}>
     <div class="drawer-top">
       <a class="brand" href={p('/')} aria-label={copy.nav.home}>
-        <Logo size={26} />
+        <Logo mono size={26} />
         <span class="wordmark">Sholarel</span>
       </a>
       <button type="button" class="drawer-close" data-drawer-close aria-label={copy.nav.close}>
         <span aria-hidden="true">×</span>
       </button>
     </div>
+    <a class="drawer-resume" href={resume} data-resume>{back} ↗</a>
     <nav class="drawer-links" aria-label={copy.nav.primary}>
       {drawerLinks.map((link, i) => (
         <a href={hrefOf(link.href)} style={`--i:${i}`} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
       ))}
     </nav>
     <div class="drawer-foot">
-      <a class="drawer-account" href={p('/login.html')}>{copy.nav.login} / {copy.nav.download} →</a>
-      {path !== '/' && <div class="drawer-switch" role="group" aria-label={copy.nav.companion}>
-        <button type="button" data-companion-set="fea" aria-pressed="true">
-          <img src="/assets/art/fea-avatar.webp" alt="" width="34" height="34" />
-          <span>Fea</span>
-        </button>
-        <button type="button" data-companion-set="ael" aria-pressed="false">
-          <img src="/assets/art/ael-avatar.webp" alt="" width="34" height="34" />
-          <span>Ael</span>
-        </button>
-      </div>}
       <div class="drawer-actions">
         <a class="btn btn-holo" href={p('/download.html')}>{copy.nav.download}</a>
         <a class="btn btn-ghost" href={localizePath(other, path)} data-lang-switch={other}>{copy.nav.langLong}</a>
@@ -212,53 +196,6 @@ const isCurrent = (href: string) => path === href;
     flex: none;
     margin-left: auto;
   }
-  .cswitch {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 3px;
-    border-radius: var(--r-full);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-  .nav.scrolled .cswitch,
-  .nav[data-tone='pearl'] .cswitch {
-    background: rgba(27, 30, 58, 0.05);
-    border-color: rgba(27, 30, 58, 0.08);
-  }
-  .cswitch button {
-    position: relative;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    padding: 1px;
-    transition: transform var(--t-fast) var(--ease), filter var(--t-fast) var(--ease), opacity var(--t-fast);
-    filter: grayscale(0.7);
-    opacity: 0.6;
-    transform: scale(0.86);
-  }
-  .cswitch button img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-  .cswitch button:hover {
-    opacity: 0.95;
-    filter: none;
-  }
-  .cswitch button[aria-pressed='true'] {
-    filter: none;
-    opacity: 1;
-    transform: none;
-  }
-  .cswitch button[data-companion-set='fea'][aria-pressed='true'] {
-    box-shadow: 0 0 0 2px var(--fea);
-  }
-  .cswitch button[data-companion-set='ael'][aria-pressed='true'] {
-    box-shadow: 0 0 0 2px var(--ael);
-  }
-
   .lang {
     display: grid;
     place-items: center;
@@ -426,39 +363,6 @@ const isCurrent = (href: string) => path === href;
     color: var(--night-dim);
     font-size: 15px;
   }
-  .drawer-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .drawer-switch button {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px 8px 8px;
-    border-radius: var(--r-full);
-    border: 1px solid var(--night-line);
-    color: var(--night-dim);
-    font-family: var(--f-latin-display);
-    font-size: 19px;
-    font-style: italic;
-  }
-  .drawer-switch img {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-  .drawer-switch button[aria-pressed='true'] {
-    color: var(--night-text);
-    background: rgba(255, 255, 255, 0.08);
-  }
-  .drawer-switch button[data-companion-set='fea'][aria-pressed='true'] {
-    border-color: var(--fea);
-  }
-  .drawer-switch button[data-companion-set='ael'][aria-pressed='true'] {
-    border-color: var(--ael);
-  }
   .drawer-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -485,9 +389,10 @@ const isCurrent = (href: string) => path === href;
     .wordmark {
       font-size: 21px;
     }
-    .cswitch button {
-      width: 44px;
-      height: 44px;
-    }
   }
+  .drawer-resume {font-weight:600;padding:12px 0;color:var(--accent-ink);border-bottom:1px solid var(--line)}
+  .drawer .drawer-links {gap:4px}
+  .drawer .drawer-links a {font-size:clamp(18px,3.2vh,28px);padding-block:7px}
+  @media(max-width:1100px) { .nav-in .tools {gap:3px} .nav-in .nav-login{display:flex;font-size:13px;padding-inline:6px} }
+  @media(max-width:460px){.nav-in .nav-login{display:none}}
 </style>

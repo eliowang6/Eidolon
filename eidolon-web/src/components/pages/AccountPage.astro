@@ -1,46 +1,33 @@
 ---
-/**
- * /login.html and /register.html: the site no longer signs anyone in on the web.
- * Both routes explain that sign-in and registration happen inside the desktop /
- * mobile app, and offer download entry points. No redirect, no form.
- */
+// Route visitors to the Web Lite guest view or to account sign-in.
 import PageHero from '../PageHero.astro';
 import { SITE } from '../../config/site';
 import { localizePath, t, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
+  register?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, register = false } = Astro.props;
 const copy = t(lang);
 const ap = copy.accountPage;
 const p = (href: string) => localizePath(lang, href);
 ---
 
-<PageHero class="ac-head" label={ap.label} h1a={ap.h1} lede={ap.lede}>
-  <div class="ac-grid">
-    <article class="ac-card reveal" style="--i:3">
-      <h2>{ap.loginTitle}</h2>
-      <p>{ap.loginDesc}</p>
-    </article>
-    <article class="ac-card reveal" style="--i:4">
-      <h2>{ap.registerTitle}</h2>
-      <p>{ap.registerDesc}</p>
-    </article>
+<PageHero class="ac-head" label={ap.label} h1a={register ? (lang==='zh'?'选一位伙伴，聊聊今天。':'Meet your companion.') : ap.h1} lede={register ? (lang==='zh'?'可以先看访客示例，准备发送时再验证邮箱。':'Explore a sample conversation and verify your email when you’re ready to send.') : ap.lede}>
+  <div class="entry-actions">
+    {register && <a class="btn btn-ink btn-lg" data-shore-chat data-web-lite-link href={SITE.webApp+'/?view=chat&shore=interview&companion=otter'}>{lang==='zh'?'在网页开始':'Start on the web'} ↗</a>}
+    <a class:list={['btn','btn-lg',register?'btn-ghost':'btn-ink']} href={SITE.webApp + '/?view=chat&mode=login'+(lang==='en'?'&lang=en':'')} data-resume data-web-lite-link>{lang==='zh'?'回到我的伙伴':'Sign in to my account'} ↗</a>
+    {!register && <a class="btn btn-ghost btn-lg" href={SITE.webApp+'/?view=chat'} data-preview-chat data-web-lite-link>{lang==='zh'?'先看访客示例':'Preview as a guest'} →</a>}
   </div>
+  <p class="entry-note">{lang==='zh'?'已有账号会沿用原来的伙伴。新用户验证邮箱即可创建账号，邀请码选填。':'Returning users keep their companion. Verify an email to join. An invite code is optional.'}</p>
 </PageHero>
 
 <section class="page-sec">
   <div class="container">
-    <div class="ac-web-banner reveal">
-      <div class="ac-web-copy">
-        <span class="ac-web-badge">ALL PLATFORMS · WEB LITE</span>
-        <h2>{ap.webLiteTitle}</h2>
-        <p>{ap.webLiteDesc}</p>
-      </div>
-      <a class="btn btn-holo btn-lg ac-web-btn" href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener noreferrer" data-web-lite-link>
-        {ap.webLiteCta} ↗
-      </a>
+    <div class="ac-grid">
+      <article class="ac-card"><h2>{ap.loginTitle}</h2><p>{ap.loginDesc}</p></article>
+      <article class="ac-card"><h2>{ap.registerTitle}</h2><p>{ap.registerDesc}</p></article>
     </div>
     <div class="ac-dl">
       <a class="ac-plat reveal" href={p('/download.html')}>
@@ -129,50 +116,6 @@ const p = (href: string) => localizePath(lang, href);
     color: var(--night-dim);
     font-size: 0.95rem;
     line-height: 1.65;
-  }
-  .ac-web-banner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px 24px;
-    max-width: 760px;
-    margin-bottom: 18px;
-    padding: 24px 26px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
-    border-radius: 18px;
-    background:
-      radial-gradient(60% 100% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-      var(--card);
-  }
-  .ac-web-copy {
-    flex: 1 1 320px;
-  }
-  .ac-web-badge {
-    display: inline-block;
-    margin-bottom: 8px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-family: var(--f-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--accent-ink);
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-  }
-  .ac-web-copy h2 {
-    margin: 0 0 6px;
-    font-family: var(--f-body);
-    font-size: 1.12rem;
-    font-weight: 600;
-  }
-  .ac-web-copy p {
-    margin: 0;
-    color: var(--ink-2);
-    font-size: 0.92rem;
-    line-height: 1.65;
-  }
-  .ac-web-btn {
-    flex: none;
   }
   .ac-dl {
     display: grid;
@@ -278,4 +221,14 @@ const p = (href: string) => localizePath(lang, href);
       grid-template-columns: 1fr;
     }
   }
+  .entry-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
+  .entry-note{font-size:14px;color:var(--ink-2);max-width:40em}
+  .page-sec .ac-grid{margin-top:0}
+  .page-sec .ac-card{background:var(--card);border-color:var(--line)}
+  .page-sec .ac-card h2{color:var(--ink)}
+  .page-sec .ac-card p{color:var(--ink-2)}
+  .page-sec .ac-grid,.page-sec .ac-dl{max-width:none;gap:22px}
+  .page-sec .ac-dl{margin-top:24px}
+  .page-sec{padding-top:38px}
+  @media(max-width:600px){.entry-actions .btn{font-size:15px;padding-inline:17px;min-height:48px}}
 </style>

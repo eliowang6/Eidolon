@@ -1,6 +1,6 @@
 import { initAcquisitionPassthrough } from './acquisition';
 
-type Companion = 'fea' | 'ael';
+type Companion = 'otter' | 'fea' | 'ael';
 
 initAcquisitionPassthrough();
 
@@ -109,44 +109,75 @@ matchMedia('(min-width: 1101px)').addEventListener('change', (e) => {
 });
 
 /* ── who you walk with ──────────────────────────────── */
-const companionKey = 'sholarel_companion';
-const current = (): Companion => (root.dataset.companion === 'ael' ? 'ael' : 'fea');
-
+// Scope the preview to a tab. Website choices never mutate an account.
+const companionKey = 'shore-preview';
+const isCompanion = (id: string | null | undefined): id is Companion =>
+  id === 'otter' || id === 'fea' || id === 'ael';
+const current = (): Companion => isCompanion(root.dataset.companion) ? root.dataset.companion : 'otter';
+const names: Record<Companion, string> = JSON.parse(nav?.dataset.shoreNames || '{}');
 function paintWho(scope: ParentNode, who: Companion) {
   scope.querySelectorAll<HTMLElement>('[data-fea][data-ael]').forEach((el) => {
-    el.textContent = (who === 'fea' ? el.dataset.fea : el.dataset.ael) ?? '';
+    el.textContent = el.dataset[who] ?? el.dataset.fea ?? '';
   });
 }
-
 function paintCompanion(who: Companion) {
   root.dataset.companion = who;
   paintWho(document, who);
-  document.querySelectorAll<HTMLElement>('[data-companion-set]').forEach((button) => {
-    const on = button.dataset.companionSet === who;
-    button.setAttribute('aria-pressed', String(on));
-    button.classList.toggle('is-on', on);
+  document.querySelectorAll<HTMLButtonElement>('[data-companion-set]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.companionSet === who)));
+  document.querySelectorAll<HTMLElement>('[data-letter]').forEach(el => el.hidden = el.dataset.letter !== who);
+  document.querySelectorAll<HTMLElement>('[data-preview-name]').forEach(el => el.textContent = names[who]);
+  document.querySelectorAll<HTMLImageElement>('[data-preview-avatar]').forEach(img => {
+    img.src = '/assets/art/' + who + '-avatar.webp';
+  });
+  document.querySelectorAll<HTMLImageElement>('[data-demo-screen]').forEach(img => {
+    img.src = '/assets/shore/' + img.dataset.demoScreen + '-' + who + '.jpg';
+  });
+  const label = document.querySelector<HTMLElement>('[data-reply="' + who + '"] span')?.textContent;
+  if (label) document.querySelectorAll<HTMLElement>('[data-chat-label]').forEach(el => el.textContent = label);
+  document.querySelectorAll<HTMLAnchorElement>('[data-shore-chat], [data-web-lite], [data-preview-chat]').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('view', 'chat');
+    url.searchParams.set('companion', who);
+    if (link.hasAttribute('data-shore-chat')) url.searchParams.set('shore', 'interview');
+    link.href = url.href;
   });
 }
-function setCompanion(who: Companion, persist = true) {
-  const changed = who !== current();
+function choose(who: Companion) {
   paintCompanion(who);
-  if (persist) setStored(companionKey, who);
-  if (changed) dispatchEvent(new CustomEvent('companionchange', { detail: who }));
+  setStored(companionKey, who, safeSession());
+  const url = new URL(location.href);
+  if (url.searchParams.has('companion') || url.searchParams.has('c')) {
+    url.searchParams.delete('c');
+    url.searchParams.set('companion', who);
+    history.replaceState(history.state, '', url);
+  }
 }
-// A shared link (?c=ael) counts as a choice.
-const fromQuery = new URLSearchParams(location.search).get('c');
-if (fromQuery === 'fea' || fromQuery === 'ael') setStored(companionKey, fromQuery);
-paintCompanion(current());
-
-document.querySelectorAll<HTMLElement>('[data-companion-set]').forEach((button) => {
+choose(current());
+document.querySelectorAll<HTMLButtonElement>('[data-companion-set]').forEach(button => {
   button.addEventListener('click', () => {
-    const who = button.dataset.companionSet === 'ael' ? 'ael' : 'fea';
-    setCompanion(who);
+    const id = button.dataset.companionSet;
+    if (isCompanion(id)) choose(id);
   });
 });
-// Keep other tabs in step.
-addEventListener('storage', (e) => {
-  if (e.key === companionKey && (e.newValue === 'fea' || e.newValue === 'ael')) paintCompanion(e.newValue);
+const light = nav?.querySelector<HTMLButtonElement>('[data-tide-light]');
+function tide(night: boolean) {
+  root.dataset.tide = night ? 'night' : 'day';
+  document.querySelector('.shore')?.classList.toggle('moonlit', night);
+  if (nav) nav.dataset.tone = night ? 'night' : 'pearl';
+  light?.setAttribute('aria-pressed', String(night));
+}
+tide(root.dataset.tide === 'night');
+light?.addEventListener('click', () => {
+  tide(root.dataset.tide !== 'night');
+  setStored('shore-light', root.dataset.tide!, safeSession());
+  if (location.hash === '#night') history.replaceState(history.state, '', location.pathname + location.search);
+});
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  const saved = getStored(companionKey, safeSession());
+  choose(isCompanion(saved) ? saved : 'otter');
+  tide(getStored('shore-light', safeSession()) === 'night');
 });
 
 /* ── language ───────────────────────────────────────── */
@@ -295,7 +326,15 @@ document.querySelectorAll<HTMLButtonElement>('[data-forget]').forEach((button) =
       (key) => removeStored(key),
     );
     removeStored(seenKey, session);
-    paintCompanion('fea');
+    removeStored(companionKey, session);
+    removeStored('shore-light', session);
+    const url = new URL(location.href);
+    url.searchParams.delete('companion');
+    url.searchParams.delete('c');
+    if (url.hash === '#night') url.hash = '';
+    history.replaceState(history.state, '', url);
+    tide(false);
+    paintCompanion('otter');
     const note = document.querySelector<HTMLElement>('[data-forget-note]');
     if (note) {
       note.hidden = false;

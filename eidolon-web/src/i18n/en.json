@@ -36,7 +36,7 @@
       "keywords": "Sholarel, download, Windows app, Android APK, Sholarel Lite web, HarmonyOS NEXT, iOS, macOS, Linux, personal digital life"
     },
     "about": {
-      "title": "About Sholarel — Fea, Ael and the people behind it",
+      "title": "About Sholarel · Otter, Fea, Ael and Instarmony",
       "description": "Where Sholarel came from, Otter, Fea and Ael, and the Instarmony team behind it. Investors and partners can find how to reach us here.",
       "keywords": "Sholarel, Instarmony, Fea, Ael, team, investors, partners"
     },
@@ -131,7 +131,7 @@
     "ctaDownload": "Download Sholarel",
     "ctaPlans": "See plans",
     "ctaFeatures": "See all features",
-    "platforms": "Windows & Android Full Apps · Web Sholarel Lite for HarmonyOS / iOS / macOS / Linux",
+    "platforms": "Windows · Android · Web",
     "releaseLabel": "Latest",
     "releaseFallback": "Public beta",
     "demoNote": "Illustrative screens from a demo account (Sholarel supports 9 interface languages, including English and Japanese).",
@@ -182,9 +182,9 @@
   },
   "featuresPage": {
     "label": "Features",
-    "h1a": "What ⟨she|he⟩ does —",
-    "h1b": "and what ⟨she|he⟩ **won’t**.",
-    "lede": "Everything here is in the app today. Screenshots come from a demo account, and your version may look slightly different.",
+    "h1a": "What your companion can do,",
+    "h1b": "and what you control.",
+    "lede": "From conversation to notes and everyday plans. These are demo accounts. Availability depends on your device and permissions.",
     "tocLabel": "On this page",
     "toc": [
       {
@@ -213,7 +213,7 @@
       },
       {
         "id": "two",
-        "t": "Fea & Ael"
+        "t": "Companions"
       },
       {
         "id": "more",
@@ -226,9 +226,9 @@
     ],
     "desktop": {
       "label": "On the desktop",
-      "h2a": "No window to switch to.",
-      "h2b": "Just look up.",
-      "body": "On Windows, {name} lives on your desktop as a 3D (VRM), Live2D, or Bongo Cat presence — and also supports external desktop and extension integrations. With the Archival Cotton paper UI and borderless window controls, you never have to hunt for a tab to talk.",
+      "h2a": "A quiet presence",
+      "h2b": "on your desktop.",
+      "body": "Chat uses a profile picture. For an on-screen companion on Windows, import your own VRM, Live2D or Bongo Cat model and enable the desktop pet.",
       "points": [
         {
           "t": "Your look & extensions",
@@ -236,7 +236,7 @@
         },
         {
           "t": "Hover to type",
-          "d": "Turn on the pinned input box and rest your cursor on ⟨her|him⟩ to type without breaking focus."
+          "d": "Turn on the pinned input box and rest your cursor on your companion to type without breaking focus."
         },
         {
           "t": "Habitat & Focus Cabin",
@@ -248,13 +248,13 @@
     },
     "chat": {
       "label": "Chat",
-      "h2a": "⟨She|He⟩ speaks first,",
+      "h2a": "Your companion speaks first,",
       "h2b": "and remembers what you said.",
-      "body": "A heads-up about the rain, a nudge to sleep early before an exam. Things you mentioned in passing come back at the right moment; drop your notes into the chat and ⟨she|he⟩ pulls out what matters.",
+      "body": "A heads-up about the rain, a nudge to sleep early before an exam. Things you mentioned in passing come back at the right moment; drop your notes into the chat and your companion pulls out what matters.",
       "points": [
         {
           "t": "Proactive messages",
-          "d": "⟨She|He⟩ reaches out based on what you’ve talked about — not only when you open the app."
+          "d": "Your companion reaches out based on what you’ve talked about — not only when you open the app."
         },
         {
           "t": "Remembers",
@@ -265,13 +265,13 @@
           "d": "Drag PDFs, images and videos into the chat. Videos up to 5 minutes and 64 MB; images and videos open or download right in the chat."
         }
       ],
-      "altA": "7:58 a.m. — ⟨she|he⟩ mentions it’s raining outside (app screenshot)",
-      "altB": "⟨She|He⟩ picks out the key points from two sets of notes (app screenshot)"
+      "altA": "7:58 a.m. — your companion mentions it’s raining outside (app screenshot)",
+      "altB": "Your companion picks out the key points from two sets of notes (app screenshot)"
     },
     "calls": {
       "label": "Calls",
       "h2a": "When you want to hear a voice,",
-      "h2b": "call ⟨her|him⟩.",
+      "h2b": "call your companion.",
       "body": "Voice notes, natural TTS playback, and real-time voice or video calls are all built in. Call replies stay concise and conversational with live subtitles, and unread multi-part voice replies play sequentially after you tap the first clip.",
       "points": [
         {
@@ -319,7 +319,7 @@
       "items": [
         {
           "t": "Two-way journal",
-          "d": "You write a page, ⟨she|he⟩ writes back. Each book holds 5,000 characters; fill it and start the next."
+          "d": "You write a page, your companion writes back. Each book holds 5,000 characters; fill it and start the next."
         },
         {
           "t": "Plans",
@@ -348,8 +348,8 @@
     "explore": {
       "label": "Explore",
       "h2a": "While you’re busy,",
-      "h2b": "⟨she|he⟩ reads up on the world.",
-      "body": "Turn on AI explore and ⟨she|he⟩ looks into topics you care about during quiet moments, leaving what ⟨she|he⟩ finds in Discoveries for when you have time.",
+      "h2b": "your companion reads up on the world.",
+      "body": "Enable exploration on a supported desktop. Your companion can look up interests during idle time and leave the results in Discoveries.",
       "note": "Deep explore needs the desktop app and a higher plan.",
       "alt": "AI explore settings (illustrative demo screen)",
       "altB": "A Discoveries card (illustrative demo screen)"
@@ -381,7 +381,7 @@
         },
         {
           "t": "Listen Together & Decision Studio",
-          "d": "Native media awareness lets ⟨her|him⟩ share what’s playing with you; Decision Studio turns tough choices into a calm 3-step rehearsal and 24h micro-test."
+          "d": "Native media awareness lets your companion share what’s playing with you; Decision Studio turns tough choices into a calm 3-step rehearsal and 24h micro-test."
         },
         {
           "t": "Transparent, editable memory",
@@ -403,7 +403,7 @@
     },
     "boundary": {
       "label": "Boundaries",
-      "h2": "Some things ⟨she|he⟩ won’t do.",
+      "h2": "Some things your companion won’t do.",
       "items": [
         "Look at your screen or take a photo before you say yes.",
         "Sell your data to anyone.",
@@ -413,14 +413,14 @@
       "link": "How we treat your data →"
     },
     "cta": {
-      "h2": "Want to see ⟨her|him⟩ on your desktop?",
-      "lede": "Download for Windows or Android; plans can be started right here on the web."
+      "h2": "Start with a conversation.",
+      "lede": "Preview on the web. Sign in to return to your own companion."
     }
   },
   "pricingPage": {
     "label": "Plans",
-    "h1": "Choose how **much** room your daily AI needs",
-    "lede": "New accounts can start with a limited 72-hour Welcome Preview inside the app (verified mainstream or university email required). Five full plans run on a 31-day period — if a paid plan uses its full Echo allowance, an Emergency Lantern keeps 10 short text-only turns per day (5 in Light Chat mode).",
+    "h1": "Pick a plan for your routine.",
+    "lede": "Eligible new accounts can claim a limited 72-hour preview. Each subscription period lasts 31 days.",
     "plans": [
       {
         "id": "spark",
@@ -607,8 +607,8 @@
       "link": "Buy Chrono Dew →"
     },
     "cta": {
-      "h2": "Start at **$9.99** for your first 31-day period.",
-      "lede": "Download Sholarel or open Sholarel Lite in your browser, meet Otter, Fea or Ael, and subscribe in the app or right here."
+      "h2": "Start with a conversation.",
+      "lede": "Preview on the web. Sign in to return to your own companion."
     },
     "plansH": "Five plans",
     "gauge": "Five depths — pick one to jump to its plan",
@@ -803,15 +803,15 @@
   },
   "downloadPage": {
     "label": "Download",
-    "h1a": "Bring ⟨her|him⟩",
-    "h1b": "to **your devices**.",
-    "lede": "Now available across every platform via the web: install the full Sholarel app on Windows and Android, or try Sholarel Lite directly in your browser on HarmonyOS NEXT (Huawei), iOS, macOS, Linux, and more — all synced to one account.",
+    "h1a": "Ready on",
+    "h1b": "your device.",
+    "lede": "Install on Windows or Android, or open the web app on iPhone, HarmonyOS, Mac and Linux.",
     "backupLink": "Download failing or slow? Try the backup line",
-    "nameNote": "All official desktop, mobile, and browser editions ship under Sholarel — returning accounts keep all memories, to-dos, and subscriptions seamlessly.",
+    "nameNote": "Releases roll out separately. Version numbers may differ by platform.",
     "windows": {
       "title": "Windows",
       "req": "Windows 10 / 11 · 64-bit",
-      "desc": "Full desktop edition: Archival Cotton v7 UI, floating VRM / Live2D / Bongo Cat presence, external extensions, editable memory, chat-to-todo, real-time calls, journal, and local tools.",
+      "desc": "Chat, calls, local tools and exploration. Import your own VRM, Live2D or Bongo Cat model for a desktop pet.",
       "cta": "Download Official Installer (Recommended)",
       "file": "EXE · about 150 MB",
       "note": "Needs WebView2 — the installer adds it if it’s missing.",
@@ -906,16 +906,16 @@
       "req": "HarmonyOS NEXT (Huawei Phone/PC) · iOS · macOS · Linux · Any Modern Browser",
       "desc": "Sholarel now supports every platform through the web! Sign up, sign in, and start chatting right in your browser with zero download. On mobile, add to Home Screen for a full-screen app feel.",
       "cta": "Open Web Sholarel Lite",
-      "note": "For the floating desktop pet, local automation, and native system presence, install the full app on Windows or Android. HarmonyOS NEXT, iOS, macOS, Linux, and any other device can jump straight into Sholarel Lite anytime with full cloud sync.",
+      "note": "No install needed. Floating desktop pets and local desktop tools require Windows.",
       "starterLabel": "Try this first message:",
       "starterPrompt": "“I've been meaning to sort my photos, but I only have ten minutes. Pick one thing I can finish now. Don't create a task yet.” (Turn plans into tasks or edit memory anytime.)"
     }
   },
   "aboutPage": {
     "label": "About",
-    "h1a": "A digital life",
-    "h1b": "whose story **begins with you**.",
-    "lede": "Sholarel is a personal digital life made by Instarmony across desktop, mobile, and browser. It lets you inspect and edit what it remembers, turn chat plans into to-dos, and stay connected across devices.",
+    "h1a": "A letter",
+    "h1b": "from the shore.",
+    "lede": "Otter carries a letter under a tiny boat folded from water. That’s how we imagined your first morning with an AI companion.",
     "two": {
       "label": "Canon characters",
       "h2": "Fea & Ael",
@@ -1238,7 +1238,7 @@
   "whisper": {
     "lines": {
       "hero": "⟨Hi, you made it. Where shall we start?|You’re here. Pick a section — I’ll walk you through.⟩",
-      "desk": "⟨This is where I sit, right at the edge of your screen.|I keep to the edge of the screen. Call when you need me.⟩",
+      "desk": "Import a model to meet on the desktop.",
       "trust": "⟨I won’t look unless you say yes.|Not without your permission.⟩",
       "pricing": "⟨A month is enough to get to know each other.|Start with a month. Decide after.⟩",
       "download": "⟨Come find me once it’s installed.|Call me when it’s installed.⟩",
@@ -1300,7 +1300,7 @@
       "steps": [
         {
           "time": "07:58",
-          "title": "It’s raining. ⟨She|He⟩ speaks first.",
+          "title": "It’s raining. Your companion speaks first.",
           "body": "It’s 14°C and drizzling. {name} remembers today’s interview: take an umbrella, skip the white canvas shoes — and here are your talking points, in order.",
           "shot": "morning",
           "alt": "Early morning: {name} messages first about the umbrella and lays out the interview points"
@@ -1308,13 +1308,13 @@
         {
           "time": "08:05",
           "title": "Route and alarm, sorted",
-          "body": "Ask the safest way there and ⟨she|he⟩ checks: Metro Line 5, about 41 minutes, leave by 8:50. The alarm is already set.",
+          "body": "Ask the safest way there and your companion checks: Metro Line 5, about 41 minutes, leave by 8:50. The alarm is already set.",
           "shot": "route",
           "alt": "{name} plans the metro route and sets an alarm to leave"
         },
         {
           "time": "19:12",
-          "title": "Busy? ⟨She|He⟩ keeps quiet.",
+          "title": "Busy? Your companion keeps quiet.",
           "body": "Fewer messages tonight — must be revision. {name} doesn’t push; just a reminder at 10:30 to wrap up and sleep.",
           "shot": "quiet",
           "alt": "Evening: {name} notices you’re revising and only offers a 10:30 reminder"
@@ -1339,7 +1339,7 @@
       "label": "On the desktop",
       "h2a": "While you work,",
       "h2b": "**{name}** sits at the edge of your screen.",
-      "lede": "On Windows, {name} floats beside your work as a 3D (VRM), Live2D, or Bongo Cat desktop presence — and can also link with external desktop extensions. Coding, writing, or watching a show, ⟨she|he⟩ stays quietly at the edge of view without forcing you to switch windows.",
+      "lede": "On Windows, {name} floats beside your work as a 3D (VRM), Live2D, or Bongo Cat desktop presence — and can also link with external desktop extensions. Coding, writing, or watching a show, your companion stays quietly at the edge of view without forcing you to switch windows.",
       "points": [
         {
           "t": "Always on top, never in the way",
@@ -1382,14 +1382,14 @@
           "altB": "The mood curve in Review: how the last few days felt (app screenshot)"
         },
         "explore": {
-          "title": "Explores on ⟨her|his⟩ own",
-          "body": "When things are quiet, {name} looks up topics you care about online and leaves what ⟨she|he⟩ finds in Discoveries.",
+          "title": "Explores on your companion’s own",
+          "body": "When things are quiet, {name} looks up topics you care about online and leaves what your companion finds in Discoveries.",
           "note": "Deep explore needs the desktop app and a higher plan.",
           "alt": "The autonomous exploration page with one finished run",
           "altB": "Two discoveries: three quiet parks in the west of town, and five piano pieces for sleep"
         },
         "files": {
-          "title": "Hand ⟨her|him⟩ anything",
+          "title": "Hand your companion anything",
           "body": "Drop PDFs, images or video into the chat — 44 formats; videos up to 5 minutes and 64 MB.",
           "alt": "Two PDF files sent in a chat"
         },
@@ -1519,8 +1519,8 @@
       }
     ],
     "cta": {
-      "h2": "Install Sholarel. Let **{name}** say hello.",
-      "lede": "Download for Windows or Android — new accounts can claim a limited 72-hour Welcome Preview, or start a plan right here on the web."
+      "h2": "Start with a conversation.",
+      "lede": "Preview on the web. Sign in to return to your own companion."
     },
     "ecosystem": {
       "label": "Ecosystem",
@@ -1645,7 +1645,7 @@
     "label": "Privacy & consent",
     "h1a": "Good company",
     "h1b": "starts with **asking first**.",
-    "lede": "⟨She|He⟩ can see, hear and remember what you say, so every step waits for your yes. This page puts it plainly: what we use, what we never touch, and how to manage your permissions.",
+    "lede": "Your companion can see, hear and remember what you say, so every step waits for your yes. This page puts it plainly: what we use, what we never touch, and how to manage your permissions.",
     "principles": {
       "label": "Principles",
       "h2": "Three things, up front",
@@ -1674,7 +1674,7 @@
       "items": [
         {
           "t": "Screen Assistance",
-          "use": "Lets ⟨her|him⟩ glance at your screen when context helps answer or follow up (strictly screen-only; never opens the camera).",
+          "use": "Lets your companion glance at your screen when context helps answer or follow up (strictly screen-only; never opens the camera).",
           "def": "Off by default; asks once before the first look. Choose Not now and it may ask once more after 7 days; decline again and it stops asking.",
           "off": "Settings → Calls & Vision"
         },
@@ -1768,7 +1768,7 @@
       "termsD": "Plans, refunds and the rules of use."
     },
     "cta": {
-      "h2": "Now that’s settled — go meet ⟨her|him⟩.",
+      "h2": "Now that’s settled — go meet your companion.",
       "lede": "Everything on this page applies from the day you install the app."
     }
   },
@@ -1776,7 +1776,7 @@
     "label": "Changelog",
     "h1a": "What changed in every version,",
     "h1b": "written down **here**.",
-    "lede": "Sholarel opened to everyone on November 1, 2026. Below is every update worth mentioning since then; purely behind-the-scenes changes aren’t listed.",
+    "lede": "Public changes by date. See Downloads for the build available on each platform.",
     "spanLabel": "Since public beta",
     "spanFrom": "3.0.0",
     "spanTo": "3.8.0",
@@ -1918,8 +1918,8 @@
   },
   "accountPage": {
     "label": "ACCOUNT",
-    "h1": "Sign in or sign up on the web or in the app.",
-    "lede": "Open Web Sholarel Lite directly on any platform (HarmonyOS NEXT, iOS, macOS, Linux, and more), or install the full client on Windows and Android. Invite codes are now optional.",
+    "h1": "Back to your companion.",
+    "lede": "Sign in with your email or password. No installation needed.",
     "loginTitle": "Already have an account",
     "loginDesc": "Sign in on Web Sholarel Lite or in the native app — your memory, subscription, and data stay synced across devices.",
     "registerTitle": "New here",
@@ -1945,15 +1945,15 @@
     "webLiteCta": "Open Web Sholarel Lite"
   },
   "productPage": {
-    "label": "Architecture",
-    "h1a": "Beyond a disposable textbox,",
-    "h1b": "a **digital life** that lives with you.",
-    "lede": "Sholarel is a personal AI agent by Instarmony. Built with persistent memory, context awareness, and cross-device actions to accompany your work and daily life.",
+    "label": "Meet Sholarel",
+    "h1a": "A listening ear.",
+    "h1b": "A helping hand.",
+    "lede": "One personal AI companion for a conversation, a question or a plan. Turn a decision into a task and review what gets remembered.",
     "overview": {
-      "label": "Definition",
-      "h2": "What is Sholarel?",
-      "p1": "Sholarel is not just another wrapper around an LLM chat endpoint. It is architected as a personal digital life and Personal AI Agent across desktop, mobile, and browser — with memory you can inspect and edit and plans you can turn straight into to-dos.",
-      "p2": "Living natively on your Windows desktop and Android mobile device, it shares a unified long-term memory network. It learns your daily rhythms, preferences, and unfinished tasks—proactively checking in when needed, staying quiet while you focus, and taking real action across devices with your permission."
+      "label": "From chat to your list",
+      "h2": "“I need to send my portfolio tomorrow.”",
+      "p1": "Work on the wording together. Then ask to add sending your portfolio to tomorrow’s list. Check the task and its time under Life.",
+      "p2": "Plans changed? Edit the task. Drafting a message and adding a task both leave the email unsent."
     },
     "layers": {
       "label": "5-Layer Architecture",
@@ -2013,7 +2013,7 @@
           "dim": "Presence",
           "col1": "Vanishes when the browser tab closes",
           "col2": "Stuck on PC; gone when you step outside",
-          "col3": "Windows 3D/Live2D desktop figure + Android mobile sync"
+          "col3": "Import your desktop model on Windows. Chat on mobile or web."
         },
         {
           "dim": "Daily Help",
@@ -2038,59 +2038,51 @@
   },
   "useCasesPage": {
     "label": "Use Cases",
-    "h1a": "In the quiet corners of daily life,",
-    "h1b": "**continuous presence** and seamless care.",
-    "lede": "From gentle morning check-ins to quiet focus during deep work sessions, Sholarel shares one persistent context across desktop and mobile.",
+    "h1a": "From a rainy morning",
+    "h1b": "to a quiet evening.",
+    "lede": "Four ways to spend a day together. Examples feature Fea or Ael and leave your own companion unchanged.",
     "cases": [
       {
         "id": "routine",
         "tag": "Scenario 01",
-        "title": "Daily Rhythms & Proactive Care",
-        "subtitle": "Knowing when to speak and when to stay quiet",
-        "desc": "Wake up to weather and agenda highlights tailored to your schedule. Late at night, receive a warm nudge to wind down. Sholarel is not an annoying alarm; it acts based on your real patterns.",
+        "title": "Heading out",
+        "subtitle": "Remember the little things",
+        "desc": "Share your interview time and ask what to pack. For reminders, confirm the time and allow notifications.",
         "points": [
-          "Proactive check-ins aligned with your circadian rhythm",
-          "Integrated weather, commute, and agenda summaries",
-          "Capture passing thoughts straight into your shared journal"
+          "Try asking · What three things should I pack for my interview?"
         ],
         "shot": "morning-fea"
       },
       {
         "id": "focus",
         "tag": "Scenario 02",
-        "title": "Deep Work & Desktop Focus Flow",
-        "subtitle": "A silent thought partner on your desktop",
-        "desc": "Hovering quietly on your Windows screen without invading your workspace. In Focus Chamber mode, Sholarel helps hold distractions at bay while you dive into deep tasks.",
+        "title": "At work",
+        "subtitle": "Read a document together",
+        "desc": "Explain what you need, then share the material. Switch to focus time when you need quiet.",
         "points": [
-          "Non-intrusive floating avatar with adjustable opacity",
-          "Focus Chamber timer to maintain mental momentum",
-          "Directly parses 44 document formats and attachments"
+          "Try asking · What differs between these two documents?"
         ],
         "shot": "d-chat-fea"
       },
       {
         "id": "cross-device",
         "tag": "Scenario 03",
-        "title": "Seamless Desktop & Mobile Continuity",
-        "subtitle": "Step away from your desk without losing context",
-        "desc": "Brainstorm travel plans on your PC, then walk out the door. Open the Android app or Sholarel Lite in your browser, and your chat, editable memory, and to-dos pick up right where you left off.",
+        "title": "On the move",
+        "subtitle": "Open your plans on another device",
+        "desc": "Sign in with the same account on your phone to check a task and update its time.",
         "points": [
-          "Real-time memory sync between Windows and Android",
-          "Voice calls and dual-direction journals on mobile",
-          "Never repeat background context when changing devices"
+          "Try asking · Help me check tomorrow’s schedule."
         ],
         "shot": "route-fea"
       },
       {
         "id": "companion",
         "tag": "Scenario 04",
-        "title": "Long-Term Continuity & Shared Growth",
-        "subtitle": "A thoughtful listener that never forgets",
-        "desc": "Share your small triumphs, anxieties, or passing reflections. Sholarel remembers a friend's name from weeks ago, a walk in the rain, and the goals you care about most.",
+        "title": "At night",
+        "subtitle": "Keep a thought for later",
+        "desc": "Write about the day in your journal or talk it over. Look back on your own words when a similar day comes around.",
         "points": [
-          "Long-term episodic recall spanning months and years",
-          "Authentic emotional resonance, never canned platitudes",
-          "Shared diary entries reflecting shared moments together"
+          "Try asking · Help me reflect on the little things from today."
         ],
         "shot": "journal"
       }
@@ -2098,9 +2090,9 @@
   },
   "faqPage": {
     "label": "FAQ",
-    "h1a": "Frequently Asked Questions,",
-    "h1b": "**honest and transparent** answers.",
-    "lede": "Covering product philosophy, memory systems, privacy safeguards, platform requirements, and subscriptions. Direct facts without evasive marketing.",
+    "h1a": "Questions about",
+    "h1b": "Sholarel?",
+    "lede": "Find answers about companions, memory, devices and plans.",
     "categories": [
       {
         "id": "concept",
@@ -2126,13 +2118,13 @@
     "items": [
       {
         "cat": "concept",
-        "q": "What is Sholarel? How is it fundamentally different from traditional AI chatbots?",
-        "a": "Sholarel is a personal digital life and personal AI agent across Windows, Android, and Sholarel Lite in any browser. Traditional chatbots discard context once a tab closes and only respond inside a single box. Sholarel offers unified user-editable memory, chat-to-todo task capture, cross-device continuity, and opt-in proactive check-ins."
+        "q": "What is Sholarel?",
+        "a": "Sholarel is a personal AI companion for conversation, questions, planning and journaling. Review and edit memories, and choose which permissions to grant."
       },
       {
         "cat": "concept",
         "q": "Is Sholarel a romantic roleplay app?",
-        "a": "No. Sholarel is built as a personal digital life and personal AI agent for everyday thinking, memory, and tasks. We do not design hollow, flattering scripts. Otter, Fea and Ael combine transparent, user-editable memory with practical daily assistance like turning chat plans into trackable to-dos."
+        "a": "Sholarel is built for everyday companionship and practical help, from talking about your day to preparing for interviews."
       },
       {
         "cat": "memory",
@@ -2147,7 +2139,7 @@
       {
         "cat": "character",
         "q": "How do Otter, Fea and Ael differ? Can I customize their look and voice?",
-        "a": "Otter is curious and dependable. Fea loves journaling, and Ael enjoys planning. Switching changes the name, avatar and style while keeping your chat history and memories. You can customize your companion and import your own desktop model."
+        "a": "Otter is curious and dependable. Fea loves journaling, and Ael enjoys planning. Switching changes the name, avatar and style while keeping your chat history and memories. You can customize your companion and import your own desktop model. Desktop pets require your own model on Windows."
       },
       {
         "cat": "device",
@@ -2178,9 +2170,9 @@
   },
   "blogPage": {
     "label": "Everyday Stories & Guides",
-    "h1a": "On memory, focus, and daily life —",
-    "h1b": "working with a **personal digital life**.",
-    "lede": "No technical jargon or benchmark charts. Here we share what actually changes in an ordinary day when your personal AI remembers accurately, lets you edit its memory, turns chat into to-dos, and stays synced across desktop, phone, and browser.",
+    "h1a": "Notes from the shore.",
+    "h1b": "",
+    "lede": "Stories about companionship, focus and the choices behind Sholarel.",
     "allCategory": "All Articles",
     "readMore": "Read full article",
     "minRead": "min read",

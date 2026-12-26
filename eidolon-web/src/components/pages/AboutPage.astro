@@ -4,13 +4,14 @@
  * reach us — for users and for investors who want the deeper picture.
  * Nothing here is internal: no metrics, no architecture beyond plain labels.
  */
+import Companions from '../Companions.astro';
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import InstarmonyMark from '../InstarmonyMark.astro';
 import Logo from '../Logo.astro';
 import PageHero from '../PageHero.astro';
 import { SITE } from '../../config/site';
-import { pr, prPlain, t, type Lang } from '../../i18n';
+import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -19,9 +20,7 @@ const { lang } = Astro.props;
 const copy = t(lang);
 const a = copy.aboutPage;
 
-const duo = ['fea', 'ael'] as const;
-const names = { fea: 'Fea', ael: 'Ael' } as const;
-const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
+
 // The belief kicker is always in the other language.
 const otherLang = lang === 'zh' ? 'en' : 'zh-Hans';
 
@@ -42,45 +41,8 @@ const contactIcon: Record<string, string> = {
 <PageHero class="about-head" label={a.label} h1a={a.h1a} h1b={a.h1b} lede={a.lede} />
 
 <!-- ── the two of them: one sunlit desk, two companions ───────── -->
-<section class="section two" aria-labelledby="two-h">
-  <div class="container two-grid">
-    <div class="two-head reveal">
-      <Eyebrow text={a.two.label} />
-      <h2 id="two-h" data-whisper="about" set:html={prPlain(a.two.h2)} />
-      <p class="lede" set:html={pr(a.two.lede)} />
-    </div>
-    {
-      duo.map((w, i) => (
-        <article class:list={['who', `who--${w}`]} aria-labelledby={`who-${w}`}>
-          <div class="who-pic">
-            <img
-              src={`/assets/art/${w}-sunlit.webp`}
-              width="1200"
-              height="800"
-              alt={a.two[w].alt}
-              loading="eager"
-              decoding="async"
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-            />
-          </div>
-          <div class="who-copy reveal" style={`--i:${i + 1}`}>
-            <h3 id={`who-${w}`} class="who-name" lang="en">
-              {names[w]}
-            </h3>
-            <p class="who-tag">{a.two[w].tag}</p>
-            <p class="who-d">{a.two[w].d}</p>
-            <button type="button" class="btn btn-ghost btn-sm who-btn" data-companion-set={w} aria-pressed="false">
-              <span class="who-check" aria-hidden="true" />
-              {walkWith[w]}
-            </button>
-          </div>
-        </article>
-      ))
-    }
-  </div>
-</section>
+<section class="section" id="companions"><Companions lang={lang} /></section>
 
-<!-- ── the name: shore + Lares + real, with lar and rel sharing the r ── -->
 <section class="section section--paper2 name-sec" aria-labelledby="name-h">
   <div class="container">
     <div class="name-head reveal">
@@ -178,41 +140,14 @@ const contactIcon: Record<string, string> = {
 </section>
 
 <!-- ── investors & partners ───────────────────────────────────── -->
-<section class="section band-night stars inv" id="investors" aria-labelledby="inv-h">
-  <div class="inv-glow" aria-hidden="true"></div>
-  <div class="container inv-grid">
-    <div class="inv-copy">
-      <Eyebrow text={a.investors.label} class="reveal" />
-      <h2 id="inv-h" class="reveal" style="--i:1" set:html={prPlain(a.investors.h2)} />
-      <p class="lede reveal" style="--i:2" set:html={pr(a.investors.body)} />
-    </div>
-    <div class="inv-card reveal" style="--i:2">
-      <ul class="inv-points">
-        {
-          a.investors.points.map((point) => (
-            <li>
-              <span class="inv-dia" aria-hidden="true" />
-              {point}
-            </li>
-          ))
-        }
-      </ul>
-      <div class="inv-actions">
-        <a class="btn btn-ink btn-lg" href={`mailto:${SITE.contactEmail}`}>
-          <svg class="inv-ico" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
-            <path d="m4.5 7.5 7.5 5.5 7.5-5.5"></path>
-          </svg>
-          {a.investors.mailLabel}
-        </a>
-        <span class="inv-addr">{SITE.contactEmail}</span>
-      </div>
-      <p class="inv-note">{a.investors.note}</p>
-    </div>
+<section class="section band-night inv" id="investors" aria-labelledby="inv-h">
+  <div class="container">
+    <Eyebrow text={a.investors.label} />
+    <h2 id="inv-h" style="margin:18px 0">{lang==='zh'?'从一次面试练习，看见伙伴能做什么。':'From interview practice to a plan.'}</h2>
+    <a class="btn btn-holo" href={localizePath(lang,'/investors.html')}>{lang==='zh'?'观看演示与联系团队':'View demo and contact us'} →</a>
   </div>
 </section>
 
-<!-- ── contact ────────────────────────────────────────────────── -->
 <section class="section contact" id="contact" aria-labelledby="contact-h">
   <div class="container">
     <div class="sec-head reveal">
@@ -250,168 +185,6 @@ const contactIcon: Record<string, string> = {
 <CtaBand lang={lang} h2={a.cta.h2} lede={a.cta.lede} secondary="features" />
 
 <style>
-  /* ── hero: room at the foot for the two windows that rise into it ── */
-  @media (min-width: 1040px) {
-    :global(.about-head.page-head) {
-      padding-bottom: calc(clamp(150px, 14vw, 210px) + clamp(44px, 4.4vw, 64px));
-    }
-    :global(.about-head .ph-sky) {
-      top: 30%;
-      right: -24%;
-    }
-  }
-
-  /* ── the two of them ─────────────────────────────── */
-  .two {
-    --pt: clamp(48px, 5vw, 72px);
-    --overlap: clamp(150px, 14vw, 210px);
-    padding-top: var(--pt);
-  }
-  .two-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) repeat(2, minmax(0, 1fr));
-    column-gap: clamp(20px, 2.4vw, 32px);
-    align-items: start;
-  }
-  .two-head {
-    padding-top: 4px;
-  }
-  .two-head h2 {
-    margin: 16px 0 18px;
-    font-size: clamp(2.3rem, 1.6rem + 2.2vw, 3.5rem);
-  }
-  .two-head .lede {
-    font-size: 16.5px;
-  }
-  .who {
-    display: flex;
-    flex-direction: column;
-    align-self: stretch;
-  }
-  .who-pic {
-    position: relative;
-    margin-top: calc(-1 * (var(--pt) + var(--overlap)));
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: var(--r-lg);
-    background: var(--pearl-2);
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.5),
-      0 44px 80px -44px rgba(14, 17, 49, 0.6);
-    transition: box-shadow var(--t-mid) var(--ease);
-  }
-  .who-pic img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .who--fea .who-pic img {
-    object-position: 22% 50%;
-  }
-  .who--ael .who-pic img {
-    object-position: 34% 50%;
-  }
-  :global(html[data-companion='fea']) .who--fea .who-pic {
-    box-shadow:
-      0 0 0 2px var(--fea),
-      0 44px 80px -44px rgba(176, 58, 112, 0.6);
-  }
-  :global(html[data-companion='ael']) .who--ael .who-pic {
-    box-shadow:
-      0 0 0 2px var(--ael),
-      0 44px 80px -44px rgba(47, 95, 182, 0.6);
-  }
-  .who-copy {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 28px 4px 0;
-  }
-  .who-name {
-    font-family: var(--f-latin-display);
-    font-size: clamp(2.3rem, 1.8rem + 1.5vw, 3.2rem);
-    font-style: italic;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.01em;
-  }
-  .who--fea .who-name {
-    color: var(--fea-ink);
-  }
-  .who--ael .who-name {
-    color: var(--ael-ink);
-  }
-  .who-tag {
-    margin-top: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--ink-3);
-  }
-  .who-d {
-    margin-top: 14px;
-    font-size: 15px;
-    line-height: 1.85;
-    color: var(--ink-2);
-  }
-  .who-btn {
-    margin-top: auto;
-  }
-  .who-d {
-    margin-bottom: 22px;
-  }
-  .who-check {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 1.5px solid currentColor;
-    opacity: 0.5;
-  }
-  .who-btn.is-on {
-    background: var(--night);
-    color: var(--night-text);
-    border-color: var(--night);
-  }
-  .who-btn.is-on .who-check {
-    border-color: var(--mint);
-    background: var(--mint);
-    opacity: 1;
-  }
-  @media (max-width: 1039px) {
-    .two {
-      padding-top: clamp(56px, 8vw, 96px);
-    }
-    .two-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: clamp(36px, 5vw, 56px);
-    }
-    .two-head {
-      grid-column: 1 / -1;
-      max-width: 640px;
-    }
-    .who-pic {
-      margin-top: 0;
-      aspect-ratio: 4 / 3;
-    }
-  }
-  @media (max-width: 719px) {
-    .two-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .who-pic {
-      aspect-ratio: 3 / 2;
-    }
-    .who-pic img {
-      object-position: 50% 50%;
-    }
-    .who-copy {
-      padding-top: 22px;
-    }
-  }
-
-  /* ── the name: a dictionary entry ─────────────────── */
   .name-sec {
     --sho: #2f6fc4;
     --lar: #c2457f;
@@ -845,91 +618,6 @@ const contactIcon: Record<string, string> = {
     overflow: hidden;
     scroll-margin-top: var(--nav-h);
   }
-  .inv-glow {
-    position: absolute;
-    right: -12%;
-    bottom: -45%;
-    width: 62%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 32%, transparent), transparent);
-    filter: blur(24px);
-    pointer-events: none;
-  }
-  .inv-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
-    gap: clamp(40px, 6vw, 96px);
-    align-items: center;
-  }
-  .inv-copy h2 {
-    margin: 16px 0 20px;
-  }
-  .inv-card {
-    padding: clamp(26px, 3vw, 40px);
-    border-radius: var(--r-xl);
-    background: linear-gradient(170deg, rgba(52, 58, 122, 0.55), rgba(22, 26, 70, 0.7) 70%);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow: 0 50px 100px -60px rgba(0, 0, 0, 0.9);
-  }
-  .inv-points {
-    margin: 0 0 30px;
-    padding: 0;
-    list-style: none;
-  }
-  .inv-points li {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 15px 0;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--ink);
-    border-bottom: 1px solid var(--line);
-  }
-  .inv-points li:first-child {
-    padding-top: 0;
-  }
-  .inv-dia {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border-radius: 2px;
-    background: var(--holo);
-    rotate: 45deg;
-  }
-  .inv-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 18px;
-  }
-  .inv-ico {
-    width: 19px;
-    height: 19px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .inv-addr {
-    font-family: var(--f-mono);
-    font-size: 13px;
-    color: var(--ink-2);
-    user-select: all;
-  }
-  .inv-note {
-    margin-top: 16px;
-    font-size: 13.5px;
-    line-height: 1.7;
-    color: var(--ink-3);
-  }
-  @media (max-width: 959px) {
-    .inv-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
 
   /* ── contact ─────────────────────────────────────── */
   .ct-grid {
@@ -1004,4 +692,5 @@ const contactIcon: Record<string, string> = {
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  @media(max-width:365px){.stack{--p:84px;--lead:10px}.plates{font-size:14px}}
 </style>

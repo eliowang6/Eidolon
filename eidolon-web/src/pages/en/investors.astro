@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import InvestorsPage from '../../components/pages/InvestorsPage.astro';
+
+const lang = 'en' as const;
+---
+<Base lang={lang} path="/investors.html" title="Investors and partners · Sholarel" description="Watch a walkthrough of the Sholarel web app and meet the team behind it.">
+  <InvestorsPage lang={lang} />
+</Base>

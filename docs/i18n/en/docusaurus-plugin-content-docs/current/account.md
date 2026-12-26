@@ -2,7 +2,7 @@
 sidebar_position: 3
 slug: /account
 title: Account Management
-description: "Create a Sholarel account with a username, email address and password. An invite code is optional. Learn how to sign in and recover access across devices."
+description: "Register by email, choose a companion, recover access and sign in across devices."
 ---
 
 # Account Management
@@ -11,10 +11,11 @@ description: "Create a Sholarel account with a username, email address and passw
 
 ## Create an account
 
-1. Select **Create account** on the sign-in screen.
-2. Enter a username, email address and password of at least 8 characters. Select **Continue**.
-3. Enter your preferred name, choose Fea or Ael and select your pronoun preference. You can leave the invitation code blank.
-4. Read the terms and privacy policy. If you agree, accept them and select **Enter Sholarel**.
+1. Preview a conversation on the web. Sign in or verify your email before sending. Sample messages stay out of your history.
+2. Read and accept the terms and privacy policy to request a code. Verifying a new address creates an account. Product emails and invitation codes are optional.
+3. Otter is the default for new accounts. Choose Fea, Ael or a custom companion in the preview. Signing in restores your existing companion.
+
+[Return to your account](https://web.sholarel.instarmony.com/?view=chat&mode=login&lang=en) with your email or choose username and password.
 
 Use an email address you can access. Select **Forgot password** on the sign-in screen and follow the instructions. Select **Forgot username** if you need to recover your username.
 

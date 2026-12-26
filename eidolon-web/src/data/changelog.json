@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-24T09:18:00Z",
+  "updated_at": "2026-12-26T17:35:00Z",
   "releases": [
+    {
+      "version": "3.17.0",
+      "display_version": "3.17.0",
+      "date": "2026-12-27",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "11 套全新主题与生活页插画、扫码登录/通行密钥及手机端极致流畅升级",
+        "items": [
+          "11 套全新风格主题与生活页焕新：带来全新生活页专属插画、背景与移动端触屏快捷操作，支持日常/休息日一键切换、补记专注与更清晰的清单管理。",
+          "手机端输入与发消息流畅度大幅飞跃：彻底优化输入栏、气泡列表与安卓底层采集链路，解决旗舰机与华为等设备打字卡顿、发消息前短暂停顿与滚动掉帧问题。",
+          "全端扫码登录、设备管理与可选安全保护：支持扫码登录、邮箱验证码与账号密码自由切换，并在设置页新增已登录设备管理及可选的两步验证（2FA）与通行密钥（Passkeys）。",
+          "桌面端实验性本机小程序扩展与体验细节：桌面端支持在设置页导入并托管本机小程序扩展，在聊天「+ 更多」快捷呼出；同步优化实时通话精准计费与生活记忆体验。"
+        ]
+      },
+      "en": {
+        "title": "11 New Themes & Life Art, QR/Passkey Sign-In & Major Mobile Smoothness",
+        "items": [
+          "11 Styled Themes & Refreshed Life View: Added bespoke Life illustrations, mobile backgrounds, and touch-friendly controls with one-tap weekday/rest-day switching and quick focus logging.",
+          "Major Mobile Typing & Send Speedup: Overhauled the chat composer, message list rendering, and Android sensor collection to eliminate typing lag, pre-send pauses, and scroll stutter on Android and Huawei devices.",
+          "QR Code Sign-In, Device Sessions & Optional Security: Switch freely between QR sign-in, email code, and password, plus manage active sessions and optional 2FA or Passkeys in Settings.",
+          "Experimental Local Mini-App Extensions & Polish: Desktop now supports importing and hosting local mini-app extensions directly from Settings and the chat '+' menu, alongside refined real-time call billing and memory polish."
+        ]
+      }
+    },
+    {
+      "version": "3.16.0",
+      "display_version": "3.16.0",
+      "date": "2026-12-26",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "对话节奏与初遇体验焕新、专注破冰预设与安卓流畅度深度优化",
+        "items": [
+          "对话与等待体验更自然：新增拟真流畅打字输出节奏（设置页可随时开关），伙伴查资料或处理工具时状态提示更自然透明，应急轻聊也更加温暖顺畅。",
+          "更温和的初遇与回归体验：新朋友首次进入迎来小海獭轻对话式引导与免压试玩；老朋友回访可先轻松聊上几句再从容决定，并支持更灵活的 7 天轻续方案。",
+          "专注 5 分钟破冰、一起听纸签与自主探索微调：专注舱新增「5 分钟破冰」及吃药/喝水/早睡一键轻柔闹钟预设；「一起听」新增今日同听签并支持顺着聊或记入备忘；自主探索支持随时「先放着」或顺着话题开聊。",
+          "安卓流畅度深度优化与多项修复：大幅优化华为及安卓设备聊天发送与滚动流畅度，修复邮箱验证码偶发发送失败及网页访客预览异常。"
+        ]
+      },
+      "en": {
+        "title": "Natural Reply Pacing, Smoother First-Run & Deeper Android Performance",
+        "items": [
+          "More Natural Conversation & Waiting: Added adaptive smooth typing output (toggleable in Settings), clearer companion status notes while looking things up, and a warmer Emergency Lantern chat experience.",
+          "Gentler First-Run & Returning Flow: New users are welcomed with a light conversational Otter guide and pressure-free feature tryouts; returning subscribers can catch up for a few turns right away and choose flexible 7-day continuation options.",
+          "5-Minute Focus Starter, Listen Together Cards & Explore Polish: Added a 5-minute anti-procrastination focus preset and one-tap gentle alarm presets; Listen Together now offers daily vinyl note cards to chat or save; Explore adds quick chat and set-aside actions.",
+          "Major Android Smoothness & Reliability Fixes: Significantly improved chat sending and scrolling performance on Huawei and Android devices, and fixed intermittent email verification and guest preview errors."
+        ]
+      }
+    },
     {
       "version": "3.15.0",
       "display_version": "3.15.0",

@@ -9,7 +9,6 @@ import {
   websiteJsonLd,
 } from '../seo/site-meta';
 import FeatureIcon, { type FeatureIconName } from '../components/FeatureIcon';
-import { LATEST_VERSION } from '../version';
 
 const HOME_DESCRIPTION =
   'Sholarel 使用文档：从安装、注册到第一次对话，按章节讲清文字、语音与视频聊天、待办与习惯、长期记忆、AI 代理、小剧场与 AI 画图等功能的实际用法；常见问题按安装启动、账号、功能三类分组整理，方便逐项对照排查，也便于搜索直达具体条目。';
@@ -56,7 +55,7 @@ export default function Home(): React.JSX.Element {
     {
       icon: 'memory',
       title: '长期记忆',
-      desc: 'AI 记住你的每一个重要时刻，越聊越懂你',
+      desc: '查看、纠正或删除伙伴记住的内容',
       href: useBaseUrl('/features/memory'),
     },
     {
@@ -68,13 +67,13 @@ export default function Home(): React.JSX.Element {
     {
       icon: 'agent',
       title: 'AI 代理',
-      desc: '让 AI 帮你操作电脑、搜索信息、执行任务',
+      desc: '在支持的设备上授权使用工具，查看执行结果',
       href: useBaseUrl('/features/agent'),
     },
     {
       icon: 'theme',
       title: '主题 & 个性化',
-      desc: '9 套精美主题、角色模型、声音定制',
+      desc: '选择主题，导入模型，调整伙伴声音',
       href: useBaseUrl('/features/theme'),
     },
   ];
@@ -95,30 +94,15 @@ export default function Home(): React.JSX.Element {
       <main className="eid-home">
         {/* ---- Hero ---- */}
         <section className="eid-hero">
-          <div className="eid-hero__bg">
-            <div className="eid-hero__orb eid-hero__orb--1" />
-            <div className="eid-hero__orb eid-hero__orb--2" />
-            <div className="eid-hero__orb eid-hero__orb--3" />
-            <div className="eid-hero__grid" />
-          </div>
           <div className="eid-hero__content">
-            <div className="eid-hero__badge">
-              <span className="eid-hero__badge-dot" />
-              v{LATEST_VERSION} Open Beta
-            </div>
+            <img width="92" height="92" className="eid-guide-stamp" src="/assets/art/otter-avatar.webp" alt="" />
             <h1 className="eid-hero__title">
               <span className="eid-hero__title-line">Sholarel</span>
               <span className="eid-hero__title-line eid-hero__title-gradient">
                 使用文档
               </span>
             </h1>
-            <p className="eid-hero__subtitle">
-              你的 AI 时代另一个自己
-              <br />
-              <span className="eid-hero__subtitle-dim">
-                常驻电脑、手机与浏览器的个人数字生命：查改记忆、把聊天计划记成待办
-              </span>
-            </p>
+            <p className="eid-hero__subtitle">认识小海獭、菲娅和艾尔。试着把聊天中的计划记成待办，再看看伙伴记住了什么。</p>
             <div className="eid-hero__actions">
               <a className="eid-btn eid-btn--primary" href={useBaseUrl('/quick-start')}>
                 <span>快速上手</span>
@@ -126,7 +110,7 @@ export default function Home(): React.JSX.Element {
               </a>
               <a
                 className="eid-btn eid-btn--ghost"
-                href="https://web.sholarel.instarmony.com/"
+                href="https://web.sholarel.instarmony.com/?view=chat&lang=zh"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -152,7 +136,7 @@ export default function Home(): React.JSX.Element {
               探索全部功能
             </h2>
             <p className="eid-features__subheading">
-              不只是聊天工具——Sholarel 是常驻你日常设备的个人数字生命
+              按想做的事找到入口、设备要求和操作步骤。
             </p>
             <div className="eid-features__grid">
               {features.map((f, i) => (
@@ -170,7 +154,7 @@ export default function Home(): React.JSX.Element {
         <section className="eid-cta">
           <div className="eid-cta__container">
             <h2 className="eid-cta__title">准备好了吗？</h2>
-            <p className="eid-cta__desc">5 分钟上手，体验可查改记忆与聊天记待办</p>
+            <p className="eid-cta__desc">从一件今天想做的小事开始。</p>
             <div className="eid-cta__actions">
               <a className="eid-btn eid-btn--primary eid-btn--lg" href={useBaseUrl('/quick-start')}>
                 <span>开始使用</span>
@@ -178,7 +162,7 @@ export default function Home(): React.JSX.Element {
               </a>
               <a
                 className="eid-btn eid-btn--ghost eid-btn--lg"
-                href="https://web.sholarel.instarmony.com/"
+                href="https://web.sholarel.instarmony.com/?view=chat&lang=zh"
                 target="_blank"
                 rel="noopener noreferrer"
               >

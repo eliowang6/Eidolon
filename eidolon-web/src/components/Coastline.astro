@@ -1,0 +1,12 @@
+<svg class="waves" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 66Q150 22 341 77T820 80T1440 70V180H0" fill="#c0e6de"/><path d="M0 85Q140 34 346 90T818 93T1440 78" stroke="#fbfbef" stroke-width="2"/><path d="M0 125Q130 165 430 102T1023 118T1440 87V180H0" fill="#89cec8"/><path d="M0 158Q148 117 368 142T854 127T1440 148V180H0" fill="#50aaa9"/><path d="M0 137 Q115 97 284 130T784 125T1440 131" stroke="#fffff8" stroke-width="1.5" stroke-dasharray="70 3 12 10 55 10" opacity=".8"/></svg>
+<svg class="coast" viewBox="0 0 130 150" aria-hidden="true"><path d="M0 110Q11 80 37 85L49 87L60 82Q88 87 106 113Z" fill="#69a196"/><path d="M30 96L39 41H56L65 96Z" fill="#fff8e6"/><path d="M36 58h23l2.5 14H34Z" fill="#ef8663"/><path d="M36 42H59M33 32H62L48 21Z" fill="#d85938" stroke="#183b48" stroke-width="2"/><path d="M40 33H55V42H40Z" fill="#ffd668" stroke="#183b48" stroke-width="1.7"/><path d="M45 96V87Q48 80 51 87V96Z" fill="#234859"/><path d="M12 110Q65 79 108 111L124 117H0" fill="#256961"/><path d="M79 32q7-2 12 6 5-9 13-10M105 14q5-1 8 4 2-6 8-6" fill="none" stroke="#406264" stroke-width="1.7" stroke-linecap="round"/></svg>
+<svg class="paperboat" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 27l54 10L110 21 92 54 35 58Z" fill="#1b686c"/><path d="M32 46L57 8l37 35Z" fill="#fdf8dd"/><path d="M57 8L60 44 94 43Z" fill="#efd297"/><path d="M8 27l54 10 30 17-57 4Z" fill="#ff9a74"/><path d="M110 21L35 58l57-4Z" fill="#e46543"/><path d="M12 62q25 4 44 1t53-2M32 69h48" stroke="#fff9ed" stroke-width="1.6" fill="none"/></svg>
+
+<style>
+.waves,.coast,.paperboat{position:absolute;pointer-events:none}
+.waves{width:100%;height:clamp(106px,11vw,210px);left:0;bottom:-1px}
+.coast{bottom:13px;left:5%;width:clamp(80px,9vw,145px)}
+.paperboat{bottom:clamp(12px,2vw,40px);right:9%;width:clamp(72px,8vw,138px)}
+:global([data-tide="night"]) .waves{filter:brightness(.54) saturate(1.4)}
+@media(prefers-reduced-motion:no-preference){.paperboat{animation:drift 5s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(-8px,-6px) rotate(-5deg)}}}
+</style>

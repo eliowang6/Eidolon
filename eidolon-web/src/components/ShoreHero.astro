@@ -7,16 +7,17 @@ const { lang } = Astro.props;
 const copy = t(lang).home.shore;
 const ids = ['otter', 'fea', 'ael'] as const;
 const chat = (id: typeof ids[number]) =>
-  SITE.webApp + '/?view=chat&companion=' + id + (lang === 'en' ? '&lang=en' : '');
+  SITE.webApp + '/?view=chat&shore=interview&companion=' + id + (lang === 'en' ? '&lang=en' : '');
 ---
 <section class="shore" aria-labelledby="shore-heading">
   <div class="coast-copy">
     <h1 id="shore-heading">{copy.before}<span>{copy.accent}<svg viewBox="0 0 188 18" aria-hidden="true"><path d="M4 14C37 3 146-3 184 8Q192 12 183 12C130 7 51 10 6 18Q-3 18 4 14Z"/></svg></span>{copy.after}</h1>
     <p>{copy.line1}<span>{copy.line2}</span></p>
-    <a class="meet" href={chat('otter')} data-meet>
-      <span>{copy.otter.cta}</span>
+    <a class="meet" href={chat('otter')} data-meet data-shore-chat>
+      <img data-preview-avatar src="/assets/art/otter-avatar.webp" width="32" height="32" alt="" /><span data-chat-label>{copy.otter.cta}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
     </a>
+    <p class="gate-hint">{lang === 'zh' ? '可先看示例，发送前验证邮箱或登录。' : 'Preview first. Verify your email or sign in to send.'}</p>
   </div>
   <div class="water">
     <div class="shore-art">
@@ -32,7 +33,7 @@ const chat = (id: typeof ids[number]) =>
     <h2 id="letter-heading">{copy.title}</h2>
     <div class="writers" role="group" aria-label={copy.select}>
       {ids.map(id => (
-        <button type="button" data-writer={id} aria-pressed={id === 'otter' ? 'true' : 'false'}>
+        <button type="button" data-writer={id} data-companion-set={id} aria-pressed={id === 'otter' ? 'true' : 'false'}>
           <img src={`/assets/art/${id}-avatar.webp`} alt="" width="28" height="28" />
           {copy[id].name}
         </button>
@@ -55,37 +56,8 @@ const chat = (id: typeof ids[number]) =>
 
 <script>
   const shore = document.querySelector<HTMLElement>('.shore')!;
-  const nav = document.getElementById('site-nav')!;
-  const light = nav.querySelector<HTMLButtonElement>('[data-tide-light]')!;
-  const setNight = (night: boolean) => {
-    shore.classList.toggle('moonlit', night);
-    nav.dataset.tone = night ? 'night' : 'pearl';
-    light.setAttribute('aria-pressed', String(night));
-  };
-  setNight(location.hash === '#night');
-  light.addEventListener('click', () => setNight(!shore.classList.contains('moonlit')));
-
   const letter = shore.querySelector<HTMLDialogElement>('dialog')!;
-  const primary = shore.querySelector<HTMLAnchorElement>('[data-meet]')!;
-  function choose(id: string) {
-    if (!['otter', 'fea', 'ael'].includes(id)) return;
-    const chat = shore.querySelector<HTMLAnchorElement>(`[data-reply="${id}"]`)!;
-    const target = new URL(primary.href);
-    target.searchParams.set('companion', id);
-    primary.href = target.href;
-    const closing = document.querySelector<HTMLAnchorElement>('[data-web-lite]');
-    if (closing) closing.href = target.href;
-    primary.querySelector('span')!.textContent = chat.querySelector('span')!.textContent;
-    letter.querySelectorAll<HTMLButtonElement>('[data-writer]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.writer === id)));
-    letter.querySelectorAll<HTMLElement>('[data-letter]').forEach(el => el.hidden = el.dataset.letter !== id);
-  }
-  const query = new URLSearchParams(location.search);
-  choose(query.get('companion') || query.get('c') || 'otter');
-  shore.querySelector('.envelope')!.addEventListener('click', () => letter.showModal());
-  letter.querySelectorAll<HTMLButtonElement>('[data-writer]').forEach(b =>
-    b.addEventListener('click', () => choose(b.dataset.writer!)));
-  document.querySelectorAll<HTMLButtonElement>('[data-demo-who]').forEach(b =>
-    b.addEventListener('click', () => choose(b.dataset.companionSet!)));
+shore.querySelector('.envelope')!.addEventListener('click', () => letter.showModal());
   letter.addEventListener('click', e => {
     if (e.target !== letter) return;
     const bounds = letter.getBoundingClientRect();
@@ -187,5 +159,8 @@ const chat = (id: typeof ids[number]) =>
     .mail-tag::after{display:none}
   }
   @media(prefers-reduced-motion:reduce){.shore,.shore-art img,.meet,.mail-tag{transition:none}}
+  .meet img{border-radius:50%;margin-right:-10px;margin-left:-10px;background:var(--sky)}
+  .shore .gate-hint{margin-top:10px;line-height:1.45;font-size:12px;color:var(--soft)}
+  @media(max-width:760px){.shore .water{margin-top:12px}.shore .meet{margin-top:15px}}
 </style>
 

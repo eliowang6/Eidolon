@@ -4,11 +4,13 @@
  * architectural differences from chatbots, and core principles.
  */
 import Breadcrumb from '../Breadcrumb.astro';
+import Companions from '../Companions.astro';
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
+import ExampleNote from '../ExampleNote.astro';
 import PageHero from '../PageHero.astro';
 import Screen from '../Screen.astro';
-import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
+import { localizePath, pr, t, type Lang } from '../../i18n';
 
 interface Props {
   lang: Lang;
@@ -25,7 +27,7 @@ const breadcrumbs = [
 ---
 
 <PageHero label={p.label} h1a={p.h1a} h1b={p.h1b} lede={p.lede}>
-  <Breadcrumb items={breadcrumbs} tone="night" class="prod-crumb" />
+  <Breadcrumb items={breadcrumbs} tone="pearl" class="prod-crumb" />
 </PageHero>
 
 <div class="product-body">
@@ -43,7 +45,8 @@ const breadcrumbs = [
         </div>
       </div>
       <div class="ov-media reveal" style="--i:2">
-        <Screen shot="d-home" alt="Sholarel desktop workspace" class="ov-screen" />
+        <Screen shot="d-home" alt={lang==='zh'?'Sholarel 桌面端工作区':'Sholarel desktop workspace'} class="ov-screen" />
+        <div class="caption"><ExampleNote lang={lang} /></div>
       </div>
     </div>
   </section>
@@ -108,32 +111,7 @@ const breadcrumbs = [
   </section>
 
   <!-- ── 4. Companions ─────────────────────────────────────────── -->
-  <section class="sec-companions band-pearl" id="companions">
-    <div class="container comp-grid">
-      <div class="comp-copy">
-        <Eyebrow text={p.companions.label} class="reveal" />
-        <h2 class="reveal" style="--i:1">{p.companions.h2}</h2>
-        <p class="lede reveal" style="--i:2" set:html={pr(p.companions.p1)} />
-        <p class="body-p reveal" style="--i:3" set:html={pr(p.companions.p2)} />
-        <div class="comp-actions reveal" style="--i:4">
-          <a class="btn btn-ghost" href={pUrl('/about.html')}>{copy.footer.about} →</a>
-          <a class="btn btn-ghost" href={pUrl('/faq.html')}>{copy.footer.faq} →</a>
-        </div>
-      </div>
-      <div class="comp-avatars reveal" style="--i:3">
-        <div class="avatar-card fea">
-          <img src="/assets/art/fea-avatar.webp" alt="Fea avatar" width="80" height="80" />
-          <div class="avatar-name">Fea</div>
-          <p>{lang === 'zh' ? '细腻、敏锐、充满同理心与情绪观察' : 'Empathetic, attentive, emotionally observant'}</p>
-        </div>
-        <div class="avatar-card ael">
-          <img src="/assets/art/ael-avatar.webp" alt="Ael avatar" width="80" height="80" />
-          <div class="avatar-name">Ael</div>
-          <p>{lang === 'zh' ? '理智、从容、注重行动节奏与深度整理' : 'Calm, structured, focused on pragmatic action'}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="sec-companions band-pearl" id="companions"><Companions lang={lang} /></section>
 </div>
 
 <CtaBand
@@ -141,7 +119,7 @@ const breadcrumbs = [
   h2={copy.home.cta.h2}
   lede={copy.home.cta.lede}
   secondary="features"
-  whisper="desk"
+
 />
 
 <style>
@@ -172,6 +150,7 @@ const breadcrumbs = [
     gap: clamp(32px, 5vw, 64px);
     align-items: center;
   }
+  .ov-text,.ov-media,.ov-links{min-width:0}
   .ov-text h2 {
     font-size: clamp(2.2rem, 1.8rem + 1.8vw, 3.2rem);
     margin: 12px 0 18px;
@@ -194,6 +173,7 @@ const breadcrumbs = [
     flex-wrap: wrap;
     gap: 14px;
   }
+  .caption{padding:0 0 14px;background:var(--card)}
   .ov-media {
     border-radius: 16px;
     overflow: hidden;
@@ -203,7 +183,7 @@ const breadcrumbs = [
   /* Layers */
   .layers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px,100%), 1fr));
     gap: 20px;
   }
   .layer-card {
@@ -285,62 +265,10 @@ const breadcrumbs = [
   }
 
   /* Companions */
-  .comp-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(32px, 5vw, 64px);
-    align-items: center;
-  }
-  .comp-avatars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .avatar-card {
-    padding: 26px 20px;
-    border-radius: 18px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    text-align: center;
-  }
-  .avatar-card img {
-    border-radius: 50%;
-    margin-bottom: 12px;
-    box-shadow: 0 0 0 3px #fff, 0 8px 20px -8px rgba(14, 17, 49, 0.3);
-  }
-  .avatar-card.fea img {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--fea);
-  }
-  .avatar-card.ael img {
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--ael);
-  }
-  .avatar-name {
-    font-family: var(--f-latin-display);
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 8px;
-  }
-  .avatar-card.fea .avatar-name {
-    color: var(--fea-ink);
-  }
-  .avatar-card.ael .avatar-name {
-    color: var(--ael-ink);
-  }
-  .avatar-card p {
-    font-size: 13.5px;
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-  .comp-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: 24px;
-  }
-
   @media (max-width: 860px) {
-    .ov-grid,
-    .comp-grid {
+    .ov-grid {
       grid-template-columns: 1fr;
     }
   }
+  @media(max-width:680px){.ov-grid{grid-template-columns:minmax(0,1fr)}.ov-text h2{font-size:28px;line-height:1.4;white-space:normal}}
 </style>

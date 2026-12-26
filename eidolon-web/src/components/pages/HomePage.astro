@@ -1,1167 +1,212 @@
 ---
-import CtaBand from '../CtaBand.astro';
-import EcosystemBand from '../EcosystemBand.astro';
-import Eyebrow from '../Eyebrow.astro';
-import Faq from '../Faq.astro';
+import changes from '../../data/changelog.json';
 import ShoreHero from '../ShoreHero.astro';
-import Phone from '../Phone.astro';
-import Release from '../Release.astro';
-import Screen from '../Screen.astro';
-import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
-import changelogSource from '../../data/changelog.json';
-
-interface Props {
-  lang: Lang;
-}
+import Coastline from '../Coastline.astro';
+import { SITE } from '../../config/site';
+import { localizePath, t, type Lang } from '../../i18n';
+interface Props { lang: Lang }
 const { lang } = Astro.props;
-const copy = t(lang);
-const h = copy.home;
+const zh = lang === 'zh';
 const p = (href: string) => localizePath(lang, href);
-const plans = copy.pricingPage.plans;
-const it = h.powers.items;
-
-const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const formatShortDate = (iso: string) => {
-  const [, mm, dd] = (iso || '').split('-');
-  const m = Number(mm);
-  const d = Number(dd);
-  if (!Number.isFinite(m) || !Number.isFinite(d)) return iso;
-  return lang === 'en' ? `${MONTHS_EN[m - 1] ?? iso} ${d}` : `${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-};
-const recentReleases = (changelogSource.releases ?? [])
-  .slice(0, 5)
-  .map((rel) => {
-    const loc = lang === 'en' ? rel.en : rel.zh;
-    const summary = loc?.title
-      ? `${loc.title}${loc.items?.[0] ? (lang === 'en' ? ' — ' : '：') + loc.items[0] : ''}`
-      : (loc?.items?.[0] ?? '');
-    return {
-      v: rel.display_version || rel.version,
-      d: formatShortDate(rel.date),
-      t: summary,
-    };
-  });
-const logItems = recentReleases.length > 0 ? recentReleases : h.log.items;
+const copy = t(lang);
+const shore = copy.home.shore;
+const plan = copy.pricingPage.plans[0];
+const recent = changes.releases.find(r => r.visibility === 'public' && r[lang]?.title);
+const chat = SITE.webApp + '/?view=chat&shore=interview&companion=otter' + (zh ? '' : '&lang=en');
+const ids = ['otter','fea','ael'] as const;
+const practice = zh ? [
+  { user: '我访谈了 12 位同学，可一紧张就只会说「我做了很多调研」。',
+    otter:'先把我当成第 13 位同学吧。聊完那 12 次，有没有哪件事让你改变了原来的想法？',
+    fea:'慢慢来。那 12 位同学里，有没有谁说过一句话，你到现在还记得？我们从那句开始讲。',
+    ael:'先说你做了什么决定，再补证据。访谈前你打算做什么？听完这 12 个人的意见，你又改了什么？' },
+  { user: '有人问「入口在哪儿？」我原计划加个新功能，后来决定先改入口。',
+    otter:'这就有故事了。试试这样开头，「我本来想加个新功能，和 12 位同学聊完，才发现他们连原来的入口都找不到。」',
+    fea:'就从这句原话开始吧。「有位同学问我，入口在哪儿？聊完 12 个人，我才发现，大家最需要的是找到已有的功能。」',
+    ael:'把决定放在开头。「我把新增功能的计划改成了优化入口。访谈了 12 位同学后，我发现他们很难找到已有的功能。」' }
+] : [
+  { user: 'I interviewed 12 students, but when I get nervous all I can say is “I did a lot of research.”',
+    otter:'Think of me as student number 13. What changed your mind after those interviews?',
+    fea:'Take your time. Do you remember the exact words of one of those students? Start there.',
+    ael:'Lead with the decision. What was the original plan, and what changed after the 12 interviews?' },
+  { user: 'One of them asked, “Where is it?” I dropped a new feature to help people find the existing one.',
+    otter:'There’s your story! Try “I wanted to build something new. Then I talked to 12 students and learned they couldn’t even find the original feature.”',
+    fea:'Keep the quote. “One student asked, ‘Where is it?’ After 12 interviews, I realized what people needed most was a way to find the feature we already had.”',
+    ael:'Try “I prioritized navigation over a new feature after 12 student interviews showed the existing feature was hard to find.”' }
+];
+const moments = zh ? [
+  ['08:10','练习','把开场白说顺。','把难说的那句话交给伙伴。先练一个具体的例子，再试着换成自己的语气。','chat'],
+  ['13:30','安排','下一件事，记在清单里。','聊到要补交的材料，明确说一声「把它记进待办」。回到生活页，可以检查内容、调整时间。','life'],
+  ['21:20','回顾','到了晚上，还想聊两句。','翻到昨天写下的紧张和期待，再记一笔今天的心情。也可以只说一句「面试结束了，陪我坐一会儿」。','journal']
+] : [
+  ['08:10','Practice','Find the right words.','Bring one sentence that’s hard to say. Start with a specific detail and put it in your own words.','chat'],
+  ['13:30','Plan','Give that next step a place.','Ask your companion to add a follow-up to your list. Check the details or change the time under Life.','life'],
+  ['21:20','Reflect','Make room for a quiet moment.','Look back at last night’s nerves, then write down how today felt. Or just say, “The interview is over. Can you sit with me for a bit?”','journal']
+];
 ---
-
 <ShoreHero lang={lang} />
-
-<!-- ── 2 · one ordinary Wednesday, told by real screens ───────── -->
-<section class="section day" id="day" aria-labelledby="day-h">
-  <div class="container">
-    <div class="sec-head reveal">
-      <Eyebrow text={h.day.label} />
-      <h2 id="day-h" set:html={prPlain(h.day.h2)} />
-      <p class="lede" set:html={pr(h.day.lede)} />
-      <div class="demo-pair" role="group" aria-label={h.shore.demo}>
-        {(['fea','ael'] as const).map(id => (
-          <button type="button" data-demo-who data-companion-set={id} aria-pressed={id === 'fea' ? 'true' : 'false'}>
-            <img src={`/assets/art/${id}-avatar.webp`} width="30" height="30" alt="" />{h.shore[id].name}
-          </button>
-        ))}
+<section class="practice" id="practice" aria-labelledby="practice-title">
+  <div class="container pair">
+    <div class="invitation">
+      <p class="kicker"><span aria-hidden="true">✉</span> {zh ? '拆信之后' : 'After the letter'}　/　08:10</p>
+      <h2 id="practice-title">{zh ? '出门前，' : 'Before you go,'}<br/>{zh ? '再陪你' : 'one more '}<span class="stroke">{zh ? '练一句' : 'try'}</span>{zh ? '。' : '.'}</h2>
+      <p class="body">{zh ? '雨还在下。伞和简历都装好了，面试的开场白，咱们再试一次。' : 'Still raining. Your umbrella and résumé are packed. How about one more run through your introduction?'}</p>
+      <div class="picker" role="group" aria-label={shore.demo}>
+        {ids.map(id=><button type="button" data-companion-set={id} aria-pressed={id==='otter'?'true':'false'}>
+          <img src={'/assets/art/'+id+'-avatar.webp'} alt="" width="34" height="34"/>{shore[id].name}</button>)}
       </div>
     </div>
-
-    <div class="day-grid" data-day>
-      <ol class="day-steps">
-        {
-          h.day.steps.map((s, i) => (
-            <li class:list={['day-step', i === 0 && 'on']} data-day-step={i}>
-              <p class="day-time">{s.time}</p>
-              <h3 set:html={prPlain(s.title)} />
-              <p class="day-body" set:html={pr(s.body)} />
-              <Phone class="day-inline" shot={s.shot} pair alt={s.alt} sizes="(max-width: 980px) 62vw, 2px" />
-            </li>
-          ))
-        }
-      </ol>
-      <div class="day-stage">
-        <div class="day-glow" aria-hidden="true"></div>
-        <Phone class="day-device" layers={h.day.steps.map((s) => ({ shot: s.shot, alt: s.alt, pair: true }))} sizes="340px" />
+    <article class="letter" aria-label={zh?'面试练习示例':'Interview example'}>
+      <div class="letter-head">
+        <img data-preview-avatar src="/assets/art/otter-avatar.webp" width="54" height="54" alt="" />
+        <div><h3 data-preview-name>{shore.otter.name}</h3><small>{zh?'面试练习 · 对话示例':'Interview practice · Sample'}</small></div>
+        <svg class="stamp" viewBox="0 0 126 76" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="88" cy="38" r="34"/><circle cx="88" cy="38" r="30" stroke-dasharray="2 3"/><path d="M1 31c22-12 30 12 58 0M1 38c22-12 30 12 58 0M1 45c22-12 30 12 58 0M68 42l20 6 21-6-8 9H76ZM87 20v21H74ZM91 26v15h9Z"/></svg>
       </div>
-    </div>
-    <p class="day-note small">{copy.common.demoNote}</p>
-  </div>
-</section>
-
-<!-- ── 3 · on the desktop ──────────────────────────────────────── -->
-<section class="desk-wrap" aria-labelledby="desk-h">
-  <div class="desk band-night stars" data-whisper="desk">
-    <div class="container desk-grid">
-      <div class="desk-copy">
-        <Eyebrow text={h.desk.label} class="reveal" />
-        <h2 id="desk-h" class="reveal" style="--i:1">
-          <Fragment set:html={prPlain(h.desk.h2a)} /><br /><Fragment set:html={prPlain(h.desk.h2b)} />
-        </h2>
-        <p class="lede reveal" style="--i:2" set:html={pr(h.desk.lede)} />
-        <ul class="desk-points">
-          {
-            h.desk.points.map((pt, i) => (
-              <li class="reveal" style={`--i:${i + 3}`}>
-                <h3 set:html={prPlain(pt.t)} />
-                <p set:html={pr(pt.d)} />
-              </li>
-            ))
-          }
-        </ul>
+      <div aria-live="polite">
+        {practice.map((step,i)=><div class="exchange" data-round={i} hidden={i!==0}>
+          <p class="question">{step.user}</p>
+          <p data-fea={step.fea} data-ael={step.ael} data-otter={step.otter}>{step.otter}</p>
+        </div>)}
       </div>
-      <figure class="desk-art reveal" style="--i:2">
-        <img
-          class="cf"
-          src="/assets/art/desk-fea.webp"
-          srcset="/assets/art/desk-fea-960.webp 960w, /assets/art/desk-fea.webp 1536w"
-          sizes="(max-width: 980px) 92vw, 680px"
-          width="1536"
-          height="1024"
-          alt={prPlain(h.desk.artAlt, 'fea')}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
-          class="ca"
-          src="/assets/art/desk-ael.webp"
-          srcset="/assets/art/desk-ael-960.webp 960w, /assets/art/desk-ael.webp 1536w"
-          sizes="(max-width: 980px) 92vw, 680px"
-          width="1536"
-          height="1024"
-          alt={prPlain(h.desk.artAlt, 'ael')}
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption class="tag">{copy.common.illustration}</figcaption>
-      </figure>
-    </div>
-    <div class="container desk-shot reveal">
-      <Screen shot="d-chat" pair alt={h.desk.shotAlt} sizes="(max-width: 1100px) 92vw, 1040px">
-        <figcaption class="shot-note">{h.desk.shotNote}</figcaption>
-      </Screen>
-    </div>
-  </div>
-</section>
-
-<!-- ── 4 · the rest of the app ─────────────────────────────────── -->
-<section class="section powers" aria-labelledby="powers-h">
-  <div class="container">
-    <div class="sec-head sec-head--center reveal">
-      <Eyebrow text={h.powers.label} />
-      <h2 id="powers-h"><Fragment set:html={prPlain(h.powers.h2a)} /><br /><Fragment set:html={prPlain(h.powers.h2b)} /></h2>
-      <p class="lede" set:html={pr(h.powers.lede)} />
-    </div>
-
-    <div class="bento">
-      <article class="card card--journal reveal">
-        <div class="card-copy">
-          <h3 set:html={prPlain(it.journal.title)} />
-          <p set:html={pr(it.journal.body)} />
-        </div>
-        <div class="card-dev"><Phone shot="journal" alt={it.journal.alt} sizes="260px" /></div>
-      </article>
-
-      <article class="card card--plan reveal" style="--i:1">
-        <div class="card-copy">
-          <h3 set:html={prPlain(it.plan.title)} />
-          <p set:html={pr(it.plan.body)} />
-        </div>
-        <div class="card-dev"><Phone shot="plan" alt={it.plan.alt} sizes="240px" /></div>
-      </article>
-
-      <article class="card card--insights reveal" style="--i:2">
-        <div class="card-copy">
-          <h3 set:html={prPlain(it.insights.title)} />
-          <p set:html={pr(it.insights.body)} />
-        </div>
-        <div class="card-dev card-dev--insights">
-          <Phone shot="insights" alt={it.insights.alt} sizes="240px" />
-          <img
-            class="mood-art"
-            src="/assets/shots/mood-card.webp"
-            width="592"
-            height="364"
-            alt={it.insights.altB}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </article>
-
-      <article class="card card--explore reveal">
-        <div class="card-copy">
-          <h3 set:html={prPlain(it.explore.title)} />
-          <p set:html={pr(it.explore.body)} />
-          <p class="card-note" set:html={pr(it.explore.note)} />
-        </div>
-        <div class="card-dev card-dev--explore">
-          <Phone shot="explore" alt={it.explore.alt} sizes="240px" />
-          <img
-            class="discover-art"
-            src="/assets/shots/discover-card.webp"
-            width="560"
-            height="590"
-            alt={it.explore.altB}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </article>
-
-      <article class="card card--files reveal">
-        <div class="card-copy">
-          <h3 set:html={prPlain(it.files.title)} />
-          <p set:html={pr(it.files.body)} />
-        </div>
-        <img
-          class="files-art"
-          src="/assets/shots/files-card.webp"
-          width="464"
-          height="448"
-          alt={it.files.alt}
-          loading="lazy"
-          decoding="async"
-        />
-      </article>
-
-      <article class="card card--more reveal" style="--i:1">
-        <div class="card-copy">
-          <h3 set:html={prPlain(it.more.title)} />
-          <ul class="more-chips">
-            {it.more.chips.map((c) => <li set:html={pr(c)} />)}
-          </ul>
-        </div>
-        <a class="btn btn-ink" href={p('/features.html')}>{h.powers.more}</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ── 5 · consent ─────────────────────────────────────────────── -->
-<section class="section section--paper2 trust" aria-labelledby="trust-h" data-whisper="trust">
-  <div class="container trust-grid">
-    <div class="trust-visual reveal">
-      <div class="trust-orb" aria-hidden="true"></div>
-      <img
-        class="consent-card"
-        src="/assets/shots/consent-card.webp"
-        width="556"
-        height="551"
-        alt={h.trust.cardAlt}
-        loading="lazy"
-        decoding="async"
-      />
-      <p class="trust-cap small">{h.trust.cardNote}</p>
-    </div>
-    <div class="trust-copy">
-      <Eyebrow text={h.trust.label} class="reveal" />
-      <h2 id="trust-h" class="reveal" style="--i:1">
-        <Fragment set:html={prPlain(h.trust.h2a)} /><br /><Fragment set:html={prPlain(h.trust.h2b)} />
-      </h2>
-      <p class="lede reveal" style="--i:2" set:html={pr(h.trust.lede)} />
-      <ul class="trust-points">
-        {
-          h.trust.points.map((pt, i) => (
-            <li class="reveal" style={`--i:${i + 2}`}>
-              <h3 set:html={prPlain(pt.t)} />
-              <p set:html={pr(pt.d)} />
-            </li>
-          ))
-        }
-      </ul>
-      <a class="tlink reveal" href={p('/how-it-works.html')}>{h.trust.link}</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── 6 · shipping in public ──────────────────────────────────── -->
-<section class="section log" aria-labelledby="log-h">
-  <div class="container log-grid">
-    <div class="log-head reveal">
-      <Eyebrow text={h.log.label} />
-      <h2 id="log-h"><Fragment set:html={prPlain(h.log.h2a)} /><br /><Fragment set:html={prPlain(h.log.h2b)} /></h2>
-      <p class="lede" set:html={pr(h.log.lede)} />
-      <p class="log-now">
-        <span class="live" aria-hidden="true"></span>
-        <Release label={h.log.releaseLabel} fallback={copy.common.releaseFallback} />
-      </p>
-      <a class="tlink" href={p('/changelog.html')}>{h.log.link}</a>
-    </div>
-    <ol class="log-list">
-      {
-        logItems.map((item, i) => (
-          <li class="reveal" style={`--i:${i}`}>
-            <span class="log-v">{item.v}</span>
-            <span class="log-d mono">{item.d}</span>
-            <p set:html={pr(item.t)} />
-          </li>
-        ))
-      }
-    </ol>
-  </div>
-</section>
-
-<EcosystemBand lang={lang} />
-
-<!-- ── 7 · plans ───────────────────────────────────────────────── -->
-<section class="section section--paper2 plans" aria-labelledby="plans-h">
-  <div class="container">
-    <div class="sec-head sec-head--center reveal">
-      <Eyebrow text={h.plans.label} />
-      <h2 id="plans-h"><Fragment set:html={prPlain(h.plans.h2a)} /><br /><Fragment set:html={prPlain(h.plans.h2b)} /></h2>
-      <p class="lede" set:html={pr(h.plans.lede)} />
-    </div>
-    <ol class="ladder">
-      {
-        plans.map((plan, i) => (
-          <li class:list={['rung reveal', plan.id === 'spark' && 'rung--start']} style={`--i:${i}`}>
-            <a href={`${p('/pricing.html')}#${plan.id}`}>
-              <span class="rung-greek" aria-hidden="true">
-                {plan.greek}
-              </span>
-              <span class="rung-name">{plan.name}</span>
-              <span class="rung-price">
-                <span class="rung-cur">{plan.currency}</span>
-                {plan.price}
-                <span class="rung-per">{plan.period}</span>
-              </span>
-              {plan.first ? (
-                <span class="rung-first">
-                  {h.plans.first} {plan.currency}
-                  {plan.first}
-                </span>
-              ) : plan.bonus ? (
-                <span class="rung-bonus">{plan.bonus}</span>
-              ) : (
-                <span class="rung-bonus" />
-              )}
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    <div class="plans-foot reveal">
-      <a class="btn btn-ink" href={p('/pricing.html')}>{h.plans.cta}</a>
-      <p class="plans-dew">
-        <span set:html={pr(h.plans.dew)} />
-        <a class="tlink" href={p('/dew.html')}>{h.plans.dewLink}</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── 8 · for people deciding whether to back this ────────────── -->
-<section class="section section--tight investors" aria-labelledby="inv-h">
-  <div class="container">
-    <div class="inv-card reveal">
-      <div>
-        <Eyebrow text={h.investors.label} />
-        <h2 id="inv-h" set:html={prPlain(h.investors.h2)} />
-        <p set:html={pr(h.investors.body)} />
+      <div class="letter-actions">
+        <span><b data-number>01</b> / 02</span>
+        <button type="button" class="btn btn-ink" data-next><span>{zh?'看下一句　→':'Next line　→'}</span><span hidden>{zh?'再练一次　↺':'Start over　↺'}</span></button>
       </div>
-      <a class="btn btn-ghost" href={`${p('/about.html')}#investors`}>{h.investors.cta}</a>
+    </article>
+    <div class="try">
+      <a class="tlink" data-shore-chat href={chat}><span data-chat-label>{shore.otter.cta}</span> ↗</a>
+      <small>{zh?'这里仅切换预览。已有账号登录后沿用自己的伙伴。':'Preview only. Signing in keeps your existing companion.'}</small>
+    </div>
+  </div>
+  <Coastline />
+</section>
+<section id="day" class="container pair day" aria-labelledby="day-h">
+  <div>
+    <p class="kicker">{zh?'一天里的三个片刻':'Three moments in a day'}</p>
+    <h2 id="day-h">{zh?'聊过的事，接着做。':'Pick up where you left off.'}</h2>
+    <div class="moments" role="group" aria-label={zh?'选择时刻':'Choose a moment'}>
+      {moments.map(([time,label],i)=><button type="button" data-moment={i} aria-pressed={i===0?'true':'false'}>{time} <b>{label}</b></button>)}
+    </div>
+    <div aria-live="polite">
+      {moments.map(([, ,title,body],i)=><div data-story={i} hidden={i!==0}><h3>{title}</h3><p class="body">{body}</p></div>)}
+    </div>
+    <a class="tlink" href={p('/use-cases.html')}>{zh?'看看更多日常':'More everyday examples'} →</a>
+  </div>
+  <figure>
+    {moments.map(([, ,title,,shot],i)=><img data-demo-screen={i===0?lang:undefined} data-visual={i} hidden={i!==0} loading="lazy" width="390" height="844" src={'/assets/shore/'+lang+'-'+(shot==='chat'?'otter':shot)+'.jpg'} alt={title}/>)}
+    <figcaption>{zh?'产品界面 · 演示数据':'Product screens · Sample data'}</figcaption>
+  </figure>
+</section>
+<section class="decide" id="trust" aria-label={zh?'记忆、权限和费用':'Memory, permissions and pricing'}>
+  <div class="container pair">
+    <div>
+      <p class="kicker">{zh?'记忆与权限':'Memory & permissions'}</p>
+      <h2>{zh?'记住什么，你说了算。':'Your memory, your say.'}</h2>
+      <p class="body">{zh?'口味变了，曾经的计划也会变。你可以查看、修改或删除伙伴记住的事。屏幕协助、麦克风和相机各有自己的开关。':'Plans change. Review, edit or remove what your companion remembers. Screen assistance, microphone and camera have separate controls.'}</p>
+      <a class="tlink" href={p('/how-it-works.html')}>{zh?'查看记忆和权限':'See how controls work'} →</a>
+    </div>
+    <div id="plans">
+      <p class="kicker">{zh?'开始使用':'Getting started'}</p>
+      <h2>{zh?'先在网页见一面。':'Start in a browser.'}</h2>
+      <p class="body">{zh?'符合条件的新用户验证常用邮箱或高校邮箱后，可领取限量 72 小时体验。':'A limited 72-hour preview is available to eligible new users with a verified mainstream or university email.'}</p>
+      <p class="price">{plan.name} · {plan.first && <strong>{zh?'首期 ':'Intro '}{plan.currency}{plan.first}{zh?'，之后 ':' then '}</strong>}{plan.currency}{plan.price} {plan.period}</p>
+      <small>{zh?'人民币方案手动续费，不自动扣款。':'Check renewal terms at checkout.'}</small>
+      <a class="tlink" href={p('/pricing.html')}>{zh?'比较方案与用量':'Compare plans and allowances'} →</a>
     </div>
   </div>
 </section>
-
-<section class="section home-faq">
-  <div class="container container--narrow reveal">
-    <Faq lang={lang} title={h.faqTitle} items={h.faq} />
+<section class="last container" id="start">
+  <img data-preview-avatar loading="lazy" src="/assets/art/otter-avatar.webp" alt="" width="80" height="80"/>
+  <h2>{zh?'现在，轮到你的故事了。':'Now it’s your turn.'}</h2>
+  <p>{zh?'网页版无需安装。也可以下载 Windows 或 Android 客户端。':'Open the web app or download Sholarel for Windows or Android.'}</p>
+  <div class="actions">
+    <a class="btn btn-ink" data-web-lite data-shore-chat href={chat}><span data-chat-label>{shore.otter.cta}</span> →</a>
+    <a class="btn btn-ghost" href={p('/download.html')}>{copy.common.ctaDownload}</a>
   </div>
+  {recent && <a class="recent" href={p('/changelog.html')}>
+    <span>{zh?'近期更新':'Recent update'} · <time datetime={recent.date}>{recent.date}</time></span>
+    <b>{recent[lang].title} →</b>
+  </a>}
+  <div class="further">{[['/features.html',copy.nav.features],['/faq.html',copy.nav.faq],['/investors.html',zh?'投资与合作':'Investors']].map(([href,label])=><a href={p(href)}>{label} ↗</a>)}</div>
 </section>
-
-<CtaBand lang={lang} h2={h.cta.h2} lede={h.cta.lede} whisper="download" />
-
 <script>
-  // One phone, five moments: the step nearest the middle of the screen wins.
-  const day = document.querySelector<HTMLElement>('[data-day]');
-  if (day && 'IntersectionObserver' in window) {
-    const steps = [...day.querySelectorAll<HTMLElement>('[data-day-step]')];
-    const layers = [...day.querySelectorAll<HTMLElement>('[data-layer]')];
-    const show = (index: number) => {
-      steps.forEach((step, k) => step.classList.toggle('on', k === index));
-      layers.forEach((layer) => layer.classList.toggle('on', Number(layer.dataset.layer) === index));
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) show(Number((entry.target as HTMLElement).dataset.dayStep));
-        });
-      },
-      { rootMargin: '-46% 0px -46% 0px' },
-    );
-    steps.forEach((step) => io.observe(step));
-    day.classList.add('is-live');
-  }
+  let next = 0;
+  const button = document.querySelector<HTMLButtonElement>('[data-next]')!;
+  button.addEventListener('click', () => {
+    next = 1 - next;
+    document.querySelectorAll<HTMLElement>('[data-round]').forEach((el,i) => el.hidden = next !== i);
+    button.querySelectorAll<HTMLElement>('span').forEach((el,i) => el.hidden = next !== i);
+    document.querySelector('[data-number]')!.textContent = next ? '02' : '01';
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-moment]').forEach((tab,i,tabs) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-pressed',String(t === tab)));
+      document.querySelectorAll<HTMLElement>('[data-story],[data-visual]').forEach(el =>
+        el.hidden = String(i) !== (el.dataset.story ?? el.dataset.visual));
+    });
+  });
 </script>
-
 <style>
-  /* ── a day ──────────────────────────────────────── */
-  .demo-pair { display:flex; gap:10px; margin-top:22px }
-  .demo-pair button { display:flex; align-items:center; gap:8px; min-height:46px; border:1px solid #19344038; border-radius:36px; padding:5px 18px 5px 7px; font-size:16px }
-  .demo-pair img { border-radius:50% }
-  .demo-pair button[aria-pressed="true"] { background:#142f40; color:white }
-  .day { overflow-x: clip; }
-  .day-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-    gap: clamp(32px, 6vw, 96px);
-    align-items: start;
+  .pair{max-width:1120px;display:grid;grid-template-columns:.95fr 1.05fr;column-gap:8%;align-items:center}
+  .practice{position:relative;isolation:isolate;padding:clamp(74px,8vw,140px) 0 clamp(155px,14vw,215px);background:linear-gradient(transparent 65%,var(--pearl-2))}
+  .invitation{align-self:end}
+  .kicker{font-size:14px;letter-spacing:.1em;color:var(--accent-ink);font-weight:600}
+  .kicker span{font:26px/1 var(--f-body);color:var(--coral);vertical-align:middle}
+  h2{margin:18px 0 22px;font-size:clamp(34px,3.1vw,48px);letter-spacing:-.035em;line-height:1.3}
+  .practice h2{font-size:clamp(40px,4.3vw,67px)}
+  .stroke{position:relative;white-space:nowrap}
+  .stroke:after{content:'';position:absolute;inset:auto -2% -.12em;height:.13em;border-radius:50%;border-top:.09em solid var(--coral);transform:rotate(-3deg);z-index:-1}
+  .body,.last p{font-size:clamp(16px,1.3vw,19px);line-height:1.85;color:var(--ink-2)}
+  .picker,.actions,.moments,.further,.letter-actions,.letter-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .picker{margin-top:24px}
+  .picker button{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:40px;padding:6px 14px 6px 6px;min-height:44px;font-size:14px}
+  .picker img,.letter-head img,.last img{border-radius:50%}
+  button[aria-pressed=true],.picker button:hover{color:var(--accent-ink);border-color:currentColor;background:var(--accent-wash)}
+  .try{align-self:start}
+  .tlink{margin-top:22px}
+  small,figcaption{font-size:13px;color:var(--ink-2);display:block}
+  .try small{margin-top:9px}
+  .letter{position:relative;grid-column:2;grid-row:1/3;background:var(--card);padding:32px 36px 28px;border:1px solid var(--line);border-radius:6px 6px 16px 16px;box-shadow:var(--sh-2)}
+  .letter:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(125deg,#338782 0 13px,transparent 13px 23px,#f18060 23px 36px,transparent 36px 46px);border-radius:6px 6px 0 0}
+  .letter:after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--pearl),#d8ab69 16%);border-radius:10px;z-index:-1;transform:rotate(3deg) translate(5px,4px);border:1px solid var(--line)}
+  .stamp{margin-left:auto;color:var(--accent-ink);width:103px;transform:rotate(-8deg)}
+  .letter-head{border-bottom:1px dashed var(--line-2);padding-bottom:18px}
+  .exchange{display:grid;align-content:center;gap:17px;min-height:238px;line-height:1.85;padding:24px 0}
+  .question{background:var(--accent-wash);padding:14px 18px;border-radius:16px 16px 3px 16px;width:fit-content;max-width:87%;margin-left:auto}
+  .letter-actions{border-top:1px dashed var(--line-2);padding-top:20px;justify-content:space-between}
+  .letter-actions>span{font:14px var(--f-mono);color:var(--ink-2)}
+  .day{padding-block:clamp(54px,6vw,92px)}
+  .day figure{position:relative;display:grid;justify-items:center;gap:20px;isolation:isolate}
+  .day figure:before{content:'';position:absolute;background:var(--pearl-2);border-radius:50%;width:min(100%,460px);aspect-ratio:1;top:46%;transform:translateY(-50%);z-index:-1}
+  .day img{width:min(100%,288px);border:5px solid var(--card);border-radius:26px;box-shadow:var(--sh-2)}
+  .moments{margin-bottom:28px;gap:16px}
+  .moments button{border-bottom:2px solid var(--line);padding:10px 0;font-size:15px;color:var(--ink-2)}
+  .moments [aria-pressed=true]{background:none;border-color:var(--coral);color:var(--ink)}
+  .day h3{margin-bottom:12px}
+  .decide{background:var(--pearl-2);padding:clamp(58px,6vw,96px) 0}
+  .decide .pair{align-items:start;grid-template-columns:1fr 1fr}
+  .decide h2{font-size:clamp(28px,2.5vw,39px)}
+  .price{margin:12px 0 2px;font-size:17px}
+  .price strong{color:var(--accent-ink)}
+  .last{text-align:center;padding-block:70px}
+  .last img{margin:auto}
+  .actions,.further{justify-content:center;margin-top:28px}
+  .recent{display:flex;max-width:860px;margin:54px auto 6px;border-block:1px solid var(--line);padding:19px 0;justify-content:center;align-items:baseline;gap:8px 24px;flex-wrap:wrap;font-size:15px;line-height:1.65}
+  .recent span{color:var(--accent-ink);font-size:14px}
+  .recent:hover b{text-decoration:underline}
+  .further{gap:18px;font-size:14px;color:var(--ink-2)}
+  .further a:hover{color:var(--accent-ink);text-decoration:underline}
+  @media(max-width:980px){
+    .pair{column-gap:5%}.letter{padding:26px 22px}.picker{gap:5px}.picker button{padding-right:8px}.stamp{width:84px}
+  }
+  @media(max-width:800px){
+    .pair,.decide .pair{grid-template-columns:1fr;row-gap:24px;max-width:540px}
+    .practice{padding:48px 0 119px}.letter{grid-column:auto;grid-row:auto;padding:21px 17px 17px}
+    .letter:after{transform:rotate(1.4deg)}.letter-head{padding-bottom:12px}.letter-head img{width:44px}
+    .stamp{width:73px}.letter-actions{padding-top:14px}.exchange{font-size:15px;padding:17px 0;min-height:182px;line-height:1.73}
+    .try .tlink{margin-top:0}.try small{margin-top:6px}.picker button{gap:4px;font-size:13px;padding:5px 8px 5px 4px}.picker img{width:29px}
+    h2{margin:12px 0 16px}.picker{margin-top:16px}.body{line-height:1.72}.question{padding:10px 14px;max-width:93%}
+    .day{padding-block:44px}.day img{width:222px}.day figure{gap:14px}.moments{gap:12px;margin-bottom:16px}.moments button{font-size:13px}
+    #plans{padding-top:28px;border-top:1px solid var(--line-2)}.decide{padding-block:42px}
+    .last{padding-block:50px}.further{gap:16px}
   }
-  .day-steps {
-    position: relative;
-    padding-left: 36px;
-  }
-  .day-steps::before {
-    content: '';
-    position: absolute;
-    left: 7px;
-    top: 14px;
-    bottom: 14px;
-    width: 1px;
-    background: linear-gradient(180deg, transparent, var(--line-2) 8%, var(--line-2) 92%, transparent);
-  }
-  .day-step {
-    position: relative;
-    min-height: 62vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 24px 0;
-    transition: opacity var(--t-mid) var(--ease);
-  }
-  .day-step:first-child {
-    min-height: 46vh;
-    justify-content: flex-start;
-    padding-top: 8px;
-  }
-  .day-step::before {
-    content: '';
-    position: absolute;
-    left: -36px;
-    top: calc(50% - 7px);
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--pearl);
-    border: 1.5px solid var(--line-2);
-    transition:
-      background var(--t-mid) var(--ease),
-      border-color var(--t-mid) var(--ease),
-      box-shadow var(--t-mid) var(--ease);
-  }
-  .day-step:first-child::before {
-    top: 22px;
-  }
-  .day-step.on::before {
-    background: var(--accent);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 6px var(--accent-wash);
-  }
-  :global(html.js) .is-live .day-step:not(.on) {
-    opacity: 0.55;
-    filter: saturate(0.7);
-  }
-  .day-time {
-    font-family: var(--f-latin-display);
-    font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4.2rem);
-    font-weight: 400;
-    font-variation-settings: 'opsz' 72;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--accent-ink);
-  }
-  :global(html[lang='zh-Hans']) .day-time {
-    font-family: var(--f-latin-display), var(--f-zh-display);
-  }
-  .day-step h3 {
-    margin: 14px 0 10px;
-    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
-  }
-  .day-body {
-    max-width: 30em;
-    color: var(--ink-2);
-    font-size: 16.5px;
-    line-height: 1.85;
-  }
-  .day-stage {
-    position: sticky;
-    top: calc(50svh - min(360px, (100svh - 140px) / 2));
-    display: grid;
-    place-items: center;
-  }
-  .day-stage :global(.day-device) {
-    width: min(340px, calc((100svh - 140px) / 2.25));
-    position: relative;
-    z-index: 1;
-  }
-  .day-glow {
-    position: absolute;
-    inset: 8% -18%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, var(--accent-wash), transparent);
-    filter: blur(10px);
-    transition: background var(--t-slow) var(--ease);
-  }
-  .day-step :global(.day-inline) {
-    display: none;
-  }
-  .day-note {
-    margin-top: 28px;
-    text-align: right;
-  }
-  @media (max-width: 980px) {
-    .demo-pair { display:flex; gap:10px; margin-top:22px }
-  .demo-pair button { display:flex; align-items:center; gap:8px; min-height:46px; border:1px solid #19344038; border-radius:36px; padding:5px 18px 5px 7px; font-size:16px }
-  .demo-pair img { border-radius:50% }
-  .demo-pair button[aria-pressed="true"] { background:#142f40; color:white }
-  .day-grid {
-      grid-template-columns: 1fr;
-    }
-    .day-stage {
-      display: none;
-    }
-    .day-step,
-    .day-step:first-child {
-      min-height: 0;
-      padding: 0 0 56px;
-    }
-    .day-step::before,
-    .day-step:first-child::before {
-      top: 18px;
-    }
-    :global(html.js) .is-live .day-step:not(.on) {
-      opacity: 1;
-    }
-    .day-step :global(.day-inline) {
-      display: block;
-      width: min(300px, 70vw);
-      margin-top: 26px;
-    }
-    .day-note {
-      text-align: left;
-      margin-top: 0;
-    }
-  }
-
-  /* ── desk ───────────────────────────────────────── */
-  .desk-wrap {
-    padding: 0 clamp(8px, 1.4vw, 20px);
-  }
-  .desk {
-    position: relative;
-    display: flow-root;
-    border-radius: clamp(28px, 3.4vw, 48px);
-    padding: clamp(80px, 10vw, 140px) 0 0;
-    background:
-      radial-gradient(50% 50% at 80% 20%, rgba(110, 169, 242, 0.16), transparent 70%),
-      radial-gradient(40% 40% at 10% 70%, rgba(239, 143, 187, 0.14), transparent 70%),
-      linear-gradient(180deg, var(--night) 0%, #141947 100%);
-  }
-  .desk-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: clamp(36px, 5vw, 80px);
-    align-items: center;
-  }
-  .desk-copy h2 {
-    margin: 16px 0 20px;
-  }
-  .desk-copy .lede {
-    color: var(--night-dim);
-  }
-  .desk-points {
-    display: grid;
-    gap: 22px;
-    margin-top: 36px;
-  }
-  .desk-points li {
-    padding-left: 20px;
-    border-left: 2px solid transparent;
-    border-image: var(--holo) 1;
-  }
-  .desk-points h3 {
-    font-size: 1.15rem;
-    margin-bottom: 4px;
-  }
-  .desk-points p {
-    color: var(--night-dim);
-    font-size: 15px;
-    line-height: 1.75;
-  }
-  .desk-art {
-    position: relative;
-    margin: 0;
-    border-radius: 26px;
-    overflow: hidden;
-    box-shadow:
-      0 50px 100px -40px rgba(0, 0, 0, 0.7),
-      0 0 0 1px rgba(255, 255, 255, 0.12);
-  }
-  .desk-art img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .tag {
-    position: absolute;
-    left: 14px;
-    bottom: 14px;
-    padding: 4px 11px;
-    border-radius: var(--r-full);
-    background: rgba(14, 17, 49, 0.6);
-    backdrop-filter: blur(8px);
-    color: rgba(238, 240, 255, 0.85);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-  }
-  .desk-shot {
-    position: relative;
-    max-width: 1100px;
-    margin-top: clamp(64px, 8vw, 110px);
-    margin-bottom: calc(-1 * clamp(80px, 12vw, 180px));
-    z-index: 3;
-  }
-  .shot-note {
-    margin-top: 14px;
-    font-size: 13px;
-    color: var(--ink-3);
-    text-align: center;
-  }
-  @media (max-width: 980px) {
-    .desk-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* ── powers ─────────────────────────────────────── */
-  .powers {
-    padding-top: calc(clamp(80px, 12vw, 180px) + clamp(84px, 10vw, 140px));
-  }
-  .bento {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: minmax(0, auto);
-    gap: 18px;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: var(--r-lg);
-    background: var(--card);
-    box-shadow: var(--sh-1);
-    border: 1px solid var(--line);
-    min-height: 420px;
-  }
-  .card-copy {
-    padding: 30px 30px 0;
-    position: relative;
-    z-index: 1;
-  }
-  .card h3 {
-    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
-    margin-bottom: 10px;
-  }
-  .card-copy p {
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.75;
-    max-width: 30em;
-  }
-  .card-note {
-    margin-top: 10px;
-    font-size: 13px !important;
-    color: var(--ink-3) !important;
-  }
-  .card-dev {
-    margin-top: auto;
-    padding-top: 28px;
-    display: flex;
-    justify-content: center;
-    height: 300px;
-    overflow: hidden;
-  }
-  .card-dev :global(.phone) {
-    width: min(230px, 70%);
-    transition: transform var(--t-slow) var(--ease);
-  }
-  .card:hover .card-dev :global(.phone) {
-    transform: translateY(-10px);
-  }
-  .card--journal {
-    grid-column: span 2;
-    grid-row: span 2;
-    background: linear-gradient(180deg, var(--card) 0%, var(--fea-wash) 140%);
-  }
-  .card--journal .card-dev {
-    height: auto;
-    flex: 1;
-    min-height: 420px;
-    align-items: flex-start;
-  }
-  .card--journal .card-dev :global(.phone) {
-    width: min(270px, 78%);
-  }
-  .card--plan,
-  .card--insights {
-    grid-column: span 2;
-  }
-  .card--explore {
-    grid-column: span 4;
-    flex-direction: row;
-    align-items: stretch;
-    background: linear-gradient(120deg, var(--card) 40%, var(--ael-wash) 140%);
-  }
-  .card--explore .card-copy {
-    flex: 1 1 42%;
-    padding-bottom: 30px;
-  }
-  .card-dev--insights {
-    position: relative;
-  }
-  .mood-art {
-    position: absolute;
-    right: 3%;
-    bottom: 20px;
-    width: min(240px, 74%);
-    height: auto;
-    filter: drop-shadow(0 22px 34px rgba(27, 30, 58, 0.2));
-    transform: rotate(2.5deg);
-    transition: transform var(--t-slow) var(--ease);
-  }
-  .card--insights:hover .mood-art {
-    transform: rotate(1deg) translateY(-6px);
-  }
-  .card-dev--explore {
-    position: relative;
-    flex: 1 1 58%;
-    height: auto;
-    max-height: 440px;
-    padding: 30px 0 0 6%;
-    justify-content: flex-start;
-    align-items: flex-start;
-  }
-  .card-dev--explore :global(.phone) {
-    width: min(230px, 52%);
-  }
-  .discover-art {
-    position: absolute;
-    right: 5%;
-    top: 96px;
-    width: min(250px, 50%);
-    height: auto;
-    filter: drop-shadow(0 26px 40px rgba(27, 30, 58, 0.2));
-    transform: rotate(2.5deg);
-    transition: transform var(--t-slow) var(--ease);
-  }
-  .card--explore:hover .discover-art {
-    transform: rotate(1deg) translateY(-8px);
-  }
-  .card--files {
-    grid-column: span 3;
-    min-height: 360px;
-  }
-  .files-art {
-    width: min(300px, 72%);
-    height: auto;
-    margin: auto auto -40px;
-    padding-top: 28px;
-    filter: drop-shadow(0 30px 40px rgba(27, 30, 58, 0.18));
-    transform: rotate(-3deg);
-    transition: transform var(--t-slow) var(--ease);
-  }
-  .card--files:hover .files-art {
-    transform: rotate(-1deg) translateY(-8px);
-  }
-  .card--more {
-    grid-column: span 3;
-    min-height: 360px;
-    justify-content: space-between;
-    background:
-      radial-gradient(70% 90% at 100% 100%, var(--accent-wash), transparent 70%),
-      var(--card);
-  }
-  .card--more > .btn {
-    align-self: flex-start;
-    margin: 0 30px 30px;
-  }
-  .more-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-  }
-  .more-chips li {
-    padding: 8px 15px;
-    border-radius: var(--r-full);
-    border: 1px solid var(--line-2);
-    font-size: 14px;
-    color: var(--ink-2);
-    background: rgba(255, 255, 255, 0.7);
-  }
-  @media (max-width: 1100px) {
-    .bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .card--journal,
-    .card--plan,
-    .card--insights,
-    .card--files,
-    .card--more {
-      grid-column: span 1;
-      grid-row: auto;
-    }
-    .card--explore {
-      grid-column: span 2;
-    }
-    .card--journal .card-dev {
-      min-height: 0;
-      height: 300px;
-      flex: none;
-    }
-    .card--journal .card-dev :global(.phone) {
-      width: min(230px, 70%);
-    }
-  }
-  @media (max-width: 680px) {
-    .bento {
-      grid-template-columns: 1fr;
-    }
-    .card--explore {
-      grid-column: span 1;
-      flex-direction: column;
-    }
-    .card--explore .card-copy {
-      flex: none;
-    }
-    .card-dev--explore {
-      flex: none;
-      padding: 24px 0 0 8%;
-      max-height: 340px;
-    }
-    .card,
-    .card--files,
-    .card--more {
-      min-height: 0;
-    }
-  }
-
-  /* ── trust ──────────────────────────────────────── */
-  .trust-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(40px, 6vw, 96px);
-    align-items: center;
-  }
-  .trust-visual {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: clamp(24px, 4vw, 56px) 0;
-  }
-  .trust-orb {
-    position: absolute;
-    width: min(520px, 100%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), transparent 55%),
-      conic-gradient(from 200deg, #f8c4dc, #d9cbff, #bcd8ff, #c6f1e4, #f8c4dc);
-    opacity: 0.55;
-    filter: blur(4px);
-  }
-  .consent-card {
-    position: relative;
-    width: min(400px, 88%);
-    height: auto;
-    border-radius: 22px;
-    box-shadow: var(--sh-2);
-    transform: rotate(-2.5deg);
-  }
-  .trust-cap {
-    position: relative;
-    margin-top: 22px;
-  }
-  .trust-copy h2 {
-    margin: 16px 0 18px;
-  }
-  .trust-points {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 26px 32px;
-    margin: 36px 0 32px;
-  }
-  .trust-points h3 {
-    font-size: 1.08rem;
-    margin-bottom: 6px;
-  }
-  .trust-points p {
-    font-size: 14.5px;
-    line-height: 1.75;
-    color: var(--ink-2);
-  }
-  @media (max-width: 980px) {
-    .trust-grid {
-      grid-template-columns: 1fr;
-    }
-    .trust-visual {
-      order: 2;
-    }
-  }
-  @media (max-width: 560px) {
-    .trust-points {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* ── ship log ───────────────────────────────────── */
-  .log-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(40px, 6vw, 96px);
-    align-items: start;
-  }
-  .log-head {
-    position: sticky;
-    top: calc(var(--nav-h) + 40px);
-  }
-  .log-head h2 {
-    margin: 16px 0 18px;
-  }
-  .log-now {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 26px 0 18px;
-    padding: 8px 16px 8px 14px;
-    border-radius: var(--r-full);
-    background: var(--card);
-    border: 1px solid var(--line);
-    font-family: var(--f-mono);
-    font-size: 12.5px;
-    color: var(--ink-2);
-  }
-  .log-head .tlink {
-    display: table;
-  }
-  .log-list {
-    border-top: 1px solid var(--line-2);
-  }
-  .log-list li {
-    display: grid;
-    grid-template-columns: 11rem 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .log-v {
-    grid-row: span 2;
-    font-family: var(--f-latin-display);
-    font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.95rem);
-    font-weight: 500;
-    line-height: 1.1;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .log-d {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--accent-ink);
-    margin-bottom: 6px;
-  }
-  .log-list p {
-    color: var(--ink-2);
-    font-size: 15px;
-    line-height: 1.75;
-  }
-  @media (max-width: 980px) {
-    .log-grid {
-      grid-template-columns: 1fr;
-    }
-    .log-head {
-      position: static;
-    }
-  }
-  @media (max-width: 560px) {
-    .log-list li {
-      grid-template-columns: 1fr;
-    }
-    .log-v {
-      grid-row: auto;
-      margin-bottom: 4px;
-    }
-  }
-
-  /* ── plans ──────────────────────────────────────── */
-  .ladder {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    align-items: end;
-  }
-  .rung a {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 26px 22px 22px;
-    border-radius: var(--r-md);
-    background: var(--card);
-    border: 1px solid var(--line);
-    box-shadow: var(--sh-1);
-    color: var(--ink);
-    transition:
-      transform var(--t-fast) var(--ease),
-      box-shadow var(--t-fast) var(--ease);
-  }
-  .rung a:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--sh-2);
-  }
-  .rung:nth-child(2) a {
-    padding-top: 40px;
-  }
-  .rung:nth-child(3) a {
-    padding-top: 54px;
-  }
-  .rung:nth-child(4) a {
-    padding-top: 68px;
-  }
-  .rung:nth-child(5) a {
-    padding-top: 82px;
-    background:
-      radial-gradient(120% 80% at 50% 0%, rgba(205, 182, 255, 0.35), transparent 70%),
-      var(--night);
-    color: var(--night-text);
-    border-color: transparent;
-  }
-  .rung--start a {
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(var(--card), var(--card)) padding-box,
-      var(--holo) border-box;
-  }
-  .rung-greek {
-    font-family: var(--f-latin-display);
-    font-size: 2.1rem;
-    line-height: 1;
-    font-style: italic;
-    color: var(--accent-ink);
-  }
-  .rung:nth-child(5) .rung-greek {
-    color: #d9cbff;
-  }
-  .rung-name {
-    font-weight: 650;
-    font-size: 15px;
-    margin-top: 10px;
-  }
-  .rung-price {
-    font-family: var(--f-latin-display);
-    font-size: 1.75rem;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
-  }
-  .rung-cur {
-    font-size: 0.6em;
-    vertical-align: 0.5em;
-    margin-right: 1px;
-  }
-  .rung-per {
-    font-family: var(--f-body);
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--ink-3);
-    margin-left: 3px;
-  }
-  .rung:nth-child(5) .rung-per {
-    color: var(--night-faint);
-  }
-  .rung-first,
-  .rung-bonus {
-    min-height: 1.5em;
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-  .rung-first {
-    align-self: flex-start;
-    padding: 2px 10px;
-    border-radius: var(--r-full);
-    background: var(--accent-wash);
-    color: var(--accent-ink);
-    font-weight: 650;
-  }
-  .rung:nth-child(5) .rung-bonus {
-    color: var(--night-dim);
-  }
-  .plans-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px 32px;
-    margin-top: 40px;
-  }
-  .plans-dew {
-    max-width: 40em;
-    font-size: 15px;
-    color: var(--ink-2);
-    line-height: 1.7;
-  }
-  .plans-dew .tlink {
-    margin-left: 6px;
-  }
-  @media (max-width: 980px) {
-    .ladder {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .rung a,
-    .rung:nth-child(n) a {
-      padding-top: 24px;
-    }
-    .rung:nth-child(5) {
-      grid-column: span 2;
-    }
-  }
-
-  /* ── investors ──────────────────────────────────── */
-  .investors {
-    padding-bottom: 0;
-  }
-  .home-faq {
-    padding-top: clamp(72px, 8vw, 116px);
-  }
-  .inv-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px 48px;
-    padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 56px);
-    border-radius: var(--r-lg);
-    border: 1.5px solid transparent;
-    background:
-      linear-gradient(var(--pearl), var(--pearl)) padding-box,
-      var(--holo) border-box;
-  }
-  .inv-card h2 {
-    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
-    margin: 12px 0 10px;
-  }
-  .inv-card p {
-    max-width: 42em;
-    color: var(--ink-2);
-    line-height: 1.8;
-  }
-  .inv-card .btn {
-    flex: none;
-  }
-  @media (max-width: 760px) {
-    .inv-card {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-
 </style>

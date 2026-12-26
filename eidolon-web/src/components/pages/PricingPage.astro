@@ -25,7 +25,7 @@ const docsSubHref = localizeDocsPath(lang, '/docs/features/subscription/');
 const currencyCode = lang === 'zh' ? 'CNY' : 'USD';
 
 /* gauge radii: hero (viewBox 560, centre 280) and card badge (viewBox 76, centre 38) */
-const RINGS = [56, 104, 152, 200, 248];
+
 const BADGE = [14, 19.5, 25, 30.5, 36];
 
 const plans = page.plans.map((plan, i) => {
@@ -103,40 +103,9 @@ const facts = [
     }
   </ul>
 
-  <nav class="gauge reveal" style="--i:2" aria-label={page.gauge}>
-    <svg class="g-svg" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="g-core-glow">
-          <stop offset="0" stop-color="#ffffff" stop-opacity="0.5" />
-          <stop offset="0.4" stop-color="#cdb6ff" stop-opacity="0.28" />
-          <stop offset="1" stop-color="#cdb6ff" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="280" cy="280" r="110" fill="url(#g-core-glow)" />
-      <circle class="g-wave" cx="280" cy="280" r="248" />
-      <circle class="g-wave g-wave--late" cx="280" cy="280" r="248" />
-      {RINGS.map((r, k) => <circle class="g-ring" cx="280" cy="280" r={r} style={`--k:${k}`} />)}
-      <line class="g-plumb" x1="280" y1="300" x2="280" y2="528" />
-    </svg>
-    <span class="g-core" aria-hidden="true"><Logo size={58} stroke={1.8} /></span>
-    <ol class="g-pins">
-      {
-        plans.map((plan, k) => (
-          <li style={`--k:${k};--y:${(((280 + RINGS[k]) / 560) * 100).toFixed(2)}%`}>
-            <a class="g-pin" href={`#${plan.id}`} data-k={k + 1}>
-              <span class="g-dot" aria-hidden="true" />
-              <span class="g-glyph" aria-hidden="true">
-                {plan.greek}
-              </span>
-              <span class="g-name">
-                <span lang="en">{plan.latin}</span>
-                {plan.local && <span class="g-local">{plan.local}</span>}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
+  <nav class="tide-prices reveal" aria-label={page.plansH}>
+    <div class="prices-label">{lang==='zh'?'常规价格 · 每 31 天':'Regular price · 31 days'}</div>
+    {plans.map(plan=><a href={'#'+plan.id}><span>{plan.name}</span><b>{plan.regular}</b><span aria-hidden="true">↓</span></a>)}
   </nav>
 </PageHero>
 
@@ -495,193 +464,18 @@ const facts = [
     font: 700 11px/1 var(--f-body);
   }
 
-  /* the depth gauge: five rings spreading from the ∞, one pin per plan */
-  .gauge {
-    display: none;
+  .tide-prices{margin-top:28px;width:100%;max-width:420px}
+  .tide-prices a{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-2);color:var(--ink);font-size:16px}
+  .tide-prices a:hover,.tide-prices a:hover b{color:var(--accent-ink)}
+  .tide-prices b{font-variant-numeric:tabular-nums}
+  .tide-prices a span:last-child{color:var(--accent-ink)}
+  .prices-label{color:var(--ink-2);font-size:13px;border-bottom:1px solid var(--line-2);padding-bottom:9px}
+  @media(min-width:981px){
+    .tide-prices{position:absolute;right:var(--gutter);top:50%;translate:0 -50%;margin:0;width:36%}
+    :global(html .price-head .ph-inner){min-height:288px}
+    .bill{max-width:55%;flex-wrap:wrap}
   }
-  .g-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .g-ring {
-    --on: clamp(0, var(--lit, 0) - var(--k), 1);
-    fill: none;
-    stroke: color-mix(in oklab, #f8a8d0 calc(100% - var(--k) * 25%), #92c6ff);
-    stroke-opacity: calc(0.42 + var(--on) * 0.58);
-    stroke-width: calc(1.2px + var(--on) * 1.2px);
-    vector-effect: non-scaling-stroke;
-    transform-box: fill-box;
-    transform-origin: center;
-    transition:
-      transform 1.4s var(--ease) calc(var(--k) * 110ms),
-      opacity 1.4s var(--ease) calc(var(--k) * 110ms),
-      stroke-opacity var(--t-fast) var(--ease),
-      stroke-width var(--t-fast) var(--ease);
-  }
-  .g-wave {
-    fill: none;
-    stroke: #cdb6ff;
-    stroke-width: 1.2;
-    vector-effect: non-scaling-stroke;
-    transform-box: fill-box;
-    transform-origin: center;
-    opacity: 0;
-    animation: g-wave 8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
-  }
-  .g-wave--late {
-    animation-delay: 4s;
-  }
-  @keyframes g-wave {
-    0% {
-      transform: scale(0.18);
-      opacity: 0;
-    }
-    12% {
-      opacity: 0.55;
-    }
-    100% {
-      transform: scale(1.04);
-      opacity: 0;
-    }
-  }
-  .g-plumb {
-    stroke: rgba(238, 240, 255, 0.24);
-    stroke-width: 1;
-    stroke-dasharray: 2 6;
-    vector-effect: non-scaling-stroke;
-  }
-  .g-core {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    translate: -50% -50%;
-    display: inline-flex;
-    filter: drop-shadow(0 0 14px rgba(205, 182, 255, 0.7));
-  }
-  .g-pins {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .g-pins li {
-    --tint: color-mix(in oklab, #f8a8d0 calc(100% - var(--k) * 25%), #92c6ff);
-    position: absolute;
-    left: 50%;
-    top: var(--y);
-    transition:
-      opacity 700ms var(--ease) calc(650ms + var(--k) * 90ms),
-      translate 700ms var(--ease) calc(650ms + var(--k) * 90ms);
-  }
-  .g-pin {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    translate: -8px -50%;
-    color: var(--night-text);
-    text-decoration: none;
-    white-space: nowrap;
-    border-radius: var(--r-full);
-  }
-  .g-dot {
-    width: 16px;
-    height: 16px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--night);
-    border: 2px solid var(--tint);
-    box-shadow: 0 0 0 4px rgba(14, 17, 49, 0.85);
-    transition: background var(--t-fast) var(--ease);
-  }
-  .g-glyph {
-    min-width: 0.9em;
-    font-family: var(--f-latin-display);
-    font-style: italic;
-    font-size: 19px;
-    line-height: 1;
-    color: var(--tint);
-    text-align: center;
-  }
-  .g-name {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: var(--r-full);
-    border: 1px solid var(--night-line);
-    background: rgba(14, 17, 49, 0.78);
-    font-size: 14px;
-    font-weight: 600;
-    transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
-  }
-  .g-local {
-    font-weight: 500;
-    color: var(--night-dim);
-  }
-  .g-pin:is(:hover, :focus-visible) .g-name {
-    border-color: var(--tint);
-    background: rgba(35, 42, 102, 0.9);
-  }
-  .g-pin:is(:hover, :focus-visible) .g-dot {
-    background: var(--tint);
-  }
-  .gauge:has([data-k='1']:is(:hover, :focus-visible)) {
-    --lit: 1;
-  }
-  .gauge:has([data-k='2']:is(:hover, :focus-visible)) {
-    --lit: 2;
-  }
-  .gauge:has([data-k='3']:is(:hover, :focus-visible)) {
-    --lit: 3;
-  }
-  .gauge:has([data-k='4']:is(:hover, :focus-visible)) {
-    --lit: 4;
-  }
-  .gauge:has([data-k='5']:is(:hover, :focus-visible)) {
-    --lit: 5;
-  }
-  :global(html.js) .gauge:not(.in) .g-ring {
-    transform: scale(0.55);
-    opacity: 0;
-  }
-  :global(html.js) .gauge:not(.in) .g-pins li {
-    opacity: 0;
-    translate: -10px 0;
-  }
-  @media (min-width: 1040px) {
-    .gauge {
-      display: block;
-      position: absolute;
-      right: calc(var(--gutter) + 3%);
-      top: 50%;
-      width: min(500px, 36vw);
-      aspect-ratio: 1;
-      translate: 0 -50%;
-    }
-    :global(.price-head .ph-sky) {
-      display: none;
-    }
-    :global(.price-head.page-head) {
-      padding-bottom: clamp(96px, 9vw, 140px);
-    }
-    :global(html[lang] .price-head.page-head .ph-inner > h1),
-    :global(html[lang] .price-head.page-head .ph-inner > .lede) {
-      max-width: min(56%, 36em);
-    }
-    :global(html[lang='zh'] .price-head.page-head .ph-inner > h1) {
-      font-size: clamp(2.5rem, 1.6rem + 2.9vw, 4.4rem);
-    }
-    :global(html[lang='en'] .price-head.page-head .ph-inner > h1) {
-      font-size: clamp(2.7rem, 1.5rem + 3vw, 4.5rem);
-    }
-    .bill {
-      max-width: 56%;
-    }
-  }
-
+  @media(max-width:980px){.tide-prices{display:none}}
   /* ── plans ──────────────────────────────────────── */
   .plans-sec {
     padding-top: clamp(56px, 6vw, 92px);

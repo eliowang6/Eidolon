@@ -1,9 +1,10 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/coast.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import SupportChatWidget from '../components/SupportChatWidget.astro';
+
 import { SITE } from '../config/site';
 import { localizePath, pr, t, type Lang } from '../i18n';
 
@@ -89,7 +90,7 @@ const structured = [organization, website, ...jsonLd];
 const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key, text]) => [key, pr(text)]));
 ---
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-Hans' : 'en'} data-companion="fea">
+<html lang={lang === 'zh' ? 'zh-Hans' : 'en'} data-companion="otter" data-page={path}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -97,12 +98,14 @@ const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        var c = null;
-        try { c = new URLSearchParams(location.search).get('c'); } catch (e) {}
-        if (c !== 'fea' && c !== 'ael') {
-          try { c = localStorage.getItem('sholarel_companion'); } catch (e) {}
-        }
-        d.dataset.companion = c === 'ael' ? 'ael' : 'fea';
+        var q = new URLSearchParams(location.search);
+        var c = q.get('companion') || q.get('c');
+        try {
+          if (!['otter','fea','ael'].includes(c)) c = sessionStorage.getItem('shore-preview');
+          if (sessionStorage.getItem('shore-light') === 'night') d.dataset.tide = 'night';
+        } catch (e) {}
+        if (location.hash === '#night') d.dataset.tide = 'night';
+        d.dataset.companion = ['fea','ael'].includes(c) ? c : 'otter';
         // If the page script is slow or blocked, never leave content invisible.
         setTimeout(function () {
           if (!d.classList.contains('reveal-ready')) d.classList.add('reveal-all');
@@ -172,11 +175,10 @@ const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key
 
     <aside class="whisper" id="whisper" hidden aria-live="polite">
       <span class="whisper-face" aria-hidden="true">
-        <img class="cf" src="/assets/art/fea-avatar.webp" alt="" width="44" height="44" />
-        <img class="ca" src="/assets/art/ael-avatar.webp" alt="" width="44" height="44" />
+        <img data-preview-avatar src="/assets/art/otter-avatar.webp" alt="" width="44" height="44" />
       </span>
       <div class="whisper-body">
-        <span class="whisper-who"><span class="cf">Fea</span><span class="ca">Ael</span></span>
+        <span class="whisper-who"><span data-preview-name>{copy.home.shore.otter.name}</span></span>
         <p class="whisper-text" data-whisper-text></p>
         <button type="button" class="whisper-quiet" data-whisper-quiet>{copy.whisper.quiet}</button>
       </div>
@@ -195,7 +197,9 @@ const whispers = Object.fromEntries(Object.entries(copy.whisper.lines).map(([key
       import '../scripts/site';
     </script>
 
-    {!disableSupportBubble && <SupportChatWidget lang={lang} mode="bubble" />}
+    {!disableSupportBubble && <a class="shore-help" href={localizePath(lang, '/support.html')} target="_blank" rel="noopener noreferrer" aria-label={copy.footer.liveSupport} title={copy.footer.liveSupport}>
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7c0 4.5-3.9 8.2-8.6 8.2a10 10 0 0 1-4-.9l-5 1.4 1.5-4.8A8.1 8.1 0 0 1 3.3 12a8.6 8.6 0 1 1 17.2-.3Z"/><path d="M8 10h8m-8 4h5"/></svg>
+    </a>}
 
     <style>
       main {

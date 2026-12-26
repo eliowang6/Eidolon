@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import TrustCharterPage from '../../components/pages/TrustCharterPage.astro';
+
+const lang = 'en' as const;
+---
+<Base
+  lang={lang}
+  path="/trust.html"
+  title="Sholarel Philosophy & Trust Charter — Transparent Memory & Clear Boundaries"
+  description="What Sholarel stands for and what we will never do: editable memory, zero private-chat training, zero guilt manipulation, explicit device permissions, and honest support hours."
+  keywords="Sholarel, Trust Charter, AI Privacy, Transparent Memory, SB 243"
+>
+  <TrustCharterPage lang={lang} />
+</Base>

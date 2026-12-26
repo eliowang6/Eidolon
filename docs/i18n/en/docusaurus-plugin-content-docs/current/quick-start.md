@@ -41,10 +41,11 @@ The desktop app offers the most complete experience, including floating window, 
 
 ## Step 2: Create an Account
 
-1. Select **Create account** on the sign-in screen.
-2. Enter a username, email address and password of at least 8 characters. Select **Continue**.
-3. Enter your preferred name, choose Fea or Ael and select your pronoun preference. You can leave the invitation code blank.
-4. Read the terms and privacy policy. If you agree, accept them and select **Enter Sholarel**.
+1. Preview a conversation on the web. Sign in or verify your email before sending. Sample messages stay out of your history.
+2. Read and accept the terms and privacy policy to request a code. Verifying a new address creates an account. Product emails and invitation codes are optional.
+3. Otter is the default for new accounts. Choose Fea, Ael or a custom companion in the preview. Signing in restores your existing companion.
+
+[Return to your account](https://web.sholarel.instarmony.com/?view=chat&mode=login&lang=en) with your email or choose username and password.
 
 :::info Where to get an invite code?
 The invite code is optional and only unlocks friend referrals or gift-card perks — leave it blank to register directly. Subscriptions and Chrono Dew never need a code.
@@ -54,36 +55,23 @@ To follow updates or connect with other users, visit our official [Xiaohongshu](
 
 ---
 
-## Step 3: Explore the Home Screen
+## Step 3. Find your way around
 
-After logging in, you'll see the **"Today"** home page — your daily starting point:
+| Tab | What you can do |
+| --- | --- |
+| **Today** | Check your day and shortcuts |
+| **Chat** | Ask questions and plan together |
+| **Life** | Write a journal entry, organize tasks or review your day |
+| **Us** | Find shared moments, appearance and settings |
 
-| Area | Description |
-|------|-------------|
-| **Character Model** | The 3D character in the center that reacts to conversations with expressions and animations |
-| **Daily Overview** | Shows your subscription tier, theme, message count, etc. |
-| **To-Do Items** | Active tasks at a glance |
-| **Mood Tracker** | Quick mood logging |
-| **Navigation Bar** | Bottom (mobile) or side (desktop) navigation buttons |
-
-### Navigation Guide
-
-| Nav Item | Function |
-|----------|----------|
-| **Today** | Daily home page with overview and shortcuts |
-| **Chat** | Conversation interface with AI |
-| **Theater** | Immersive interactive storytelling |
-| **Memory** | View shared memories with AI |
-| **Settings** | Personalization and configuration |
-
----
+Chat uses a profile picture. For a Windows desktop pet, [import your own model](./features/avatar.md). A portrait or an illustration does not include a desktop model.
 
 ## Step 4: Start Your First Conversation
 
 1. Click **"Enter Chat"** on the home page, or tap **"Chat"** in the navigation bar
 2. Type your message in the input box at the bottom
 3. Press Enter or click the send button
-4. AI will reply, and the character will react with expressions and animations
+4. Check Chat for the reply.
 
 ### After your first message
 
@@ -109,7 +97,7 @@ For detailed usage of each feature, check the corresponding chapter in the **"Fe
 ## Common Issues
 
 ### Character model not showing after launch?
-The model takes a moment to load. Please wait a few seconds. If it still doesn't appear, check your network connection.
+Chat starts with an avatar. In the Windows app, import your own VRM, Live2D or Bongo Cat model in appearance settings and turn on the desktop pet.
 
 ### AI not responding?
 - Make sure your network connection is working

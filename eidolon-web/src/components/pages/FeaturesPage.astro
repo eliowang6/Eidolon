@@ -3,6 +3,7 @@
  * Features: what the companion does today, chapter by chapter, each one shown
  * with a real screen — and, at the end, the things it will not do.
  */
+import Companions from '../Companions.astro';
 import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import PageHero from '../PageHero.astro';
@@ -18,8 +19,6 @@ const copy = t(lang);
 const f = copy.featuresPage;
 const p = (href: string) => localizePath(lang, href);
 const duo = ['fea', 'ael'] as const;
-const names = { fea: 'Fea', ael: 'Ael' } as const;
-const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
 ---
 
 <PageHero label={f.label} h1a={f.h1a} h1b={f.h1b} lede={f.lede} />
@@ -54,7 +53,8 @@ const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
         <p class="lede reveal" style="--i:2" set:html={pr(f.desktop.body)} />
       </div>
 
-      <div class="desk-stage reveal" data-whisper="desk">
+      <p class="small" style="text-align:center;margin-top:18px">{lang==='zh'?'以下为菲娅或艾尔的演示画面。桌边角色是插画，桌宠模型需自行导入。':'The examples feature Fea or Ael. The desktop figure is an illustration. Import your own model for a desktop pet.'}</p>
+      <div class="desk-stage reveal">
         <Screen class="desk-screen" shot="d-chat" pair alt={f.desktop.shotAlt} sizes="(max-width: 760px) 92vw, 880px" />
         <figure class="desk-art">
           {
@@ -251,48 +251,9 @@ const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
   </section>
 
   <!-- ── the two of them ────────────────────────────────────── -->
-  <section class="chap chap--alt" id="two" data-chap aria-labelledby="two-h">
-    <div class="container">
-      <div class="sec-head sec-head--center reveal">
-        <Eyebrow text={f.two.label} />
-        <h2 id="two-h"><Fragment set:html={prPlain(f.two.h2a)} /><br /><Fragment set:html={prPlain(f.two.h2b)} /></h2>
-        <p class="lede" set:html={pr(f.two.body)} />
-      </div>
-      <div class="duo">
-        {
-          duo.map((w, i) => (
-            <article class:list={['duo-card reveal', `duo-card--${w}`]} style={`--i:${i}`}>
-              <div class="duo-pic">
-                <img
-                  src={`/assets/art/${w}-portrait.webp`}
-                  width="720"
-                  height="900"
-                  alt={f.two[w].alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="duo-copy">
-                <h3 class="duo-name" lang="en">
-                  {names[w]}
-                </h3>
-                <p class="duo-tag">{f.two[w].tag}</p>
-                <p class="duo-d">{f.two[w].d}</p>
-                <button type="button" class="btn btn-ghost btn-sm duo-btn" data-companion-set={w} aria-pressed="false">
-                  <span class="duo-check" aria-hidden="true"></span>
-                  {walkWith[w]}
-                </button>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-      <p class="duo-hint small reveal">{f.two.hint}</p>
-    </div>
-  </section>
+  <section class="chap chap--alt" id="two" data-chap><Companions lang={lang} /></section>
 
-  <!-- ── and more ───────────────────────────────────────────── -->
-  <section class="chap" id="more" data-chap aria-labelledby="more-h">
+<section class="chap" id="more" data-chap aria-labelledby="more-h">
     <div class="container">
       <div class="sec-head reveal">
         <Eyebrow text={f.more.label} />
@@ -398,7 +359,7 @@ const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
     scrollbar-width: none;
     padding: 5px;
     border-radius: var(--r-full);
-    background: color-mix(in srgb, #fbfaff 86%, transparent);
+    background: color-mix(in srgb, var(--card) 95%, transparent);
     border: 1px solid rgba(27, 30, 58, 0.08);
     box-shadow: 0 20px 44px -26px rgba(14, 17, 49, 0.55);
     backdrop-filter: blur(18px) saturate(1.3);
@@ -802,119 +763,6 @@ const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
     filter: drop-shadow(0 26px 40px rgba(27, 30, 58, 0.22));
   }
 
-  /* ── the two of them ────────────────────────────── */
-  .duo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(16px, 2.6vw, 32px);
-  }
-  .duo-card {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    overflow: hidden;
-    border-radius: var(--r-lg);
-    background: var(--card);
-    border: 1px solid var(--line);
-    box-shadow: var(--sh-1);
-  }
-  .duo-pic {
-    background: var(--fea-wash);
-  }
-  .duo-card--ael .duo-pic {
-    background: var(--ael-wash);
-  }
-  .duo-pic img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 100%;
-    object-fit: cover;
-    object-position: 50% 8%;
-    mix-blend-mode: multiply;
-  }
-  .duo-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding: clamp(24px, 3vw, 36px) clamp(22px, 2.6vw, 32px);
-  }
-  .duo-name {
-    font-family: var(--f-latin-display);
-    font-size: clamp(2.4rem, 1.9rem + 1.4vw, 3.2rem);
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: var(--fea-ink);
-  }
-  .duo-card--ael .duo-name {
-    color: var(--ael-ink);
-  }
-  .duo-tag {
-    margin: 14px 0 12px;
-    padding: 4px 12px;
-    border-radius: 10px;
-    line-height: 1.5;
-    background: var(--fea-wash);
-    color: var(--fea-ink);
-    font-size: 13px;
-    font-weight: 600;
-  }
-  .duo-card--ael .duo-tag {
-    background: var(--ael-wash);
-    color: var(--ael-ink);
-  }
-  .duo-d {
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--ink-2);
-  }
-  .duo-btn {
-    margin-top: auto;
-    translate: 0 14px;
-  }
-  .duo-check {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    border: 1.5px solid currentColor;
-    opacity: 0.5;
-  }
-  .duo-btn.is-on {
-    background: var(--night);
-    color: var(--night-text);
-    border-color: var(--night);
-  }
-  .duo-btn.is-on .duo-check {
-    border-color: var(--mint);
-    background: var(--mint);
-    opacity: 1;
-  }
-  .duo-hint {
-    margin-top: 28px;
-    text-align: center;
-  }
-  @media (max-width: 1100px) {
-    .duo {
-      grid-template-columns: 1fr;
-      max-width: 680px;
-      margin-inline: auto;
-    }
-  }
-  @media (max-width: 560px) {
-    .duo-card {
-      grid-template-columns: 1fr;
-    }
-    .duo-pic img {
-      aspect-ratio: 1 / 0.92;
-      height: auto;
-    }
-    .duo-btn {
-      margin-top: 22px;
-      translate: none;
-    }
-  }
-
   /* ── and more ───────────────────────────────────── */
   .more-grid {
     display: grid;
@@ -1009,4 +857,6 @@ const walkWith = { fea: copy.nav.withFea, ael: copy.nav.withAel } as const;
       display: none;
     }
   }
+  .toc-in{border:1px solid var(--line-2)}
+  .toc a.on{color:var(--pearl);background:var(--ink)}
 </style>

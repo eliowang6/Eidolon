@@ -9,7 +9,7 @@ import CtaBand from '../CtaBand.astro';
 import Eyebrow from '../Eyebrow.astro';
 import Faq from '../Faq.astro';
 import PageHero from '../PageHero.astro';
-import Release from '../Release.astro';
+
 import { SITE } from '../../config/site';
 import { localizePath, pr, prPlain, t, type Lang } from '../../i18n';
 import changelogSource from '../../data/changelog.json';
@@ -90,7 +90,7 @@ const spanDates =
 ---
 
 <PageHero class="log-head" label={cl.label} h1a={cl.h1a} h1b={cl.h1b} lede={cl.lede}>
-  <aside class="span reveal" style="--i:3" aria-label={`${cl.spanLabel}: ${spanFrom} → ${spanTo}, ${spanDates}`}>
+  <aside class="span band-night reveal" style="--i:3" aria-label={`${cl.spanLabel}: ${spanFrom} → ${spanTo}, ${spanDates}`}>
     <p class="span-top">
       <span>{cl.spanLabel}</span>
       <span class="span-dates" data-cl-span-dates>{spanDates}</span>
@@ -116,7 +116,7 @@ const spanDates =
     </div>
     <p class="span-live">
       <span class="live" aria-hidden="true"></span>
-      <Release label={cl.latestLabel} fallback={`${cl.latestLabel} ${spanTo}`} />
+      <span>{cl.latestLabel} <span data-cl-current>{spanTo} · {days[0]?.iso}</span></span>
       <span class="span-total" data-cl-total data-cl-count-tpl={cl.count} data-cl-base-total={String(total)}>
         {cl.count.replace('{n}', String(total))}
       </span>
@@ -579,6 +579,8 @@ const spanDates =
       position: static;
     }
   }
+  .span .span-top,.span .span-live,.span .cad-d {color:var(--night-dim)}
+  @media(min-width:1040px){:global(html .log-head .ph-inner){min-height:340px;display:flex;flex-direction:column;justify-content:center}.log-head .span{top:50%}}
 </style>
 
 <script>
@@ -720,8 +722,14 @@ const spanDates =
 
         // Refresh masthead latest version & count.
         const spanToEl = document.querySelector<HTMLElement>('[data-cl-span-to]');
-        if (spanToEl && payload.latest_version) {
-          spanToEl.textContent = String(payload.latest_version);
+        const newest = byDay.get(newestIso)?.[0]?.v;
+        if (spanToEl && newest) {
+          spanToEl.textContent = newest;
+          const summary = document.querySelector<HTMLElement>('[data-cl-current]');
+          if (summary) summary.textContent = newest + ' · ' + newestIso;
+          const dates = document.querySelector<HTMLElement>('[data-cl-span-dates]');
+          if (dates) dates.textContent = (dates.textContent || '').split(' → ')[0] + ' → ' + fmtDate(newestIso);
+          spanToEl.closest('aside')?.removeAttribute('aria-label');
         }
         const totalEl = document.querySelector<HTMLElement>('[data-cl-total]');
         if (totalEl) {

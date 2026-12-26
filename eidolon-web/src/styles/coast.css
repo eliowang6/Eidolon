@@ -1,0 +1,90 @@
+/* Common controls and navigation. The artwork and the rest of the page share one tide. */
+html ::selection{background:#c4ece3;color:#132e40}
+html{scroll-padding-top:88px;--paper:var(--card)}
+html .btn{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:680px){
+  html #site-nav .drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:8px;margin:20px 0}
+  html[lang] #site-nav .drawer-links a{font-size:18px;align-content:center;border-bottom:1px solid var(--night-line);min-height:52px;line-height:1.4}
+  html #site-nav .drawer-foot{margin-top:12px}
+  html #site-nav .drawer-actions{gap:10px}
+  html #site-nav .drawer-actions .btn{font-size:14px;padding-inline:16px}
+}
+@media(max-width:380px){html[lang] #site-nav .drawer-links a{font-size:16px}}
+
+body .btn-ink, body .btn-holo, html #site-nav .nav-cta {
+  background:var(--ink);color:var(--pearl);box-shadow:none
+}
+body .btn-ink:after{display:none}
+html[data-tide="night"] body .btn-ink,html[data-tide="night"] body .btn-holo,body .band-night .btn-ink,body .band-night .btn-holo{background:#ade9db;color:#10333f}
+html #site-nav .nav-in {color:var(--ink)}
+html #site-nav.scrolled .nav-in{background:color-mix(in srgb,var(--pearl) 94%,transparent);border-color:var(--line)}
+html #site-nav .drawer{background:var(--night);overflow:auto;overscroll-behavior:contain}
+html #site-nav .drawer-resume{color:#a6eadb;border-color:var(--night-line)}
+html #site-nav .drawer-top{flex-shrink:0}
+html #site-nav .drawer-links{flex-shrink:0}
+html #site-nav .drawer-actions .btn-holo{background:#bfe9df;color:#142f40}
+html #site-nav .links a[aria-current="page"]{color:var(--accent-ink)}
+html[data-page="/dew.html"] #site-nav:not(.scrolled) .nav-in{color:var(--night-text)}
+.shore-help{position:fixed;z-index:45;bottom:calc(18px + env(safe-area-inset-bottom));right:18px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#116962;box-shadow:0 6px 18px #16333829;border:1px solid #fff6}
+.shore-help:hover{background:#0a4b4b}
+html .band-night.stars,html .footer,html .foot{background-color:var(--night);background-image:none}
+html .cta.band-night{background:radial-gradient(ellipse at 50% 140%,#216664,transparent 67%),var(--night)}
+html .cta .cta-glow,.inv .inv-glow{display:none}
+html .section{padding-block:clamp(50px,6vw,94px)}
+html .page-head .lede{color:var(--ink-2);text-wrap:pretty}
+html .page-head h1,html h2{text-wrap:balance;overflow-wrap:anywhere}
+html .page-head .ph-inner>h1{font-size:clamp(36px,4.45vw,68px);letter-spacing:-.035em;line-height:1.25;margin:14px 0 19px}
+html .page-head .ph-inner>h1 em{color:var(--accent-ink);background:none;-webkit-text-fill-color:currentColor}
+html .page-head .ph-inner>h1 em:after{background:var(--coral)}
+html .page-head .ph-inner .eyebrow{color:var(--accent-ink)}
+html .cta h2 em,.band-night .eyebrow{color:#8cdece}
+html .page-head .breadcrumb, html .page-head .crumbs{color:var(--ink-2)}
+html .page-head .breadcrumb a, html .page-head .crumbs a{color:inherit}
+html #site-nav .links{gap:clamp(12px,1.5vw,24px)}
+html .page-head .ph-inner>h1,html .page-head .ph-inner>.lede{max-width:60%}
+html .page-head.page-head--center .ph-inner>h1{max-width:100%}
+html .page-head .ph-inner>.lede{max-width:min(58%,35em)}
+html .page-head .ph-inner>.lede:empty{display:none}
+html .page-head .ph-inner .btn-ghost{color:var(--ink);border-color:var(--line-2)}
+html .page-head .ph-inner .bill li{color:var(--ink-2);border-color:var(--line-2)}
+html .page-head .span,html .page-head .plat{background:var(--card);border:1px solid var(--line-2);box-shadow:var(--sh-1);color:var(--ink)}
+html .page-head .plat :is(.plat-title,.plat-desc,.plat-req,.plat-meta,.plat-note,.plat-badge,.plat-backup),html .page-head .span :is(.span-dates,.span-total,.sv){color:var(--ink-2)}
+html .page-head .plat--web{background:var(--pearl-2)}
+html .page-head .plat h2{color:var(--ink)}
+html .page-head .plat .btn-ink, html .page-head .plat .btn-holo{background:#126861;color:white}
+html .page-head .plat .btn-ghost{color:var(--accent-ink);border-color:var(--line-2)}
+html .page-head .span .sv--to{color:var(--accent-ink);background:none;-webkit-text-fill-color:currentColor}
+html .page-head .log-head .span,html .page-head .span{background:var(--night);color:var(--night-text)}
+html .page-head .span :is(.sv,.span-dates,.span-total){color:var(--night-dim)}
+html .page-head .span .sv--to{color:#a3e1d5}
+html .band-pearl{background:var(--pearl-2)}
+@media(max-width:980px){
+  html[lang] .page-head .ph-inner>h1,html[lang] .page-head .ph-inner>.lede{max-width:100%}
+  html[lang] .page-head .ph-inner>h1{font-size:clamp(31px,6.8vw,49px)}
+}
+@media(max-width:600px){
+  .shore-help{width:42px;height:42px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .shore-help svg{width:21px}
+  html .section{padding-block:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-round]:not([hidden]),[data-story]:not([hidden]),[data-visual]:not([hidden]){
+    animation:shore-in .34s var(--ease) both
+  }
+  @keyframes shore-in{from{opacity:.25;transform:translateY(6px)}}
+}
+
+html .page-head .breadcrumb {margin-top:24px;color:var(--ink-3)}
+html .page-head .breadcrumb :is(a,.current,.sep){color:var(--ink-2)}
+html .page-head .breadcrumb a:hover{text-decoration:underline}
+html .page-head .ph-inner:has(.coast-print)>:is(.lede,h1,.case-index){max-width:56%}
+html .page-head .ph-inner:has(.coast-print){min-height:294px}
+html .page-head .ph-inner:has(.coast-print) .entry-note{max-width:52%}
+html .page-head .ph-inner:has(.coast-print) .entry-actions{max-width:57%}
+html .page-head .ph-inner:has(.coast-print) .entry-actions .btn{font-size:16px;padding-inline:20px}
+html .page-head .ph-inner:has(.coast-print) .entry-actions{gap:10px}
+html .page-head .span .span-top,html .page-head .span .span-live,html .page-head .span .cad-d{color:var(--night-dim)}
+@media(max-width:980px){
+ html .page-head .ph-inner:has(.coast-print){min-height:0}
+ html .page-head .ph-inner:has(.coast-print)>:is(.lede,h1,.case-index,.entry-actions,.entry-note){max-width:100%}
+}

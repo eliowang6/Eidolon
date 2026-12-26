@@ -1,0 +1,49 @@
+---
+import { SITE } from '../config/site';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const shore=t(lang).home.shore;
+const team = [
+  ['otter','Otter',zh?'好奇的搭档':'Curious teammate',zh?'「先把我当成第 13 位同学吧。」遇到难题，先和你试一小步。':'“Think of me as student number 13.” Otter finds a playful first step.'],
+  ['fea','Fea',zh?'手账知己':'Thoughtful listener',zh?'「哪句话你到现在还记得？」菲娅喜欢听细节，也爱把日常写进手账。':'“Which words stayed with you?” Fea notices details and loves journaling.'],
+  ['ael','Ael',zh?'敏锐管家':'Practical planner',zh?'「先说决定，再补证据。」艾尔善于理清优先级，帮你把计划拆成小事。':'“Start with the decision.” Ael sorts priorities and breaks plans into steps.']
+] as const;
+---
+<div class="container cast">
+  <h2>{zh?'想先认识谁？':'Who would you like to meet?'}</h2>
+  <p>{zh?'新账号默认从小海獭开始。也可以选择菲娅、艾尔，或在应用里自定义一位伙伴。':'New accounts start with Otter. Choose Fea, Ael or create your own companion in the app.'}</p>
+  <div class="cast-list" role="group" aria-label={shore.demo}>
+    {team.map(([id,name,tag,desc])=>
+      <button type="button" data-companion-set={id} aria-pressed={id==='otter'?'true':'false'}>
+        <img width="82" height="82" loading="lazy" alt="" src={'/assets/art/'+id+'-avatar.webp'}/>
+        <span class="names">{shore[id].name}{zh && <i>{name}</i>}</span>
+        <span class="tagline">{tag}</span>
+        <span class="detail">{desc}</span>
+        <span class="chosen">{zh?'正在预览':'Selected'}</span>
+        <span class="select">{zh?'切换预览':'Preview'} →</span>
+      </button>)}
+  </div>
+  <a class="btn btn-ink" data-shore-chat href={SITE.webApp+'/?view=chat&shore=interview&companion=otter'}>
+    {zh?'和':'Meet '}<span data-preview-name>{shore.otter.name}</span>{zh?'聊聊':''} ↗
+  </a>
+  <p class="caption">{zh?'这里只切换预览。已有账号沿用自己的伙伴。在应用内换预设会保留聊天和记忆。':'Preview only. Signing in restores your companion. Changing presets in the app keeps your chat and memories.'}</p>
+</div>
+<style>
+  .cast{text-align:center}.cast p{color:var(--ink-2);margin-top:16px}
+  .cast-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 28px;gap:24px}
+  button{display:flex;flex-direction:column;align-items:center;gap:10px;border-top:1px solid var(--line-2);padding:28px 16px}
+  button:hover,button[aria-pressed=true]{border-color:var(--accent-ink);background:linear-gradient(var(--accent-wash),transparent)}
+  .names{font:700 26px var(--f-display)}i{font-size:18px;font-weight:400;margin-left:10px;color:var(--ink-2)}
+  .tagline,.chosen,.select{color:var(--accent-ink);font-size:14px}.chosen,.select{margin-top:auto;padding-top:10px;font-weight:600}
+  .detail{color:var(--ink-2);max-width:19em;line-height:1.8}
+  [aria-pressed=true] .select,[aria-pressed=false] .chosen{display:none}
+  img{border-radius:50%;margin-bottom:8px}.cast .btn{gap:2px}.caption{font-size:13px}
+  @media(max-width:740px){
+    .cast-list{grid-template-columns:1fr;gap:0;margin-top:24px}
+    button{display:grid;grid-template-columns:60px 1fr auto;gap:4px 10px;text-align:left;padding:18px 10px}
+    img{width:56px;grid-row:1/3}.detail{grid-column:1/-1;font-size:15px;max-width:none}.tagline{grid-column:2}
+    .chosen,.select{grid-column:3;grid-row:1/3;margin:0;padding:0;font-size:13px}.names{font-size:20px}
+  }
+</style>

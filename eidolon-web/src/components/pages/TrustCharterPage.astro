@@ -1,0 +1,238 @@
+---
+/**
+ * Sholarel Philosophy & Trust Charter (/trust.html & /en/trust.html)
+ * Concise, Archival Cotton editorial charter stating what Sholarel stands for,
+ * what we will never do, how memory/permissions/autonomy are bounded, and our
+ * honest human support hours (strictly aligned with docs/company/06-customer-service.md).
+ */
+import CtaBand from '../CtaBand.astro';
+import Eyebrow from '../Eyebrow.astro';
+import PageHero from '../PageHero.astro';
+import { localizePath, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const p = (href: string) => localizePath(lang, href);
+
+const commitments = isEn
+  ? [
+      {
+        title: 'Transparent, Editable Memory',
+        body: 'Everything Sholarel remembers lives in structured, readable layers. You can inspect, edit, correct, or permanently delete any memory entry or reality constraint at any time — no opaque shadow profile.',
+      },
+      {
+        title: 'Never Trained on Your Private Chats',
+        body: 'Your private conversations, journals, uploaded files, and inbound mailbox letters are never sold, never used for ad targeting, and never used to train foundation models without explicit consent.',
+      },
+      {
+        title: 'Zero Guilt, Zero Manipulation',
+        body: 'Stepping away for a day or a month never triggers guilt-tripping, loneliness scripts, streak penalties, or emotional coercion. Presence should feel calm, never demanding.',
+      },
+      {
+        title: 'Nothing Seen Until You Say Yes',
+        body: 'Screen assistance, desktop automation, camera, and external channels stay off by default. Every permission is explicit, scoped, revocable in one tap, and paired with an immediate stop guardrail.',
+      },
+      {
+        title: 'Honest AI Identity & Regulatory Alignment',
+        body: 'Sholarel is clearly presented as an AI companion — never a substitute for medical or psychological care, with crisis redirection and alignment with China’s Anthropomorphic AI Measures (2026) and California SB 243.',
+      },
+      {
+        title: 'Bounded Proactive Help You Control',
+        body: 'Scheduled letters, rhythm check-ins, and background research run within frequencies, focus topics, and lightweight budget caps that you set — and can pause or cancel anytime.',
+      },
+    ]
+  : [
+      {
+        title: '透明可改删的记忆（MemResonance）',
+        body: '伙伴记住的每一条事实、生活阶段、现实约束与文件保存意图，都以清晰可读的方式向你敞开。你可以随时查看、修正或彻底删除，绝不做黑盒用户画像。',
+      },
+      {
+        title: '私密对话绝不用于广告或模型训练',
+        body: '你的聊天记录、私密手账、上传附件与海边信箱来信只为你自己服务——永不出售、永不用于广告定向，未经明确授权绝不用于任何大模型训练。',
+      },
+      {
+        title: '绝不制造缺席愧疚与断签焦虑',
+        body: '忙碌、沉默或离开几天都不会触发责怪、卖惨、好感扣分或断签惩罚。真正长久的陪伴，是回来时自然接上，而不是绑架你的注意力。',
+      },
+      {
+        title: '你点头前，TA 什么都不看',
+        body: '桌面协助、浏览器自动化、屏幕或相机感知默认全部关闭；所有权限按场景显式申请、可随时一键撤回，并配有硬性急停护栏。',
+      },
+      {
+        title: '清晰 AI 身份与高标准合规对齐',
+        body: '始终坦诚 AI 身份，不做心理或医疗诊断替代，具备危机信号温和转介；严格对齐中国《人工智能拟人化互动服务管理暂行办法》与美国加州 SB 243 规范。',
+      },
+      {
+        title: '有边界、可喊停的主动协助',
+        body: '定时来信与约定异步调研严格遵循你设定的时段、关注重点与轻量预算上限；桌面端在线优先走本地 Agent，离线自动降级为服务端轻量联网来信，随时可暂停。',
+      },
+    ];
+
+const contrastRows = isEn
+  ? [
+      ['Product Role', 'One trusted companion bridging warm conversation and real everyday tasks', 'Pure fantasy roleplay that forgets real life, or cold enterprise formware'],
+      ['Memory Model', 'Visible, editable, time-layered notes & reality constraints', 'Hidden black-box embeddings you cannot inspect or fix'],
+      ['Proactive Rhythm', 'User-agreed focus slots, quiet hours, and one-tap pause', 'Random nagging, guilt notifications, or unbudgeted background burn'],
+      ['Data & Privacy', 'Official support channels, isolated storage, full deletion & export', 'Informal personal-chat handling of private account matters'],
+    ]
+  : [
+      ['产品定位', '处于生产力与陪伴之间的同一位可信任伙伴：聊得来，也真能搭手把事办了', '脱离现实的纯虚构剧本，或强迫填表的冰冷效率表单'],
+      ['记忆机制', '分层次展示、可看可改可删，明确区分事实、偏好与推断', '无法查看、错了也改不掉的黑盒记忆'],
+      ['主动关怀', '按你约定的时段、关注重点与预算边界运转，支持跨零点安静时段', '随机刷屏查岗、缺席卖惨，或未告知就后台空烧额度'],
+      ['支持与隐私', '专业官方支持渠道、独立权限隔离、随时可导出与注销清理', '用私人关系模糊账户与隐私处理边界'],
+    ];
+---
+
+<PageHero
+  class="trust-head"
+  label={isEn ? 'PHILOSOPHY & TRUST CHARTER' : '理念与信任公约'}
+  h1a={isEn ? 'What we stand for,' : '我们坚持什么，'}
+  h1b={isEn ? 'and what we will never do.' : '以及绝不做什么。'}
+  lede={
+    isEn
+      ? 'An AI companion earns long-term trust through clear boundaries, editable memory, and honest expectations — not hype.'
+      : '一位能陪你很久的个人 AI 伙伴，靠的不是夸张口号，而是清晰透明的边界、由你掌控的记忆，以及坦诚克制的承诺。'
+  }
+/>
+
+<section class="section" aria-labelledby="charter-commitments-h">
+  <div class="container">
+    <div class="sec-head reveal">
+      <Eyebrow text={isEn ? 'SIX CORE COMMITMENTS' : '六条不可动摇的底线'} />
+      <h2 id="charter-commitments-h">
+        {isEn ? 'Built for real life, kept under your control.' : '扎根真实生活，把决定权留给你。'}
+      </h2>
+    </div>
+    <ul class="charter-grid">
+      {commitments.map((item) => (
+        <li class="charter-card reveal">
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--paper2" aria-labelledby="charter-contrast-h">
+  <div class="container">
+    <div class="sec-head reveal">
+      <Eyebrow text={isEn ? 'OUR STANCE' : '产品立场对照'} />
+      <h2 id="charter-contrast-h">
+        {isEn ? 'How Sholarel draws the line' : 'Sholarel 如何划清边界'}
+      </h2>
+    </div>
+    <div class="ledger reveal">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{isEn ? 'Dimension' : '维度'}</th>
+            <th scope="col">{isEn ? 'What Sholarel insists on' : '我们坚持的做法'}</th>
+            <th scope="col">{isEn ? 'What we explicitly refuse' : '我们明确拒绝的做法'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {contrastRows.map(([dim, yes, no]) => (
+            <tr>
+              <th scope="row">{dim}</th>
+              <td>{yes}</td>
+              <td>{no}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="charter-support-h">
+  <div class="container">
+    <div class="sec-head reveal">
+      <Eyebrow text={isEn ? 'HONEST SUPPORT CADENCE' : '坦诚的支持与响应节奏'} />
+      <h2 id="charter-support-h">
+        {isEn ? 'Clear channels, no inflated promises.' : '真实可核查的渠道，不虚标做不到的时效。'}
+      </h2>
+      <p class="lede">
+        {isEn
+          ? 'Sholarel is crafted by an independent AI lab (Instarmony AI Lab) and is continuously evolving. Rather than making unrealistic 24/7 human SLA promises, we publish our exact support rhythm:'
+          : 'Sholarel 由独立创新实验室 Instarmony AI Lab 持续打磨。与其虚标做不到的 24 小时全天候人工承诺，我们更愿意把真实的服务节奏摊开说明：'}
+      </p>
+    </div>
+    <div class="charter-sla-box reveal">
+      <ul>
+        <li>
+          <strong>{isEn ? 'Human Support Hours' : '人工服务时段'}：</strong>
+          {isEn
+            ? 'Daily 10:00–21:00 (UTC+8). Messages submitted overnight are automatically logged into our ticket queue and handled starting the next service window.'
+            : '每日 10:00–21:00（北京时间 UTC+8）。夜间提交的问题会自动建单留档，次日服务时段起依次处理，夜间不做人工实时回复承诺。'}
+        </li>
+        <li>
+          <strong>{isEn ? 'Reference Response Cadence' : '宽松参考响应节奏'}：</strong>
+          {isEn
+            ? 'Billing, login, and severe bugs are prioritized first during service hours; routine feedback and feature suggestions are typically answered within 1–2 business days.'
+            : '账单异常、登录故障与影响使用的严重问题在服务时段内优先排查；常规咨询与产品建议一般会在 1–2 个工作日内回复。'}
+        </li>
+        <li>
+          <strong>{isEn ? 'Official Channels' : '官方受理入口'}：</strong>
+          {isEn ? 'In-app Help & Support tickets, ' : '应用内「帮助与支持」工单、'}
+          <a href="mailto:support@instarmony.com">support@instarmony.com</a>
+          {isEn ? ', Privacy inquiries at ' : '，隐私与删除请求可致信 '}
+          <a href="mailto:privacy@instarmony.com">privacy@instarmony.com</a>
+          {isEn ? ', and detailed permission ledger on ' : '；完整权限清单与加密细节见 '}
+          <a href={p('/how-it-works.html')}>{isEn ? 'Privacy & Consent' : '隐私与权限说明'}</a>。
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<CtaBand
+  lang={lang}
+  h2={isEn ? 'Meet a companion built on clear boundaries.' : '认识一位边界清晰、长久懂你的伙伴。'}
+  lede={isEn ? 'Start on Windows, Android, or right in your browser.' : '支持 Windows、Android 与免安装网页端，随时开始第一段对话。'}
+/>
+
+<style>
+  .charter-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .charter-card {
+    background: var(--paper, #fbf9f4);
+    border: 1px solid var(--line, rgba(55, 91, 75, 0.14));
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .charter-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.12rem;
+    line-height: 1.4;
+  }
+  .charter-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.72;
+    color: var(--ink2, #4d5b54);
+  }
+  .charter-sla-box {
+    background: var(--paper2, #f4f1ea);
+    border: 1px solid var(--line, rgba(55, 91, 75, 0.16));
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+  }
+  .charter-sla-box ul {
+    margin: 0;
+    padding-inline-start: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    line-height: 1.75;
+  }
+</style>

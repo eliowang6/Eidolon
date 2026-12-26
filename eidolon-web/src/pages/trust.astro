@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import TrustCharterPage from '../components/pages/TrustCharterPage.astro';
+
+const lang = 'zh' as const;
+---
+<Base
+  lang={lang}
+  path="/trust.html"
+  title="Sholarel 理念与信任公约 — 透明记忆、权限边界与服务节奏"
+  description="我们坚持什么，以及绝不做什么：透明可改删的长期记忆、不拿私密对话训练模型、零缺席愧疚、显式授权护栏与坦诚支持节奏。"
+  keywords="Sholarel, 理念与信任公约, 隐私保护, 透明记忆, 拟人化AI合规"
+>
+  <TrustCharterPage lang={lang} />
+</Base>

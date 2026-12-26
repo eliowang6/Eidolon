@@ -5,7 +5,6 @@
  */
 import Breadcrumb from '../Breadcrumb.astro';
 import CtaBand from '../CtaBand.astro';
-import Eyebrow from '../Eyebrow.astro';
 import PageHero from '../PageHero.astro';
 import { SITE } from '../../config/site';
 import { localizeDocsPath, localizePath, pr, t, type Lang } from '../../i18n';
@@ -75,7 +74,7 @@ const breadcrumbs = [
 ---
 
 <PageHero label={article.categoryLabel} h1a={article.title}>
-  <Breadcrumb items={breadcrumbs} tone="night" class="art-crumb" />
+  <Breadcrumb items={breadcrumbs} tone="pearl" class="art-crumb" />
 </PageHero>
 
 <div class="art-body">
@@ -157,7 +156,7 @@ const breadcrumbs = [
           </ul>
           <div class="art-cta-row">
             <a class="btn btn-holo" href={pUrl('/download.html')}>{copy.common.ctaDownload}</a>
-            <a class="btn btn-ghost" href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener">{lang === 'zh' ? '免安装网页端尝鲜' : 'Try Sholarel Lite on Web'} ↗</a>
+            <a class="btn btn-ghost" data-preview-chat href={lang === 'en' ? `${SITE.webApp}/?lang=en` : SITE.webApp} target="_blank" rel="noopener">{lang === 'zh' ? '免安装网页端尝鲜' : 'Try Sholarel Lite on Web'} ↗</a>
             <a class="btn btn-ghost" href={pUrl('/pricing.html')}>{copy.nav.pricing} →</a>
           </div>
         </section>
@@ -226,7 +225,7 @@ const breadcrumbs = [
           </a>
           <a class="link-card" href={pUrl('/faq.html')}>
             <span class="lc-tag">{copy.nav.faq}</span>
-            <span class="lc-title">{lang === 'zh' ? '关于隐私保护、Fea 与 Ael 区别的常见解答' : 'Answers on privacy, Fea vs. Ael, and free tier'} →</span>
+            <span class="lc-title">{lang === 'zh' ? '查看隐私、伙伴与订阅常见问题' : 'Questions about privacy, companions and plans'} →</span>
           </a>
         </div>
       </div>

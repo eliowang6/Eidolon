@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import InvestorsPage from '../components/pages/InvestorsPage.astro';
+
+const lang = 'zh' as const;
+---
+<Base lang={lang} path="/investors.html" title="投资与合作 · Sholarel" description="观看 Sholarel 网页版实录，了解个人 AI 伙伴的使用场景、商业模式与合作方式。">
+  <InvestorsPage lang={lang} />
+</Base>

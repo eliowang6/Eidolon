@@ -1,0 +1,102 @@
+---
+import { SITE } from '../../config/site';
+import { localizePath, type Lang } from '../../i18n';
+import Coastline from '../Coastline.astro';
+interface Props {lang:Lang}
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const p=(slug:string)=>localizePath(lang,slug);
+const contact='mailto:'+SITE.contactEmail+'?subject='+encodeURIComponent(zh?'Sholarel 产品演示与投资交流':'Sholarel demo and investor inquiry');
+const chapters = zh ? [
+  [0,'练一句面试开场白','同一段经历，三种追问方式。'],
+  [16,'从示例走到自己的问题','编辑草稿，查看发送前的验证步骤。'],
+  [34,'打开生活里的清单','查看当天计划和回顾界面。'],
+  [47,'找到记忆管理入口','在「我们」查看伙伴与记忆入口，再回到聊天。']
+] as const : [
+  [0,'Practice an interview','One situation, three ways to follow up.'],
+  [16,'Write your own question','Edit a draft and see the verification step before sending.'],
+  [34,'Check today’s list','Explore the planner and daily review in Life.'],
+  [47,'Find memory controls','Visit Us to find memory settings, then return to Chat.']
+] as const;
+const facts = zh ? [
+  ['现在能用到什么？','产品已开放公测。可以先在浏览器里看示例，也可以下载 Windows 或 Android 客户端。桌面工具需在支持的设备上授权。下面的更新记录列出了每次发布的具体变化。','查看发布记录','changelog'],
+  ['谁会在明天回来？','准备面试的人，今天想练一句话，明天要跟进材料，之后还可能想复盘。我们关注的是，同一个人会不会带着下一件事，回来找熟悉的伙伴。','看看日常场景','use-cases'],
+  ['团队做了什么？','Instarmony 围绕伙伴身份、可查改记忆、从聊天到清单的操作和跨端体验开发产品。语言模型、语音、云基础设施和支付服务由相应供应商提供。','了解用户控制权','how-it-works'],
+  ['长期使用如何付费？','按 31 天订阅，按需加购溯时星露。交流时可以进一步讨论不同体验政策下，新用户的实际使用、续费和服务成本，以及观察周期与样本限制。','查看订阅方案','pricing']
+] : [
+  ['What can I try today?', 'Sholarel is in public beta on Windows, Android and the web. Explore a sample in the browser or download the app. Desktop tools require a supported device and your permission.', 'Read the release notes','changelog'],
+  ['What brings someone back?','Today a job seeker wants to rehearse, tomorrow they need to send documents, later they want to reflect. We look for people who return to the same companion with a different need.','Everyday examples','use-cases'],
+  ['What does the team build?','Instarmony builds companion identity, editable memory, chat-to-task workflows and the experience across devices. External services provide models, voice, infrastructure and payments.','Explore user controls','how-it-works'],
+  ['How do customers pay?','Subscriptions run for 31 days, with optional Chrono Dew purchases. We welcome questions about repeat use, renewals and service costs by cohort, observation period and sample size.','See pricing','pricing']
+];
+---
+<section class="intro">
+  <div class="container split">
+    <div class="words">
+      <p class="label">Instarmony　/　{zh?'投资与合作':'Investors & partners'}</p>
+      <h1>{zh?'从一次面试练习，':'From one rehearsal'}<br/>{zh?'到明天的安排。':'to tomorrow’s plans.'}</h1>
+      <p class="lede">{zh?'Sholarel 是一位个人 AI 伙伴。用一分钟，看看聊天、日常安排和记忆如何放在同一个人的一天里。':'Sholarel is a personal AI companion. In one minute, see where conversation, daily plans and memory meet.'}</p>
+      <div class="chapters" aria-label={zh?'播放章节':'Video chapters'}>
+        {chapters.map(([time,label,desc])=><button type="button" data-seek={time}>
+          <span class="time">▷ 00:{String(time).padStart(2,'0')}</span><span><b>{label}</b><small>{desc}</small></span>
+        </button>)}
+      </div>
+      <a class="tlink" href={contact}>{zh?'预约产品演示':'Request a product demo'} ↗</a>
+    </div>
+    <figure>
+      <video controls playsinline preload="metadata" width="430" height="880" poster={'/assets/shore/'+lang+'-otter.jpg'} aria-label={zh?'一分钟访客界面实录':'One-minute guest walkthrough'}>
+        <source src={'/assets/shore/tour-'+lang+'.mp4'} type="video/mp4" />
+      </video>
+      <figcaption>{zh?'网页版访客实录 · 60 秒 · 演示数据，无声':'Web guest session · 60 seconds · Sample data · Silent'}</figcaption>
+    </figure>
+  </div>
+  <Coastline/>
+</section>
+<section class="container facts">
+  {facts.map(([title,body,action,path],i)=><article>
+    <h2><span>0{i+1}</span>{title}</h2><div><p>{body}</p><a class="tlink" href={p('/'+path+'.html')}>{action} →</a></div>
+  </article>)}
+  <article id="contact"><h2>{zh?'和团队聊聊。':'Talk to the team.'}</h2>
+    <div><p>{zh?'请简单介绍你的机构和想了解的产品场景。我们可以安排一次针对性的演示。':'Tell us about your organization and what you would like to see. We can walk you through a relevant example.'}</p>
+    <a class="btn btn-ink" href={contact}>{SITE.contactEmail} ↗</a></div>
+  </article>
+</section>
+<script>
+  const movie = document.querySelector('video')!;
+  const chapters = document.querySelectorAll<HTMLButtonElement>('[data-seek]');
+  chapters.forEach(b=>b.addEventListener('click',()=>{
+    movie.currentTime=Number(b.dataset.seek);
+    if (matchMedia('(max-width:820px)').matches) movie.scrollIntoView({block:'center'});
+    movie.play().catch(()=>movie.focus());
+  }));
+  movie.addEventListener('timeupdate',()=>{
+    chapters.forEach((b,i)=>b.setAttribute('aria-current',String(movie.currentTime>=Number(b.dataset.seek) && movie.currentTime<Number(chapters[i+1]?.dataset.seek ?? 61))));
+  });
+</script>
+<style>
+.intro{position:relative;isolation:isolate;padding:calc(var(--nav-h) + 30px) 0 clamp(128px,12vw,217px);background:linear-gradient(var(--pearl) 66%,var(--pearl-2))}
+.split{display:grid;grid-template-columns:1.17fr .83fr;gap:6%;align-items:center;max-width:1100px;position:relative;z-index:1}
+h1{font-size:clamp(35px,4.1vw,62px);line-height:1.22;letter-spacing:-.04em;margin:16px 0 20px}
+.label{color:var(--accent-ink);letter-spacing:.1em;font-weight:600;font-size:14px}
+.chapters{margin:20px 0;border-top:1px solid var(--line-2)}
+button{display:flex;gap:20px;width:100%;text-align:left;align-items:baseline;border-bottom:1px solid var(--line-2);padding:12px 0}
+small{display:block;color:var(--ink-2);font-size:14px}
+.time{color:var(--accent-ink);font:14px var(--f-mono);white-space:nowrap}
+button:hover b,button[aria-current=true] b{color:var(--accent-ink)}
+button[aria-current=true] .time{box-shadow:0 2px var(--coral)}
+figure{display:grid;justify-items:center;gap:16px}
+video{width:clamp(254px,min(36vw,35vh),395px);height:auto;aspect-ratio:430/880;object-fit:contain;border:5px solid var(--card);border-radius:24px;background:#fcf8f0;box-shadow:var(--sh-2)}
+figcaption{text-align:center;color:var(--ink-2);font-size:13px}
+.facts{padding-block:45px;max-width:1100px}
+article{display:grid;grid-template-columns:.9fr 1.1fr;gap:6%;padding:44px 0;border-bottom:1px solid var(--line-2)}
+article h2{font-size:clamp(25px,2.2vw,38px)}
+article h2 span{display:block;color:var(--accent-ink);font:italic 23px var(--f-display);margin-bottom:10px}
+article p{line-height:1.95;color:var(--ink-2);font-size:17px}
+article a{margin-top:17px}
+@media(max-width:820px){
+  .split,article{grid-template-columns:1fr;gap:23px}
+  .words{display:contents}h1{margin:0}.chapters{order:4;margin:0}.words a{order:5;justify-self:start}
+  video{width:min(73vw,32vh);min-width:200px}
+  article{padding:28px 0}
+}
+</style>

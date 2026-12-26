@@ -2,44 +2,20 @@
 sidebar_position: 1
 slug: /features/avatar
 title: Character Model
-description: "VRM, Live2D and GLB character modes: load a local model, switch between 3D and 2D, adjust avatar and floating-window size, and fix common load failures."
+description: "How profile pictures differ from Windows desktop pets, and how to import a model."
 ---
 
-# Character Model
+# Avatars and desktop pets
 
-One of Sholarel's core experiences is **3D character companionship**. The AI companion appears as a character on your desktop, reacting to conversations with expressions, animations, and lip-syncing.
+Chat, Life and Us use a profile picture. Otter, Fea and Ael are ready for chat. Choosing a portrait or preset does not install a desktop model.
 
----
+## Enable a desktop pet on Windows
 
-## Character Rendering Modes
+1. Open **Settings → Appearance** and find the model controls.
+2. Import a VRM, Live2D or Bongo Cat model you have permission to use. Wait until loading finishes.
+3. Check the desktop pet toggle. The window stays closed without a model. Changing a chat preset keeps your imported model.
 
-Sholarel supports multiple character rendering modes:
-
-| Mode | Description | Features |
-|------|-------------|----------|
-| **VRM** | 3D character model | Expressions, animations, mouse tracking |
-| **Live2D** | 2D animation model | More delicate expression changes |
-| **GLB** | General 3D model | Broad compatibility |
-
----
-
-## Loading a Model
-
-### Select a Model
-
-1. In **Settings → Appearance → Character Model**, click **"Load Model"**
-2. Or click the **"Load Model"** button in the floating window
-3. Select a VRM or Live2D model file
-4. Wait for the model to finish loading
-
-### Model Selector
-
-The model selector lets you switch between modes:
-
-- **Switch to VRM**: Use a 3D model
-- **Switch to Live2D**: Use a 2D animated model
-
----
+Expressions and actions depend on the model.
 
 ## Character Interactions
 

@@ -1,12 +1,4 @@
-/* ─────────────────────────────────────────────────────────────
-   Sholarel · Pearl Night
-   The app opens on an indigo night where one stroke of light draws ∞ —
-   pink lobe for Fea, blue lobe for Ael. The site starts there and walks
-   into pearl daylight. Holo foil is reserved for the ∞ and the one
-   action that matters on each screen.
-   Fonts are self-hosted (see scripts/build-fonts.mjs).
-   ───────────────────────────────────────────────────────────── */
-
+/* Coastal paper, deep water and a single coral highlight. */
 @font-face {
   font-family: "Noto Serif SC";
   src: url("/fonts/noto-serif-sc-700.woff2") format("woff2");
@@ -53,25 +45,22 @@
 }
 
 :root {
-  /* pearl — the daylight canvas, cool and faintly violet, never cream */
-  --pearl: #f6f4fa;
-  --pearl-2: #eeeaf6;
-  --pearl-3: #e4dff0;
-  --card: #ffffff;
-  --ink: #1b1e3a;
-  --ink-2: #474b6c;
-  --ink-3: #757999;
-  --line: rgba(27, 30, 58, 0.1);
-  --line-2: rgba(27, 30, 58, 0.18);
-
-  /* night — the splash screen */
-  --night: #0e1131;
-  --night-2: #161a45;
-  --night-text: #eef0ff;
-  --night-dim: rgba(238, 240, 255, 0.68);
-  --night-faint: rgba(238, 240, 255, 0.42);
-  --night-line: rgba(238, 240, 255, 0.14);
-
+  --pearl: #fcf8f0;
+  --pearl-2: #eef5f0;
+  --pearl-3: #dbece6;
+  --card: #fffefa;
+  --ink: #142f40;
+  --ink-2: #405b66;
+  --ink-3: #586d75;
+  --line: #1839441a;
+  --line-2: #18394433;
+  --night: #092737;
+  --night-2: #123949;
+  --night-text: #fff9ee;
+  --night-dim: #d0e2e5;
+  --night-faint: #a3c0c7;
+  --night-line: #d0ebee33;
+  --coral: #ee774f;
   /* the two of them */
   --fea: #ef8fbb;
   --fea-ink: #b03a70;
@@ -80,13 +69,11 @@
   --ael-ink: #2f5fb6;
   --ael-wash: #e5eefc;
 
-  /* whoever is with you right now (switches with data-companion) */
-  --accent: var(--fea);
-  --accent-ink: var(--fea-ink);
-  --accent-wash: var(--fea-wash);
-
-  --holo: linear-gradient(100deg, #f8a8d0 0%, #cdb6ff 34%, #92c6ff 66%, #a8f0dc 100%);
-  --holo-ink: linear-gradient(100deg, #c2457f 0%, #8a55d6 48%, #2f6fc4 100%);
+  --accent: #50b8ae;
+  --accent-ink: #126861;
+  --accent-wash: #e1f3ed;
+  --holo: linear-gradient(105deg,#80d9c7,#b7ede2 56%,#ffdbac);
+  --holo-ink: linear-gradient(105deg,#105956,#187168);
   --mint: #a8f0dc;
 
   --f-display: "Bodoni Moda", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Didot, serif;
@@ -121,23 +108,31 @@
   --nav-h: 68px;
 }
 
-html[data-companion="ael"] {
-  --accent: var(--ael);
-  --accent-ink: var(--ael-ink);
-  --accent-wash: var(--ael-wash);
-}
-
-/* Night bands keep their own palette wherever they sit. */
-.band-night {
-  --card: var(--night-2);
-  --ink: var(--night-text);
-  --ink-2: var(--night-dim);
-  --ink-3: var(--night-faint);
-  --line: var(--night-line);
-  --line-2: rgba(238, 240, 255, 0.24);
-  --accent-ink: #ffc2dc;
+html[data-tide="night"] {
   color-scheme: dark;
+  --pearl:#071f30;
+  --pearl-2:#102f40;
+  --pearl-3:#1c4251;
+  --card:#163949;
+  --ink:var(--night-text);
+  --ink-2:var(--night-dim);
+  --ink-3:var(--night-faint);
+  --line:var(--night-line);
+  --line-2:#d0ebee55;
+  --accent-ink:#8cdece;
+  --accent-wash:#174a50;
+  --holo-ink:var(--holo);
+  --coral:#ffac77;
 }
-html[data-companion="ael"] .band-night {
-  --accent-ink: #b9d6ff;
+.band-night {
+  --card:var(--night-2);
+  --ink:var(--night-text);
+  --ink-2:var(--night-dim);
+  --ink-3:var(--night-faint);
+  --line:var(--night-line);
+  --line-2:#d0ebee55;
+  --accent-ink:#8cdece;
+  --accent-wash:#174a50;
+  --holo-ink:var(--holo);
+  color-scheme:dark;
 }

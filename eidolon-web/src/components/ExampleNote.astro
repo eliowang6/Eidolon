@@ -1,0 +1,15 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang; pair?: boolean }
+const { lang, pair = false } = Astro.props;
+const zh = lang === 'zh';
+---
+<small class="example-note">
+  {pair ? <>
+    <span class="cf">{zh ? '演示账号 · 菲娅' : 'Demo account · Fea'}</span>
+    <span class="ca">{zh ? '演示账号 · 艾尔' : 'Demo account · Ael'}</span>
+  </> : (zh ? '产品界面 · 演示数据' : 'Product screen · Sample data')}
+</small>
+<style>
+  .example-note{display:block;font-size:13px;line-height:1.5;color:var(--ink-2);margin-top:16px;text-align:center}
+</style>
