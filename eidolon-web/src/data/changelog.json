@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T17:35:00Z",
+  "updated_at": "2026-12-27T18:10:00Z",
   "releases": [
+    {
+      "version": "3.18.0",
+      "display_version": "3.18.0",
+      "date": "2026-12-27",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "聊天秒开提速、国内高速更新通道与海量日常陪伴小工具上线",
+        "items": [
+          "华为与安卓进聊天页大幅提速：根治切回或进入聊天页偶发的长时间卡顿与重复重连问题，消息同步、图片加载与语音消息打开更加轻快顺手。",
+          "全新国内高速更新与下载通道：全面升级应用内增量更新、整包断点续传与官网国内下载线路，弱网环境下更新更稳更快，并修复移动端更新页底部文字重叠问题。",
+          "「今天」「生活」「我们」迎来全套日常陪伴工具：新增「测测 TA 眼里的你」记忆印象档案、人生小票、心愿与解忧盒、轻运动与睡眠过渡、能量电量、热敏分享卡等数十项温暖小工具，支持一键快捷呼出与印成卡片分享。",
+          "伙伴互动与连接可靠性提升：修复长时间任务偶发卡在运行态的问题，完善扫码登录、音乐联动与边缘硬件伙伴自主逛网及自然分享体验。"
+        ]
+      },
+      "en": {
+        "title": "Instant Chat Loading, Faster Updates & New Everyday Companion Tools",
+        "items": [
+          "Major Android & Huawei Chat Launch Speedup: Eliminated prolonged freezes and reconnect loops when opening or returning to chat, with snappier message sync, media loading, and voice playback.",
+          "Faster Update & Download Pipeline: Upgraded domestic download acceleration and hardened in-app delta/full update downloads with smarter resume on weak networks, plus fixed mobile update screen layout overlap.",
+          "Dozens of Everyday Companion Tools Across Today, Life & Us: Added Memory Impression Profiles, Life Recap Receipts, Worry Vault, Gentle Move & Sleep Wind-Down, Energy Battery, Thermal Share Cards, and quick command access.",
+          "Smoother Companion & Hardware Reliability: Fixed occasional stuck task indicators, refined QR sign-in and music playback, and enhanced autonomous desk-hardware companion browsing and natural sharing."
+        ]
+      }
+    },
     {
       "version": "3.17.0",
       "display_version": "3.17.0",

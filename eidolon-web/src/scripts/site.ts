@@ -366,7 +366,7 @@ type Manifest = {
   url?: unknown;
   fallback_url?: unknown;
 };
-const MODELSCOPE_BASE_URL = 'https://www.modelscope.cn/models/Iresina/llama2finetuned/resolve/master';
+const CNB_RELEASE_BASE_URL = 'https://cnb.cool/sfh-wang/Eidolon/-/releases/download/latest';
 
 function isChinaVisitor(): boolean {
   try {
@@ -390,10 +390,10 @@ function isChinaVisitor(): boolean {
   return false;
 }
 
-function toModelScopeUrl(filenameOrUrl: string): string {
+function toCnbReleaseUrl(filenameOrUrl: string): string {
   const parts = filenameOrUrl.split('?')[0].replace(/^\/+/, '').split('/');
   const filename = parts[parts.length - 1];
-  return `${MODELSCOPE_BASE_URL}/${filename}?view=false`;
+  return `${CNB_RELEASE_BASE_URL}/${filename}`;
 }
 
 const manifests = new Map<string, Promise<Manifest>>();
@@ -472,9 +472,9 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-dl-manifest]').forEach((lin
 // the probe never holds anyone up.
 const PROBE_TIMEOUT_MS = 3000;
 document.querySelectorAll<HTMLAnchorElement>('a[data-dl-primary]').forEach((link) => {
-  if (isChinaVisitor() && link.href && !link.href.includes('modelscope.cn')) {
+  if (isChinaVisitor() && link.href && !link.href.includes('cnb.cool')) {
     const orig = link.href;
-    link.href = toModelScopeUrl(orig);
+    link.href = toCnbReleaseUrl(orig);
     if (!link.dataset.dlFallback) {
       link.dataset.dlFallback = orig;
     }
