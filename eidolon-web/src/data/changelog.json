@@ -1,7 +1,140 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:10:00Z",
+  "updated_at": "2026-12-27T17:10:00Z",
   "releases": [
+    {
+      "version": "3.19.0",
+      "display_version": "3.19.0",
+      "date": "2026-12-28",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "安卓完整版支持本机扩展与原生播音，全新扩展源一键安装",
+        "items": [
+          "安卓完整版现已内置轻量本机扩展运行环境（海内外开箱即用），音乐类等本机扩展可直连手机原生音频服务，支持锁屏切歌、蓝牙耳机线控与熄屏不断音。",
+          "桌面端、安卓完整版与桌面硬件同步升级本机扩展中心：支持订阅第三方社区扩展源或粘贴链接一键下载、安装与更新，导入时自动装配所需依赖。",
+          "新增安装前安全核对与权限确认弹窗，支持明文查看扩展申请的权限与初始化步骤，并接入云端安全撤回保护，让扩展使用更透明安心。",
+          "修复后台任务快速结束时偶发早于伙伴开场回复出现的消息顺序问题，对话衔接更自然顺畅。"
+        ]
+      },
+      "en": {
+        "title": "Android Full Local Extension Runtime, Native Audio & Extension Source Hub",
+        "items": [
+          "Android Full edition now includes a built-in local extension runtime ready out of the box, letting local music extensions play through native Android audio with lock-screen controls, Bluetooth buttons, and uninterrupted background playback.",
+          "Desktop, Android Full, and Desk Hardware now feature a unified Local Extension Hub: subscribe to community extension sources or install directly from a link with automatic dependency setup.",
+          "Added a mandatory pre-install security review dialog showing requested permissions and setup details, backed by cloud revocation safeguards.",
+          "Fixed an occasional message ordering issue where fast-finishing background task updates could appear before your companion's initial reply."
+        ]
+      }
+    },
+    {
+      "version": "3.18.4",
+      "display_version": "3.18.4",
+      "date": "2026-12-27",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "桌面硬件后台任务直连与任务卡片对齐修复",
+        "items": [
+          "修复后台任务在桌面硬件启动时二次路由找不到在线设备的问题，在泰山派等桌面硬件上执行后台逛网与伴看更加顺畅。",
+          "修复聊天页中后台任务卡片横向偏移到中间的排版问题，使其与伙伴普通对话气泡保持整齐左对齐。"
+        ]
+      },
+      "en": {
+        "title": "Desk Hardware Background Task Routing & Card Alignment Fix",
+        "items": [
+          "Fixed an issue where background tasks dispatched to desk hardware failed to locate the online device at launch.",
+          "Fixed horizontal alignment on background activity cards so avatars and cards stay cleanly flush-left with normal companion messages."
+        ]
+      }
+    },
+    {
+      "version": "3.18.3",
+      "display_version": "3.18.3",
+      "date": "2026-12-27",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "全模型多模态伴看听歌兼容升级",
+        "items": [
+          "前后台任意对话模型现均支持自动兼容视频、音频与画面内容，遇不支持的模态会自动经内置全模态感知小模型转译，看片与听歌体验更连贯。",
+          "优化一起听歌词与热评同步上下文，伙伴聊起正在听的歌时更能对上旋律与词句细节。"
+        ]
+      },
+      "en": {
+        "title": "Universal Multimodal Media Compatibility & Listen-Together Polish",
+        "items": [
+          "Foreground and background companion models now automatically handle images, audio, and video via the built-in omni-modal perception model whenever the active model lacks native support.",
+          "Improved lyrics and song context syncing during Listen-Together sessions for more natural music conversations."
+        ]
+      }
+    },
+    {
+      "version": "3.18.2",
+      "display_version": "3.18.2",
+      "date": "2026-12-27",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "按需分级看片听歌、可选长期记忆与活动提示精准化",
+        "items": [
+          "伴看与听歌全面支持按需分级感知与用户可控额度上限，并新增可选「在后续对话中长期保留音视频与画面印象」开关，默认省额、按需开启。",
+          "校准聊天中的伙伴活动提示文案，使其与实际执行的后台任务、扩展联动、画图或小游戏一一对应，不再出现误报提示。",
+          "优化桌面硬件连接稳定性与设备识别体验，修复后台任务偶发找不到在线桌面硬件及跨网读取扩展说明超时的问题。"
+        ]
+      },
+      "en": {
+        "title": "Tiered Media Watching, Optional Memory Retention & Accurate Activity Labels",
+        "items": [
+          "Added user-controlled depth ceilings for companion video watching and music listening, plus an optional toggle to retain watched media in long-term conversation context.",
+          "Refined in-chat companion activity notices so every label accurately reflects the real action taken, removing misleading or duplicate prompts.",
+          "Improved desk hardware recognition and extension bridge reliability for smoother background tasks and faster responses."
+        ]
+      }
+    },
+    {
+      "version": "3.18.1",
+      "display_version": "3.18.1",
+      "date": "2026-12-27",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "伙伴后台活动体验统一与视频伴看升级",
+        "items": [
+          "后台任务融入伙伴统一对话框，进度提示更直观柔和，过程详情默认折叠按需查看。",
+          "伙伴逛 B 站与查看视频时支持直接看懂分镜与精彩片段画面，聊天与后台伴看衔接更顺畅。",
+          "优化服务端更新或断线重连后的后台状态恢复，避免进度卡片长时间停留。"
+        ]
+      },
+      "en": {
+        "title": "Unified Companion Background Activity & Visual Video Watch",
+        "items": [
+          "Unified background task cards into your companion's natural conversation flow with calm progress summaries and collapsible details.",
+          "Companions can now directly see video storyboards and highlight frames while browsing Bilibili alongside you.",
+          "Improved background status recovery after reconnections or service updates so cards never stay stuck."
+        ]
+      }
+    },
     {
       "version": "3.18.0",
       "display_version": "3.18.0",
