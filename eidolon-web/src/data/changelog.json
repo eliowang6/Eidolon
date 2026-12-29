@@ -1,7 +1,148 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T17:10:00Z",
+  "updated_at": "2026-12-29T21:42:00Z",
   "releases": [
+    {
+      "version": "3.21.0",
+      "display_version": "3.21.0",
+      "date": "2026-12-29",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "生物识别隐私锁与抗量子传输加密、相机长按拍短视频及聊天可靠性升级",
+        "items": [
+          "全端原生生物识别与隐私保护升级：支持 Android 指纹/面容与 Windows Hello 快速登录和应用隐私锁，并全面启用抗量子混合传输加密与本地聊天缓存加密，进一步守护个人对话隐私。",
+          "聊天相机支持长按录制短视频：保留轻按拍照习惯，长按快门即可录制最长 60 秒短视频直接发给伙伴；同时修复连续发送照片与表情包时偶发漏看首张图片的问题。",
+          "语音气泡顺序与发图流畅度修复：修复多段 AI 语音回复偶发顺序倒置，以及发送图片或挂载便签时偶发的长时间等待与断连问题。",
+          "跨设备环境感知与桌边硬件体验升级：跨设备感知可清晰区分家中书桌与外出环境，新增聊天快捷操作与远程扩展连接支持，并完善桌边硬件自定义头像同步与实体 NFC 卡片联动体验。"
+        ]
+      },
+      "en": {
+        "title": "Biometric Lock & Post-Quantum Encryption, Hold-to-Record Video & Chat Fixes",
+        "items": [
+          "Native Biometric Sign-In, App Lock & Enhanced Encryption: Added Android fingerprint/face and Windows Hello sign-in and app privacy lock, alongside hybrid post-quantum transport encryption and encrypted local chat caching.",
+          "Hold-to-Record Short Video in Chat Camera: Tap to snap a photo or press and hold the shutter to record up to 60 seconds of video for your companion, plus fixed an issue where rapid photo + sticker messages could drop the first image.",
+          "Voice Bubble Ordering & Send Reliability Fixes: Fixed occasional out-of-order multi-segment AI voice replies and eliminated rare long stalls when sending images or attaching tangent notes.",
+          "Smarter Cross-Device Awareness & Desk Hardware Sync: Cross-device awareness now clearly distinguishes home desk sensors from on-the-go mobile chats, alongside quick chat action chips, remote MCP connectors, and improved desk companion avatar and NFC card automation."
+        ]
+      }
+    },
+    {
+      "version": "3.20.1",
+      "display_version": "3.20.1",
+      "date": "2026-12-28",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "修复本机扩展小程序无法打开与移动端顶栏适配",
+        "items": [
+          "修复桌面端与安卓完整版打开本机扩展小程序视图（如本机网易云音乐）时被安全策略拦截导致页面无法加载的问题。",
+          "修复本机小程序内部接口请求、主题同步与一起听状态回传在隔离沙箱中被拦截的问题，确保扫码登录与选歌播放正常生效。",
+          "优化手机端本机小程序顶栏与状态栏安全区适配，按钮不再挤压换行，并加固安卓原生后台播音启动稳定性。"
+        ]
+      },
+      "en": {
+        "title": "Fix Local Mini-App Extension Loading & Mobile Header Layout",
+        "items": [
+          "Fixed a Content Security Policy restriction that blocked local mini-app extension views (such as Local NetEase Music) from loading on Desktop and Android Full.",
+          "Enabled loopback same-origin isolation for local mini-app iframes so internal extension API requests, theme sync, and listen-together status updates work reliably.",
+          "Adapted the mobile mini-app header for system status bar safe areas with clean single-line buttons, and hardened Android native audio service startup."
+        ]
+      }
+    },
+    {
+      "version": "3.20.0",
+      "display_version": "3.20.0",
+      "date": "2026-12-28",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "聊天秒开与同步提速、首屏与手机端适配升级及记忆召回增强",
+        "items": [
+          "通知与切回前台进聊天页全面提速：根治点击通知或切回前台时偶发长时间卡顿与新消息刷新延迟的问题，重连过程更加平滑，网页刷新不再闪跳登录页。",
+          "三伙伴欢迎首屏与全端视觉、手机端适配升级：网页端「今天」上线三位伙伴欢迎首屏与更顺畅的首句体验；全面优化手机端聊天阅读、手记、精读、探索、家园与订阅页排版，并明确展示切换方案不丢失记忆。",
+          "多语言长期记忆召回与语音回复重生成升级：升级全历史多语言记忆检索与召回能力，支持在备用回复中直接重新生成含语音或音频附件的回合，并优化对话等待提示与新用户通知降噪。",
+          "安卓完整版内置扩展环境与桌边硬件体验完善：修复安卓完整版离线初始化基础软件与环境就绪状态识别问题，提升桌边硬件伙伴端侧感知与语音互动稳定性。"
+        ]
+      },
+      "en": {
+        "title": "Instant Chat Resume, Mobile & Welcome Refresh & Smarter Memory Recall",
+        "items": [
+          "Much Faster Chat Launch & Resume: Eliminated prolonged freezes and delayed messages when opening notifications or returning to chat, with smoother reconnects and no flash back to the sign-in screen on refresh.",
+          "Three-Companion Welcome & Mobile Polish: Added a three-companion welcome experience and smoother first-message handoff on Web Lite, refined mobile reading across Chat, Life, Journal, Explore, and Habitat, and clarified that switching plans never loses memories.",
+          "Multilingual Memory Recall & Voice Regeneration: Upgraded full-history multilingual memory search and recall, enabled regenerating fast-model replies whose original message was voice or audio, and polished waiting notes and new-user notifications.",
+          "Android Full Runtime & Desk Hardware Fixes: Fixed offline package initialization and readiness detection for Android Full's built-in Linux extension runtime, and improved desk-hardware perception and voice interaction reliability."
+        ]
+      }
+    },
+    {
+      "version": "3.19.2",
+      "display_version": "3.19.2",
+      "date": "2026-12-28",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "android",
+        "web"
+      ],
+      "zh": {
+        "title": "修复安卓完整版内置扩展环境与多项原生能力无法识别",
+        "items": [
+          "修复安卓完整版中「手机内置轻量 Linux 运行环境」及设备操控、版本识别、定位与环境感知等原生桥接能力未正确接入导致入口未显示的问题。",
+          "修复离线环境包解压校验与离线基础软件装配流程，确保点击「一键初始化 Linux 环境」后在海内外网络下都能稳定完成初始化。",
+          "在扩展中心新增原生能力诊断提示，便于在异常环境下快速定位状态。"
+        ]
+      },
+      "en": {
+        "title": "Fix Android Full Built-in Extension Runtime & Native Bridge Detection",
+        "items": [
+          "Fixed an Android native bridge registration issue that prevented Android Full from displaying the built-in Linux extension runtime panel and affected edition detection, on-device agent, location, and sensor bridges.",
+          "Hardened offline runtime archive verification and offline base package setup so one-tap initialization completes reliably regardless of network conditions.",
+          "Added concise native bridge diagnostics in the Local Extension Hub."
+        ]
+      }
+    },
+    {
+      "version": "3.19.1",
+      "display_version": "3.19.1",
+      "date": "2026-12-28",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "android",
+        "web"
+      ],
+      "zh": {
+        "title": "修复安卓完整版内置扩展离线包识别与旧安装包升级提示",
+        "items": [
+          "修复安卓完整版安装包内嵌离线扩展环境文件被构建工具自动改名导致无法识别「内置离线包」的问题，确保开箱即可离线完成初始化。",
+          "加固安卓完整版扩展运行时的发布混淆保留规则，避免扩展指令在正式包中被优化。",
+          "当手机已是完整版但仅完成前端热更、尚未升级最新原生安装包时，扩展中心现会明确提示前往「设置 → 检查更新」升级原生 APK。"
+        ]
+      },
+      "en": {
+        "title": "Android Full Offline Runtime Asset Fix & Native Upgrade Guidance",
+        "items": [
+          "Fixed an Android packaging issue where the bundled offline Linux runtime archive had its extension stripped during APK assembly, ensuring offline initialization works reliably out of the box.",
+          "Hardened release ProGuard keep rules for the Android Full local extension runtime bridge.",
+          "Clarified the Local Extension Hub notice on Android Full devices that have applied the frontend hot-update but still need to install the latest native APK."
+        ]
+      }
+    },
     {
       "version": "3.19.0",
       "display_version": "3.19.0",

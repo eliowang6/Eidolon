@@ -42,6 +42,7 @@ import subprocess
 import sys
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -444,8 +445,8 @@ def main() -> int:
     parser.add_argument("--no-deploy", action="store_true", help="build and package only")
     parser.add_argument("--skip-docs-build", action="store_true", help="reuse an existing docs/build")
     parser.add_argument("--skip-site-build", action="store_true", help="reuse an existing eidolon-site")
-    parser.add_argument("--only", choices=["main", "sub", "dashboard", "web"],
-                        help="deploy a single project")
+    parser.add_argument("--only",
+                        help="deploy one or more comma-separated projects (main,sub,dashboard,web)")
     parser.add_argument("--env", choices=["production", "preview"], default="production",
                         help="EdgeOne Pages environment (default: production)")
     parser.add_argument("--dry-run", action="store_true", help="resolve everything, deploy nothing")
@@ -453,62 +454,69 @@ def main() -> int:
                         help="skip the post-deploy IndexNow/Baidu link push")
     args = parser.parse_args()
 
+    valid_targets = ("main", "sub", "dashboard", "web")
+    if args.only:
+        selected_list = [t.strip() for t in args.only.split(",") if t.strip()]
+        invalid = [t for t in selected_list if t not in valid_targets]
+        if invalid or not selected_list:
+            parser.error(f"invalid --only target(s): {args.only!r} (choose from {', '.join(valid_targets)})")
+        selected = set(selected_list)
+    else:
+        selected = set(valid_targets)
+
     print(f"Site root: {ROOT}")
     print(f"Seeded {load_env_file(ROOT / '.env')} keys from .env")
     area = os.environ.get("EDGEONE_AREA", "overseas")
 
-    build_docs(args.skip_docs_build)
-    build_product_site(args.skip_site_build)
-    generate_seo()
+    if "sub" in selected:
+        build_docs(args.skip_docs_build)
+        build_product_site(args.skip_site_build)
+    if "main" in selected or "sub" in selected:
+        generate_seo()
 
     main_zip = DIST_DIR / "instarmony-website-pages.zip"
     sub_zip = DIST_DIR / "eidolon-product-pages.zip"
-
-    # The docs now live on the product sub-domain, so the lab payload no longer
-    # carries them. The old /docs/build/* URLs stay reachable through the 301
-    # rules in edgeone.json.
-    n_main = package(main_zip, ROOT, at_repo_root=True, skip_top=("docs",))
-    print(f"[OK] main site: {n_main} files -> {main_zip.name} "
-          f"({main_zip.stat().st_size / 1024 / 1024:.1f} MB)")
-    verify(main_zip, REQUIRED_MAIN_ENTRIES)
-    inject_edgeone_json(main_zip, ROOT / EDGEONE_JSON)
-
-    n_sub = package(sub_zip, ROOT / "eidolon-site")
-    # The Docusaurus build is a sibling of the Astro output, so it is added
-    # under /docs/ to land at sholarel.instarmony.com/docs/. package() already
-    # closed the archive, so it is reopened for the append.
-    with zipfile.ZipFile(sub_zip, "a", zipfile.ZIP_DEFLATED) as zf:
-        n_docs = add_docs_tree(zf, ROOT / "docs" / "build")
-    print(f"[OK] product site: {n_sub + n_docs} files -> {sub_zip.name} "
-          f"({sub_zip.stat().st_size / 1024 / 1024:.1f} MB)")
-    verify(sub_zip, REQUIRED_SUB_ENTRIES)
-    # The product sub-domain serves its own host, so it needs its own rules.
-    # Today that is just HSTS; the lab's redirect rules would send sub-domain
-    # traffic to the wrong place.
-    inject_edgeone_json(sub_zip, ROOT / EDGEONE_SUB_JSON)
-
-    # Admin console: built by the eidolon repo, deployed to its own Pages project.
-    # Skipped with a notice when the artifact is absent so this script still works
-    # on a machine that only has the website checkout.
     dash_zip = DIST_DIR / "eidolon-dashboard-pages.zip"
-    dash_ready = False
-    if DASHBOARD_DIST.is_dir():
+    web_zip = DIST_DIR / "eidolon-web-pages.zip"
+
+    def _pkg_main():
+        n_main = package(main_zip, ROOT, at_repo_root=True, skip_top=("docs",))
+        print(f"[OK] main site: {n_main} files -> {main_zip.name} "
+              f"({main_zip.stat().st_size / 1024 / 1024:.1f} MB)")
+        verify(main_zip, REQUIRED_MAIN_ENTRIES)
+        inject_edgeone_json(main_zip, ROOT / EDGEONE_JSON)
+        return ("main", main_zip, os.environ.get("EDGEONE_MAIN_PROJECT", DEFAULT_MAIN_PROJECT))
+
+    def _pkg_sub():
+        n_sub = package(sub_zip, ROOT / "eidolon-site")
+        with zipfile.ZipFile(sub_zip, "a", zipfile.ZIP_DEFLATED) as zf:
+            n_docs = add_docs_tree(zf, ROOT / "docs" / "build")
+        print(f"[OK] product site: {n_sub + n_docs} files -> {sub_zip.name} "
+              f"({sub_zip.stat().st_size / 1024 / 1024:.1f} MB)")
+        verify(sub_zip, REQUIRED_SUB_ENTRIES)
+        inject_edgeone_json(sub_zip, ROOT / EDGEONE_SUB_JSON)
+        return ("sub", sub_zip, os.environ.get("EDGEONE_SUB_PROJECT", DEFAULT_SUB_PROJECT))
+
+    def _pkg_dashboard():
+        if not DASHBOARD_DIST.is_dir():
+            if args.only:
+                raise SystemExit("[ERROR] --only dashboard requested but dashboard_dist is missing.")
+            print(f"[SKIP] dashboard_dist not found at {DASHBOARD_DIST} — "
+                  f"build it with `npm run build` in eidolon/server/dashboard.")
+            return None
         n_dash = package(dash_zip, DASHBOARD_DIST)
         print(f"[OK] dashboard: {n_dash} files -> {dash_zip.name} "
               f"({dash_zip.stat().st_size / 1024 / 1024:.1f} MB)")
         verify(dash_zip, REQUIRED_DASHBOARD_ENTRIES)
-        dash_ready = True
-    else:
-        print(f"[SKIP] dashboard_dist not found at {DASHBOARD_DIST} — "
-              f"build it with `npm run build` in eidolon/server/dashboard.")
+        return ("dashboard", dash_zip, os.environ.get("EDGEONE_DASHBOARD_PROJECT", DEFAULT_DASHBOARD_PROJECT))
 
-    # Browser client. 288 MB of Live2D themes/models/animations; largest single
-    # file is ~17 MB (models/default_female.vrm), well under the Pages per-file
-    # limit, so it ships as one archive.
-    web_zip = DIST_DIR / "eidolon-web-pages.zip"
-    web_ready = False
-    if WEB_DIST.is_dir():
-        # Fail-closed source-leak gate before packaging the public web SPA.
+    def _pkg_web():
+        if not WEB_DIST.is_dir():
+            if args.only:
+                raise SystemExit("[ERROR] --only web requested but client/dist is missing.")
+            print(f"[SKIP] client/dist not found at {WEB_DIST} — "
+                  f"build it with `npm run build` in eidolon/client.")
+            return None
         if not SOURCE_LEAK_GATE.is_file():
             raise SystemExit(
                 f"[ERROR] Source-leak gate script missing at {SOURCE_LEAK_GATE} — "
@@ -523,41 +531,58 @@ def main() -> int:
               f"({web_zip.stat().st_size / 1024 / 1024:.1f} MB)")
         verify(web_zip, REQUIRED_WEB_ENTRIES)
         inject_edgeone_json(web_zip, ROOT / EDGEONE_WEB_JSON)
-        web_ready = True
+        return ("web", web_zip, os.environ.get("EDGEONE_WEB_PROJECT", DEFAULT_WEB_PROJECT))
+
+    pkg_jobs = []
+    if "main" in selected:
+        pkg_jobs.append(("main", _pkg_main))
+    if "sub" in selected:
+        pkg_jobs.append(("sub", _pkg_sub))
+    if "dashboard" in selected:
+        pkg_jobs.append(("dashboard", _pkg_dashboard))
+    if "web" in selected:
+        pkg_jobs.append(("web", _pkg_web))
+
+    packaged_by_name = {}
+    if len(pkg_jobs) > 1:
+        with ThreadPoolExecutor(max_workers=len(pkg_jobs)) as pool:
+            futs = {pool.submit(fn): name for name, fn in pkg_jobs}
+            for fut in as_completed(futs):
+                res = fut.result()
+                if res is not None:
+                    packaged_by_name[res[0]] = (res[1], res[2])
     else:
-        print(f"[SKIP] client/dist not found at {WEB_DIST} — "
-              f"build it with `npm run build` in eidolon/client.")
+        for _, fn in pkg_jobs:
+            res = fn()
+            if res is not None:
+                packaged_by_name[res[0]] = (res[1], res[2])
 
-    targets = []
-    if args.only in (None, "main"):
-        targets.append((main_zip, os.environ.get("EDGEONE_MAIN_PROJECT", DEFAULT_MAIN_PROJECT)))
-    if args.only in (None, "sub"):
-        targets.append((sub_zip, os.environ.get("EDGEONE_SUB_PROJECT", DEFAULT_SUB_PROJECT)))
-    if args.only in (None, "dashboard"):
-        if dash_ready:
-            targets.append((dash_zip, os.environ.get("EDGEONE_DASHBOARD_PROJECT",
-                                                     DEFAULT_DASHBOARD_PROJECT)))
-        elif args.only == "dashboard":
-            raise SystemExit("[ERROR] --only dashboard requested but dashboard_dist is missing.")
-
-    if web_ready:
-        if args.only in (None, "web"):
-            targets.append((web_zip, os.environ.get("EDGEONE_WEB_PROJECT", DEFAULT_WEB_PROJECT)))
-    elif args.only == "web":
-        raise SystemExit("[ERROR] --only web requested but client/dist is missing.")
+    dash_ready = "dashboard" in packaged_by_name
+    web_ready = "web" in packaged_by_name
+    targets = [packaged_by_name[name] for name in valid_targets if name in packaged_by_name]
 
     if args.no_deploy:
         print("[INFO] --no-deploy: stopping here.")
         return 0
 
-    for archive, project in targets:
-        deploy(archive, project, args.env, area, args.dry_run)
+    if len(targets) > 1:
+        print(f"[INFO] Deploying {len(targets)} EdgeOne Pages projects in parallel...")
+        with ThreadPoolExecutor(max_workers=len(targets)) as pool:
+            futs = [pool.submit(deploy, archive, project, args.env, area, args.dry_run)
+                    for archive, project in targets]
+            for fut in as_completed(futs):
+                fut.result()
+    else:
+        for archive, project in targets:
+            deploy(archive, project, args.env, area, args.dry_run)
 
     # Link push runs only when a site payload (main / sub) actually went out.
     # The dashboard and web-client projects are SPAs with no crawlable pages.
-    if not args.no_push and args.only in (None, "main", "sub"):
+    site_pushed = [t for t in ("main", "sub") if t in selected]
+    if not args.no_push and site_pushed:
         print()
-        push_links(args.dry_run, args.only)
+        push_scope = site_pushed[0] if len(site_pushed) == 1 else None
+        push_links(args.dry_run, push_scope)
 
     print()
     print("Publish complete. Verify the live sites:")
