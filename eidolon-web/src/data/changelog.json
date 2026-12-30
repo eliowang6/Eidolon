@@ -1,7 +1,34 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:53:00Z",
+  "updated_at": "2026-12-31T02:36:00Z",
   "releases": [
+    {
+      "version": "3.23.0",
+      "display_version": "3.23.0",
+      "date": "2026-12-31",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "安卓桌面小组件增强、跨设备连续感知与桌边硬件全面升级",
+        "items": [
+          "安卓桌面小组件全面增强：优化小组件添加引导、实时刷新与互动响应，让今日待办、专注、来信与伙伴状态在手机主屏上更加清晰及时。",
+          "跨设备连续感知与多端主动陪伴升级：升级跨设备感知时间轴与电脑、手机、桌边硬件之间的多端主动关心协作，自动避开离线或忙碌设备，关心更及时、打扰更少。",
+          "7 寸桌边 AI 硬件体验跃升：上线全新「今日桌边」个人工作台与全宽对话室，全面对齐客户端语音/卡片组件与通话体验，并新增隐私锁屏、本地人脸解锁与息屏触摸唤醒。"
+        ]
+      },
+      "en": {
+        "title": "Enhanced Android Widgets, Cross-Device Continuity & Major Desk Hardware Upgrade",
+        "items": [
+          "Enhanced Android Home-Screen Widgets: Improved widget pinning guidance, live refreshes, and responsiveness so your daily tasks, focus timer, letters, and companion pulse stay up to date on your home screen.",
+          "Cross-Device Perception Continuity & Smarter Multi-Device Care: Added continuous cross-device awareness timelines and smarter multi-device routing across Desktop, Mobile, and Desk Hardware for more timely, less intrusive check-ins.",
+          "Major 7-Inch Desk Hardware Upgrade: Introduced the refreshed Desk Today workbench and full-width chat room with unified voice/tool cards and call handshakes, plus privacy lock screen, local face unlock, and touch-to-wake power saving."
+        ]
+      }
+    },
     {
       "version": "3.22.0",
       "display_version": "3.22.0",
