@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:42:00Z",
+  "updated_at": "2026-12-30T20:53:00Z",
   "releases": [
+    {
+      "version": "3.22.0",
+      "display_version": "3.22.0",
+      "date": "2026-12-30",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "手机端语音与切页秒开、桌面悬浮窗焕新、3D 记忆星海与表情相册上线",
+        "items": [
+          "移动端语音播放与聊天流畅度全面飞跃：彻底解决点击语音偶发卡顿与启动恢复慢的问题，修复「从其他 AI 迁入记忆」权限报错、续写共事便签遗漏中间主动消息及等待回复时聊天自动上翻问题，并带来更轻快的页面切换体验。",
+          "桌面悬浮窗全面体检升级与安卓小组件焕新：修复桌面悬浮窗聊天气泡显示、弹出层错位、Live2D 点击穿透与拖拽体验，支持按需开启桌面漫步动作且不再擅自抢位；同步升级安卓桌面小组件视觉样式。",
+          "3D 记忆星海与「聊天收到的」表情相册：记忆星海支持 3D 立体旋转浏览；表情库新增「聊天收到的」专属相册，可随时查看并一键收进个人表情包；定时巡检任务补齐聊天任务卡片并消除手机端误弹进度浮层。",
+          "对话理解与日常工具更顺手：优化自然口语触发待办/备忘与表情包回应的准确度，支持查梗与记录个人专属黑话，并进一步提升桌边硬件端侧感知稳定性。"
+        ]
+      },
+      "en": {
+        "title": "Snappier Mobile Voice & Chat, Desktop Pet Overhaul, 3D Memory Starfield & Sticker Album",
+        "items": [
+          "Major Mobile Voice & Chat Speedup: Eliminated stutter when playing voice messages and sped up startup cache loading, fixed memory import auth errors, preserved proactive messages between continued tangent notes, and stopped chat auto-scrolling up while waiting.",
+          "Desktop Floating Companion Overhaul & Refreshed Android Widgets: Fixed bubble contrast, popover alignment, Live2D click-through, and window dragging on Desktop, added an opt-in desktop stroll toggle that respects your manual placement, and refreshed Android home-screen widgets.",
+          "3D Memory Starfield & Received Stickers Album: Explore your Memory Constellation in interactive 3D, browse and save stickers received in chat inside a dedicated Sticker Store tab, and view scheduled check-in cards without unwanted mobile progress popups.",
+          "Smarter Daily Tools & Slang Lookup: Improved natural-language to-do/memo triggers and sticker matching, added meme and personal slang management, and strengthened desk-hardware perception reliability."
+        ]
+      }
+    },
     {
       "version": "3.21.0",
       "display_version": "3.21.0",
