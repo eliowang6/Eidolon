@@ -1,7 +1,62 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:36:00Z",
+  "updated_at": "2027-01-02T00:35:00Z",
   "releases": [
+    {
+      "version": "3.24.0",
+      "display_version": "3.24.0",
+      "date": "2027-01-02",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "聊天口述语音转文字、安全应用内浏览、更多桌面小组件与长程探索升级",
+        "items": [
+          "全端上线聊天口述语音转文字：输入框右侧新增一键声波听写按钮，支持整段口述后高精度转写并自动填入输入框，桌面、手机与网页端均可轻松使用，原有按住发语音条与语音通话完全保留。",
+          "动作气泡与链接跳转全面升级：修复手机与桌面端动作气泡点击异常，新增外链安全提示与应用内隔离浏览（手机端随时返回聊天不重载），支持链接预览缩略图与外部软件分享链接识别。",
+          "安卓桌面小组件家族扩充：新增闹钟、心情、快捷入口及多款紧凑与条形小组件，提供更丰富的主屏搭配选择。",
+          "后台探索与多设备协作更持久顺畅：大幅延长后台自主探索时长并升级长程记忆整理，统一收口「模型与记忆」配置入口，同时提升跨设备任务接力与 7 寸桌边硬件触屏体验。"
+        ]
+      },
+      "en": {
+        "title": "Voice-to-Text Dictation, Safe In-App Link Viewer, New Widgets & Longer Explore",
+        "items": [
+          "High-Accuracy Voice-to-Text Dictation: Added a one-tap dictation button right inside the chat composer across Desktop, Mobile, and Web Lite so you can speak naturally and insert polished text at the cursor, while keeping voice messages and calls intact.",
+          "Upgraded Action Chips & Safe In-App Browsing: Fixed link and action chip navigation across mobile and desktop, added external link confirmation and an isolated in-app viewer that returns cleanly to chat, plus link thumbnails and smarter share-link recognition.",
+          "Expanded Android Widget Collection: Added new alarm, mood, and quick-action widgets along with compact and strip layouts for flexible home-screen setups.",
+          "Longer Background Explore & Smoother Multi-Device Flow: Extended background explore duration with smarter context summaries, unified model settings under Models & Memory, and improved cross-device handoff and 7-inch desk hardware touch polish."
+        ]
+      }
+    },
+    {
+      "version": "3.23.1",
+      "display_version": "3.23.1",
+      "date": "2026-12-31",
+      "level": "patch",
+      "visibility": "public",
+      "notify_in_app": false,
+      "platforms": [
+        "android",
+        "web"
+      ],
+      "zh": {
+        "title": "修复安卓桌面小组件添加无弹窗问题",
+        "items": [
+          "修复 OPPO、一加等手机在小组件工坊点击添加时提示确认却未弹出系统窗口的问题，支持一键直达系统小组件列表完成添加。",
+          "完善各品牌安卓手机添加小组件时的实际状态识别与清晰指引，已静默添加成功时即时提示并刷新数量，不再误导提示。"
+        ]
+      },
+      "en": {
+        "title": "Fix Android Home-Screen Widget Pinning Prompt",
+        "items": [
+          "Fixed an issue on OPPO and OnePlus devices where tapping Add in Widget Studio showed a confirmation tip without a system popup, adding direct access to the system widget picker.",
+          "Improved real-time pinning status detection and clear brand-specific guidance across Android devices so silent additions and blocked prompts are handled accurately."
+        ]
+      }
+    },
     {
       "version": "3.23.0",
       "display_version": "3.23.0",
