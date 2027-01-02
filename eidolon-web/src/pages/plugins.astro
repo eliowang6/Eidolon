@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+
+const lang = 'zh' as const;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Sholarel 半开放式插件市场与开发者生态',
+  description: '浏览经过安全与主权审查的官方与共创扩展，支持单次星露买断、用量返利与一键深链安装。',
+  url: 'https://sholarel.instarmony.com/plugins.html',
+};
+---
+<Base
+  lang={lang}
+  path="/plugins.html"
+  title="插件市场与开发者生态 · Sholarel"
+  description="浏览 Sholarel 半开放式 UGC 插件市场：官方精选、零风险本机扩展、主题外观与伴随游戏，支持单次溯时星露买断、透明计费声明与跨端一键安装。"
+  keywords="Sholarel 插件市场, AI 伙伴扩展, 开发者平台, 本机插件, UGC 插件生态"
+  jsonLd={[jsonLd]}
+>
+  <main style="max-width:1080px;margin:0 auto;padding:48px 20px 84px;">
+    <section style="margin-bottom:28px;">
+      <p style="font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#375b4b;font-weight:600;margin:0 0 8px;">SHOLAREL WORKSHOP · 半开放式 UGC 插件生态</p>
+      <h1 style="margin:0 0 12px;font-size:clamp(28px,4vw,42px);line-height:1.2;">给你的伙伴装上趁手的新能力</h1>
+      <p style="margin:0 0 18px;color:#4f5f59;max-width:760px;line-height:1.7;">
+        所有上架扩展均经自动化安全与主权红线扫描并由平台 Ed25519 签名分发：优先使用 Sholarel 内置能力、严禁站外收费与联网 BYOK、允许纯本机离线边缘计算。付费扩展仅限单次溯时星露买断，绝无插件月租。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://web.sholarel.instarmony.com/?view=developer" style="padding:10px 18px;border-radius:10px;background:#375b4b;color:#fff;text-decoration:none;font-weight:600;">进入开发者平台投稿</a>
+        <a href="https://web.sholarel.instarmony.com/" style="padding:10px 18px;border-radius:10px;border:1px solid rgba(30,38,35,0.18);color:#1e2623;text-decoration:none;">在 Web Lite 中逛市场</a>
+      </div>
+    </section>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+      <input id="pubSearch" placeholder="搜索插件名称、标签或分享口令..." style="flex:1 1 260px;padding:10px 14px;border-radius:10px;border:1px solid rgba(30,38,35,0.16);background:#fff;" />
+      <select id="pubCat" style="padding:10px 12px;border-radius:10px;border:1px solid rgba(30,38,35,0.16);background:#fff;">
+        <option value="all">全部分类</option>
+        <option value="life">生活手账</option>
+        <option value="play">娱乐陪玩</option>
+        <option value="tools">效率学习</option>
+        <option value="community">社群通道</option>
+        <option value="body">外接躯体</option>
+      </select>
+    </div>
+
+    <div id="pubGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;">
+      <p style="color:#5c6c66;">正在加载 Sholarel 官方与认证共创插件目录...</p>
+    </div>
+  </main>
+
+  <script is:inline>
+    const API = 'https://api.sholarel.instarmony.com/public/market/listings';
+    const grid = document.getElementById('pubGrid');
+    const searchEl = document.getElementById('pubSearch');
+    const catEl = document.getElementById('pubCat');
+    async function load() {
+      const qs = new URLSearchParams();
+      if (searchEl.value.trim()) qs.set('q', searchEl.value.trim());
+      if (catEl.value !== 'all') qs.set('category', catEl.value);
+      try {
+        const res = await fetch(API + '?' + qs.toString());
+        const data = await res.json();
+        const items = data.items || [];
+        if (!items.length) {
+          grid.innerHTML = '<p style="color:#5c6c66;">暂无匹配的插件。</p>';
+          return;
+        }
+        grid.innerHTML = items.map((it) => {
+          const zh = (it.i18n && (it.i18n['zh-CN'] || it.i18n['en-US'])) || {};
+          const price = it.buyoutDew > 0 ? `✦ ${it.buyoutDew} 星露单次买断` : '免费';
+          const openWeb = `https://web.sholarel.instarmony.com/?openPlugin=${encodeURIComponent(it.slug)}&ref=${encodeURIComponent(it.shareCode)}`;
+          const deep = `sholarel://market/plugin/${encodeURIComponent(it.slug)}?ref=${encodeURIComponent(it.shareCode)}`;
+          return `<article style="background:#fff;border:1px solid rgba(30,38,35,0.12);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <div style="width:42px;height:42px;border-radius:10px;background:${it.accent || '#375b4b'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;">${it.icon || '🧩'}</div>
+              <div>
+                <h3 style="margin:0;font-size:15.5px;">${zh.name || it.slug}</h3>
+                <div style="font-size:12px;color:#62716b;">${(it.developer && it.developer.displayName) || 'Sholarel'} · v${it.latestVersion} · 口令 ${it.shareCode}</div>
+              </div>
+            </div>
+            <p style="margin:0;font-size:13.5px;color:#4a5a54;line-height:1.55;">${zh.tagline || ''}</p>
+            <div style="font-size:12px;color:#375b4b;font-weight:600;">${price}${it.paygEnabled ? ' · 含 PAYG 透明按量项' : ''}</div>
+            <div style="margin-top:auto;display:flex;gap:8px;padding-top:8px;">
+              <a href="${openWeb}" style="flex:1;text-align:center;padding:8px 10px;border-radius:8px;background:#375b4b;color:#fff;text-decoration:none;font-size:13px;">在 Sholarel 打开</a>
+              <a href="${deep}" style="padding:8px 10px;border-radius:8px;border:1px solid rgba(30,38,35,0.16);color:#1e2623;text-decoration:none;font-size:13px;">唤起客户端</a>
+            </div>
+          </article>`;
+        }).join('');
+      } catch {
+        grid.innerHTML = '<p style="color:#5c6c66;">目录加载暂不可用，请直接前往 <a href="https://web.sholarel.instarmony.com/">Sholarel Web Lite</a> 浏览插件工坊。</p>';
+      }
+    }
+    searchEl.addEventListener('input', load);
+    catEl.addEventListener('change', load);
+    load();
+  </script>
+</Base>

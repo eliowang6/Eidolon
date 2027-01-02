@@ -1,7 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:35:00Z",
+  "updated_at": "2027-01-02T20:18:00Z",
   "releases": [
+    {
+      "version": "3.25.0",
+      "display_version": "3.25.0",
+      "date": "2027-01-02",
+      "level": "minor",
+      "visibility": "public",
+      "notify_in_app": true,
+      "platforms": [
+        "all"
+      ],
+      "zh": {
+        "title": "桌面可展开侧栏与便签分屏、插件工坊、首页引用回复与体验精修",
+        "items": [
+          "桌面端可展开侧边栏与共事便签拖拽分屏：桌面端新增可随时展开或收起的左侧边栏（宽屏与最大化自动展开），共事便签支持宽幅焦点浏览与指针拖拽调节宽度，同时精简电脑端冗余返回与设置重复按钮。",
+          "首页小记引用回复、聊天排版修复与日常新玩法：首页伙伴留言点击「去回复」支持携带来源引用进入对话；修复聊天中单波浪线 ~...~ 被误渲染为删除线的问题；新增脑洞倾倒、轻盈节律、专注护眼拉伸、小海獭图鉴与四格漫画等陪伴小工具。",
+          "插件工坊与创作者生态升级：全新上线插件工坊与侧边工坊抽屉入口，支持更多免费静态主题、表情包与创意内容快速上架分享。",
+          "更温和的提示体验与跨设备可靠性：全面优化异常与额度不足时的友好提示与通知中心提醒，修复待办创建误拦与跨设备任务误路由问题，并升级 7 寸桌边硬件 Desk OS 2.0 常驻陪伴体验。"
+        ]
+      },
+      "en": {
+        "title": "Expandable Desktop Rail & Split Notes, Plugin Workshop, Home Note Quotes & Polish",
+        "items": [
+          "Expandable Desktop Sidebar & Resizable Tangent Notes: Added a collapsible desktop sidebar that expands automatically on wide/maximized windows, widened Tangent Notes with a draggable split divider, and streamlined redundant navigation controls.",
+          "Home Note Quote Replies, Tilde Rendering Fix & New Companion Tools: Replying from a Home companion note now quotes it directly into chat; fixed single tildes (~...~) being rendered as strikethrough; added Brain Dump, Fuzzy Rhythm, Focus Stretch, Otter Atlas, and Four-Panel Comic tools.",
+          "Plugin Workshop & Creator Ecosystem: Introduced the Plugin Workshop and quick launcher drawer with streamlined publishing for free static themes, packs, and creative content.",
+          "Friendlier Guidance & Cross-Device Reliability: Replaced raw errors with clear, helpful guidance and private pause notices when background features need attention, fixed to-do trigger false blocks and cross-device routing, and upgraded 7-inch Desk OS 2.0."
+        ]
+      }
+    },
     {
       "version": "3.24.0",
       "display_version": "3.24.0",
